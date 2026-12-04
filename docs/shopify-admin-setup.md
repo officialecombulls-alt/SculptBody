@@ -12,7 +12,7 @@ The site itself is the Hydrogen storefront (sculptbody.store once the domain is 
 
 - **Handle** (Search engine listing → URL handle): `sculptbodysuit`. The landing page is `/lp/sculptbodysuit`, and the page finds the product by this handle. If the handle is different, the page shows "Page not found": tell me and I'll change `LP_PRODUCT_HANDLE` in `app/lib/lp-config.ts`.
 - **Options**
-  - First option named **Color**, with values **Cocoa**, **Black**, **Nude**. These names pick the swatch colour, the gallery tint and the shade descriptions (`SHADE_STYLES`).
+  - First option named **Color**, with values **cocoa**, **carbon black**, **blush pink**. These names pick the gallery tint, the shade descriptions and how the page writes the name (`SHADE_STYLES`: "Cocoa", "Carbon Black", "Blush Pink"). Renaming a colour in Shopify needs the same change there. The swatch colours come from Shopify.
   - Second option named **Size**, with values **XS**, **S**, **M**, **L**, **XL**, **2XL**, **3XL**, one variant per colour and size. They must match the size chart (`SIZE_CHART[].orderAs`).
 - **Variant images:** give every variant the photo of its shade. Picking a shade on the page jumps to that photo, and the shade cards use it.
 - **Media order:** the first image is the first thing people see. The page shows up to 20 images.
@@ -22,16 +22,16 @@ The site itself is the Hydrogen storefront (sculptbody.store once the domain is 
 
 ## 2. Bundle discounts
 
-**Discounts → Create discount → Amount off products → Method: Automatic discount.** Two are needed:
+The store has two automatic discounts (**Discounts**). Each takes a fixed amount off the **whole order**:
 
-| Title | Value | Applies to | Minimum purchase requirements |
+| Title | Value | Minimum purchase requirement | Works out to |
 |---|---|---|---|
-| Buy 2 bodysuits | **$5.00** off, **Amount off each item** (not "once per order") | Specific products: Sculpt Bodysuit | Minimum quantity of items: **2** |
-| Buy 3 bodysuits | **$10.00** off, **Amount off each item** | Specific products: Sculpt Bodysuit | Minimum quantity of items: **3** |
+| Mid-Thigh Bodysuit Buy 2 | **$5.00** off the order | **2** bodysuits | $2.50 off each |
+| Mid-Thigh Bodysuit Buy 3 | **$10.00** off the order | **3** bodysuits | $3.33 off each |
 
-- These amounts are `BUNDLE_TIERS[].discountPerUnit` in `app/lib/lp-config.ts`. The page only displays them; Shopify charges them. If your discounts use other amounts, tell me and I'll change the code to match.
-- **Combinations:** leave both unticked, so the two discounts can't stack. Shopify then applies the better one.
-- **Check the totals at checkout:** 2 bodysuits = 2 × (price − $5), 3 bodysuits = 3 × (price − $10). Mixed shades and sizes count together, because the discount applies to the product.
+- The page shows these as `BUNDLE_TIERS[].discountPerUnit` in `app/lib/lp-config.ts` (`5 / 2` and `10 / 3`). The page only displays them; Shopify charges them. Change a discount in Shopify and the code has to change too, or the page and checkout will disagree.
+- **Checked with test carts on 2026-12-04** (at $35.00 each, mixed shades and sizes): 1 bodysuit = **$35.00**, 2 = **$65.00**, 3 = **$95.00**.
+- **Combinations:** keep the two discounts from stacking, so a 3-bodysuit order gets only the $10.
 
 ## 3. Section photos (metafields)
 

@@ -125,7 +125,7 @@ export function HeroGallery({
             </div>
           ))}
         </div>
-        {activeIsShade && shade ? <span className="stage-tag">{shade.name}</span> : null}
+        {activeIsShade && shade ? <span className="stage-tag">{shade.label}</span> : null}
       </div>
     </div>
   );

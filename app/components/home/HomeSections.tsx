@@ -67,7 +67,8 @@ export function HomeAnnouncement({ maxSavePercent }: { maxSavePercent: number | 
   );
 }
 
-export function HomeHeader() {
+/** `hasReviews` false drops the Reviews links while the reviews section is hidden. */
+export function HomeHeader({ hasReviews }: { hasReviews: boolean }) {
   return (
     <header className="header">
       <div className="wrap">
@@ -75,7 +76,7 @@ export function HomeHeader() {
           links={[
             { href: LP_PATH, label: "Shop now" },
             { href: "#size", label: "Size guide" },
-            { href: "#reviews", label: "Reviews" },
+            ...(hasReviews ? [{ href: "#reviews", label: "Reviews" }] : []),
             { href: BRAND.trackOrderUrl, label: "Track my order" },
             { href: "/contact", label: "Contact us" },
           ]}
@@ -83,7 +84,7 @@ export function HomeHeader() {
         <nav className="nav" aria-label="Main">
           <a href={LP_PATH}>Shop now</a>
           <a href="#size">Size guide</a>
-          <a href="#reviews">Reviews</a>
+          {hasReviews ? <a href="#reviews">Reviews</a> : null}
         </nav>
         <a className="logo" href={BRAND.homeUrl} aria-label={`${BRAND.name} home`}>
           <BrandLogo height={30} />
@@ -101,7 +102,7 @@ export function HomeHeader() {
   );
 }
 
-export function HomeFooter() {
+export function HomeFooter({ hasReviews }: { hasReviews: boolean }) {
   return (
     <footer className="footer">
       <div className="wrap grid">
@@ -118,7 +119,7 @@ export function HomeFooter() {
           <h2 id="f-shop">Shop</h2>
           <a href={LP_PATH}>Sculpt Bodysuit</a>
           <a href="#size">Size guide</a>
-          <a href="#reviews">Reviews</a>
+          {hasReviews ? <a href="#reviews">Reviews</a> : null}
           <a href={BRAND.trackOrderUrl}>Track my order</a>
         </nav>
         <nav className="footer-col" aria-labelledby="f-help">
@@ -297,7 +298,7 @@ export function ShopByShade({ shades, price }: { shades: Shade[]; price: string 
               <div className="card-img" style={{ background: shade.stage }}>
                 {shade.image ? (
                   <SlotImage
-                    image={{ ...shade.image, altText: `Sculpt Bodysuit in ${shade.name}` }}
+                    image={{ ...shade.image, altText: `Sculpt Bodysuit in ${shade.label}` }}
                     ratio={4 / 5}
                     widths={[400, 600, 800, 1000]}
                     sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 420px"
@@ -307,7 +308,7 @@ export function ShopByShade({ shades, price }: { shades: Shade[]; price: string 
               <div className="card-row">
                 <span className="card-name">
                   <span className="card-dot" style={{ background: shade.hex }} />
-                  {shade.name}
+                  {shade.label}
                 </span>
                 {price ? <span className="card-price">{price}</span> : null}
               </div>
@@ -652,7 +653,7 @@ export function Closing({ best, image }: { best: BundleOffer | undefined; image:
             <h2 className="h h-l" id="h-close">
               {heading}
             </h2>
-            <p className="lede">Mix Cocoa, Black and Nude in any sizes. Free shipping worldwide.</p>
+            <p className="lede">Mix Cocoa, Carbon Black and Blush Pink in any sizes. Free shipping worldwide.</p>
             <a className="btn" href={`${LP_PATH}#buy`} style={{ justifySelf: "start" }}>
               Choose your bundle
             </a>
@@ -667,7 +668,7 @@ export function Closing({ best, image }: { best: BundleOffer | undefined; image:
                 className="slot-img"
               />
             ) : (
-              <PromptBox text="Flat lay of three Sculpt Bodysuits folded side by side, Cocoa, Black and Nude, on a soft blush linen surface, top-down, soft daylight, generous empty space. No text." />
+              <PromptBox text="Flat lay of three Sculpt Bodysuits folded side by side, Cocoa, Carbon Black and Blush Pink, on a soft linen surface, top-down, soft daylight, generous empty space. No text." />
             )}
           </div>
         </div>

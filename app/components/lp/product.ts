@@ -26,7 +26,10 @@ export type LpOption = {
 };
 
 export type Shade = {
+  /** Shopify's option value, used to find variants. */
   name: string;
+  /** The name as the page shows it ("Carbon Black" for "carbon black"). */
+  label: string;
   hex: string;
   stage: string;
   description: string;
@@ -46,6 +49,13 @@ export type ProductModel = {
 const SHADE_OPTION = /^(colou?r|shade)s?$/i;
 const SIZE_OPTION = /^sizes?$/i;
 
+const titleCase = (text: string) => text.trim().replace(/\b\p{L}/gu, (letter) => letter.toUpperCase());
+
+/** The display name of a shade value ("carbon black" → "Carbon Black"). */
+export function shadeLabel(model: ProductModel, name: string | null) {
+  return model.shades.find((shade) => shade.name === name)?.label ?? name ?? "";
+}
+
 export function buildProductModel(options: LpOption[], variants: LpVariant[]): ProductModel {
   const shadeOption = options.find((option) => SHADE_OPTION.test(option.name.trim()))?.name ?? null;
   const sizeOption = options.find((option) => SIZE_OPTION.test(option.name.trim()))?.name ?? null;
@@ -58,6 +68,7 @@ export function buildProductModel(options: LpOption[], variants: LpVariant[]): P
       variants.find((variant) => optionValue(variant, shadeOption) === value.name && variant.image)?.image ?? null;
     return {
       name: value.name,
+      label: style.label ?? titleCase(value.name),
       hex: value.swatch?.color || style.hex,
       stage: style.stage,
       description: style.description,
@@ -103,7 +114,8 @@ export function bundleOffers(tiers: BundleTier[], variant: LpVariant): BundleOff
       ...tier,
       each,
       regular,
-      total: each * tier.quantity,
+      // Rounded to cents, as Shopify charges it ($10 off 3 is $3.33 + $3.33 + $3.34).
+      total: Math.round(each * tier.quantity * 100) / 100,
       regularTotal: regular * tier.quantity,
       savePercent: saving > 0.004 ? Math.round((saving / regular) * 100) : null,
       currencyCode: variant.price.currencyCode,
