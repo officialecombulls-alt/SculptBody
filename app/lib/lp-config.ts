@@ -267,38 +267,41 @@ export const HOME_DEFAULT_IMAGES = {
  * Landing page photos already on the Shopify CDN, in page order. Each slot uses the
  * matching custom.lp_* product metafield when it is set (slot by slot), otherwise these.
  */
+/** Files uploaded to this store (Shopify admin → Content → Files). */
+const STORE_CDN = "https://cdn.shopify.com/s/files/1/0810/8182/7506/files";
+
 export const LP_DEFAULT_IMAGES = {
   bento: [
     {
-      url: `${CDN}/Cocoa_Seamless_Shapewear_Silhouette.webp?v=1796035726`,
-      altText: "Full-length silhouette of a woman in the Cocoa Mid-Thigh Bodysuit",
-      width: 1024,
-      height: 1536,
-    },
-    {
-      url: `${CDN}/Chocolate_Ribbed_Tank_Close-Up.webp?v=1796035727`,
-      altText: "Close-up of the built-in cups and straps in Cocoa",
-      width: 1536,
-      height: 1024,
-    },
-    {
-      url: `${CDN}/Chocolate_Brown_Ribbed_Dress_Silhouette.webp?v=1796035727`,
-      altText: "Smooth line under a fitted brown ribbed dress",
+      url: `${STORE_CDN}/1_9480e15f-f71d-488b-a101-d9d6bb8b98b1.webp?v=1796393992`,
+      altText: "Side view of a woman in the Cocoa Mid-Thigh Bodysuit, smooth from waist to thigh",
       width: 1254,
       height: 1254,
     },
     {
-      url: `${CDN}/download.webp?v=1796035727`,
-      altText: "Detail of the seamless bodysuit fabric and leg",
-      width: 1200,
-      height: 1200,
+      url: `${STORE_CDN}/2_0790b90f-bf33-43af-a4bc-df3d7ab04eab.webp?v=1796393992`,
+      altText: "Close-up of the built-in cups and wide straps in Cocoa",
+      width: 1254,
+      height: 1254,
+    },
+    {
+      url: `${STORE_CDN}/3_db296fd8-f0b9-43c0-ab4d-ce7bd4641b04.webp?v=1796393992`,
+      altText: "Back view of the Cocoa Mid-Thigh Bodysuit with its mid-thigh legs",
+      width: 1254,
+      height: 1254,
+    },
+    {
+      url: `${STORE_CDN}/4_b81a368b-6b71-4b81-83bd-3613d6681f20.webp?v=1796393992`,
+      altText: "Linen dress lifted to show the Cocoa bodysuit's smooth mid-thigh leg",
+      width: 1254,
+      height: 1254,
     },
   ],
   compression: {
-    url: `${CDN}/Chocolate_Seamless_Shapewear_Bodysuit.webp?v=1796035727`,
-    altText: "Model wearing the Cocoa Mid-Thigh Bodysuit",
-    width: 1122,
-    height: 1402,
+    url: `${STORE_CDN}/Cocoa_Brown_Seamless_Shapewear_Bodysuit.webp?v=1796394339`,
+    altText: "The Cocoa Mid-Thigh Bodysuit, seamless shapewear with a built-in bra",
+    width: 1254,
+    height: 1254,
   },
   before: {
     url: `${CDN}/Wrinkled_Black_Dress_Studio_Portrait.webp?v=1796035726`,

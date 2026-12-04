@@ -775,3 +775,5 @@ body{margin:0}
 .lp .shade:hover{border-color:#BDBDBD}
 .lp .finder-stage{background:#FFFFFF!important}
 .lp .prompt{border-color:#CFCFCF}
+/* "Where it works" photo fills its frame edge to edge */
+.lp .comp-media img{object-fit:cover}
