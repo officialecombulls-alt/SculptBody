@@ -1,25 +1,55 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { BrandLogo } from "~/components/BrandLogo";
-import { BRAND, SALE_NAME } from "~/lib/lp-config";
+import { BRAND, DELIVERY_DAYS, SALE_NAME } from "~/lib/lp-config";
 
 import { SaleContext, useDeliveryDate, useSaleActive } from "./Countdown";
 
-/** One-line offer bar. Sale wording disappears by itself at SALE_END. */
-export function Announcement({ maxSavePercent }: { maxSavePercent: number | null }) {
+/** The offer bar's messages. Sale wording disappears by itself at SALE_END. */
+function announcementItems(saleActive: boolean, maxSavePercent: number | null) {
+  const always = [
+    "Free worldwide shipping on every order",
+    "30-day returns",
+    `Arrives in about ${DELIVERY_DAYS} days`,
+    "Bundle discount applied at checkout",
+  ];
+  return saleActive && maxSavePercent ? [`${SALE_NAME}: up to ${maxSavePercent}% off bundles`, ...always] : always;
+}
+
+/** How many times the messages repeat inside each half of the ticker, so it is wider than any screen. */
+const TICKER_REPEATS = 3;
+
+/**
+ * Offer bar that scrolls sideways like a ticker. The track holds two identical
+ * halves and slides left by exactly one half, so the loop is seamless. Screen
+ * readers get the messages once, as plain text; the moving copy is hidden from them.
+ * Hovering pauses it; with "reduce motion" switched on it stands still.
+ */
+export function AnnouncementTicker({ maxSavePercent }: { maxSavePercent: number | null }) {
   const saleActive = useSaleActive();
+  const items = announcementItems(saleActive, maxSavePercent);
+  const row = Array.from({ length: TICKER_REPEATS }, () => items).flat();
   return (
-    <div className="announce" role="region" aria-label="Offer">
-      {saleActive && maxSavePercent ? (
-        <>
-          <strong>{SALE_NAME}:</strong> up to {maxSavePercent}% off bundles
-          <span className="hide-sm">. Free shipping worldwide</span>.
-        </>
-      ) : (
-        <>Free worldwide shipping on every order · 30-day returns</>
-      )}
+    <div className="announce ticker" role="region" aria-label="Offer">
+      <p className="sr-only">{items.join(". ")}.</p>
+      <div className="ticker-track" aria-hidden="true">
+        {[0, 1].map((half) => (
+          <ul className="ticker-group" key={half}>
+            {row.map((text, index) => (
+              <li key={index} className={index >= items.length ? "ticker-rep" : undefined}>
+                {text}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   );
+}
+
+/** Landing page offer bar. */
+export function Announcement({ maxSavePercent }: { maxSavePercent: number | null }) {
+  return <AnnouncementTicker maxSavePercent={maxSavePercent} />;
 }
 
 /**

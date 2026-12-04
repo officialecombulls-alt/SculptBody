@@ -1,7 +1,7 @@
 
 import { BrandLogo } from "~/components/BrandLogo";
 import { CountdownText, useDeliveryDate, useSaleActive } from "~/components/lp/Countdown";
-import { MobileMenu } from "~/components/lp/LpChrome";
+import { AnnouncementTicker, MobileMenu } from "~/components/lp/LpChrome";
 import { type BundleOffer, type LpImage, type Shade, formatMoney } from "~/components/lp/product";
 import type { Review } from "~/components/lp/Reviews";
 import { SlotImage } from "~/components/lp/Sections";
@@ -52,18 +52,7 @@ export type Rating = { average: number; count: number } | null;
 /* ---------- Announcement, header, footer ---------- */
 
 export function HomeAnnouncement({ maxSavePercent }: { maxSavePercent: number | null }) {
-  const saleActive = useSaleActive();
-  return (
-    <div className="announce" role="region" aria-label="Offer">
-      {saleActive && maxSavePercent ? (
-        <>
-          <strong>{SALE_NAME}:</strong> up to {maxSavePercent}% off bundles. Free shipping worldwide.
-        </>
-      ) : (
-        <>Free worldwide shipping on every order · 30-day returns</>
-      )}
-    </div>
-  );
+  return <AnnouncementTicker maxSavePercent={maxSavePercent} />;
 }
 
 /** `hasReviews` false drops the Reviews links while the reviews section is hidden. */

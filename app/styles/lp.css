@@ -777,3 +777,24 @@ body{margin:0}
 .lp .prompt{border-color:#CFCFCF}
 /* "Where it works" photo fills its frame edge to edge */
 .lp .comp-media img{object-fit:cover}
+
+/* Announcement ticker: the messages scroll from right to left, pausing on hover */
+.lp .announce.ticker{padding-inline:0;overflow:hidden;white-space:nowrap;text-align:left}
+.lp .ticker-track{display:flex;width:max-content;animation:lp-ticker 45s linear infinite}
+.lp .ticker:hover .ticker-track{animation-play-state:paused}
+.lp .ticker-group{display:flex;margin:0;padding:0;list-style:none}
+.lp .ticker-group li{display:flex;align-items:center}
+.lp .ticker-group li::after{content:"";width:4px;height:4px;margin-inline:28px;border-radius:50%;background:currentColor;opacity:.45}
+@keyframes lp-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .lp .ticker-track{animation:none;width:auto;justify-content:center}
+  .lp .ticker-group+.ticker-group,.lp .ticker-rep{display:none}
+  .lp .ticker-group li:nth-last-child(1 of :not(.ticker-rep))::after{display:none}
+}
+
+/* Phone header: menu button on the left, logo in the centre */
+@media (max-width:760px){
+  .lp .header .wrap{grid-template-columns:1fr auto 1fr;column-gap:12px}
+  .lp .header .menu-btn{grid-column:1;grid-row:1;justify-self:start;margin:0 0 0 -10px}
+  .lp .header .logo{grid-column:2;grid-row:1;justify-self:center}
+}
