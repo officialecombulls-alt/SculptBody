@@ -30,8 +30,9 @@ export const BRAND = {
 
 /**
  * Product shown on the landing page and home page. The landing page URL is
- * /lp/<handle>, and the page looks the product up by that handle, so the product's
- * URL handle in Shopify must be exactly this.
+ * /products/<handle> (the old /lp/<handle> address redirects there), and the page
+ * looks the product up by that handle, so the product's URL handle in Shopify must
+ * be exactly this.
  */
 export const LP_PRODUCT_HANDLE = "sculptbodysuit";
 
@@ -41,15 +42,15 @@ export const LP_PRODUCT_HANDLE = "sculptbodysuit";
  */
 export const HOME_IS_LANDING_PAGE: boolean = false;
 
-/** The landing page path, e.g. "/lp/sculptbodysuit". */
-export const LP_PATH = `/lp/${LP_PRODUCT_HANDLE}`;
+/** The landing page path, e.g. "/products/sculptbodysuit". */
+export const LP_PATH = `/products/${LP_PRODUCT_HANDLE}`;
 
 /** Temporary (302) redirect to the landing page, keeping ad parameters (utm_*, fbclid, gclid). */
 export function redirectToLandingPage(request: Request) {
   const { search } = new URL(request.url);
   return new Response(null, {
     status: 302,
-    headers: { Location: `/lp/${LP_PRODUCT_HANDLE}${search}` },
+    headers: { Location: `${LP_PATH}${search}` },
   });
 }
 

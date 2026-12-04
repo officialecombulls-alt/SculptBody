@@ -1,7 +1,7 @@
 import "~/styles/lp-styles";
 
 import { LpPage } from "~/components/lp/LpChrome";
-import { BRAND, LP_PRODUCT_HANDLE, SALE_END } from "~/lib/lp-config";
+import { BRAND, LP_PATH, SALE_END } from "~/lib/lp-config";
 import { fontPreloads } from "~/styles/font-preloads";
 
 import type { Route } from "./+types/contact";
@@ -19,7 +19,7 @@ export function loader() {
 }
 
 export default function Contact({ loaderData }: Route.ComponentProps) {
-  const home = `/lp/${LP_PRODUCT_HANDLE}`;
+  const home = LP_PATH;
   return (
     <LpPage title="Contact us" home={home} saleActive={loaderData.saleActive}>
       <div className="contact-card">

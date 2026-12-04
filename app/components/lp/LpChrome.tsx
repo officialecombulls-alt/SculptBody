@@ -24,7 +24,7 @@ export function Announcement({ maxSavePercent }: { maxSavePercent: number | null
 
 /**
  * `home` prefixes in-page anchors when the header is rendered off the landing page
- * (policies, contact), e.g. "/lp/sculptbodysuit". `hasReviews` false drops the
+ * (policies, contact), e.g. "/products/sculptbodysuit". `hasReviews` false drops the
  * Reviews link while there is no reviews section to jump to.
  */
 export function Header({ home = "", hasReviews = true }: { home?: string; hasReviews?: boolean }) {

@@ -4,7 +4,7 @@ import { gql } from "@shopify/hydrogen";
 
 import { LpPage } from "~/components/lp/LpChrome";
 import { storefrontClientContext } from "~/lib/context";
-import { BRAND, LP_PRODUCT_HANDLE, SALE_END } from "~/lib/lp-config";
+import { BRAND, LP_PATH, SALE_END } from "~/lib/lp-config";
 import { fontPreloads } from "~/styles/font-preloads";
 
 import type { Route } from "./+types/policy";
@@ -71,7 +71,7 @@ export async function loader({ context, params }: Route.LoaderArgs) {
 export default function PolicyRoute({ loaderData }: Route.ComponentProps) {
   const { policy, saleActive } = loaderData;
   return (
-    <LpPage title={policy.title} home={`/lp/${LP_PRODUCT_HANDLE}`} saleActive={saleActive}>
+    <LpPage title={policy.title} home={LP_PATH} saleActive={saleActive}>
       {/* Policy HTML is written by the merchant in Shopify admin. */}
       <div className="policy-body" dangerouslySetInnerHTML={{ __html: policy.body }} />
     </LpPage>

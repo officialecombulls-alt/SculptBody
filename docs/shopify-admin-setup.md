@@ -10,7 +10,7 @@ The site itself is the Hydrogen storefront (sculptbody.store once the domain is 
 
 **Products → Sculpt Bodysuit**
 
-- **Handle** (Search engine listing → URL handle): `sculptbodysuit`. The landing page is `/lp/sculptbodysuit`, and the page finds the product by this handle. If the handle is different, the page shows "Page not found": tell me and I'll change `LP_PRODUCT_HANDLE` in `app/lib/lp-config.ts`.
+- **Handle** (Search engine listing → URL handle): `sculptbodysuit`. The landing page is `/products/sculptbodysuit` (the old `/lp/sculptbodysuit` address redirects there), and the page finds the product by this handle. If the handle is different, the page shows "Page not found": tell me and I'll change `LP_PRODUCT_HANDLE` in `app/lib/lp-config.ts`.
 - **Options**
   - First option named **Color**, with values **cocoa**, **carbon black**, **blush pink**. These names pick the gallery tint, the shade descriptions and how the page writes the name (`SHADE_STYLES`: "Cocoa", "Carbon Black", "Blush Pink"). Renaming a colour in Shopify needs the same change there. The swatch colours come from Shopify.
   - Second option named **Size**, with values **XS**, **S**, **M**, **L**, **XL**, **2XL**, **3XL**, one variant per colour and size. They must match the size chart (`SIZE_CHART[].orderAs`).
@@ -102,7 +102,7 @@ The "Shop by shade" cards use each shade's **variant image**, and the customer p
 
 ## 7. Domains (sculptbody.store)
 
-The Hydrogen storefront serves the whole site: the home page at `sculptbody.store/` and the bodysuit page at `sculptbody.store/lp/sculptbodysuit`. Checkout stays on Shopify, so it needs its own subdomain.
+The Hydrogen storefront serves the whole site: the home page at `sculptbody.store/` and the bodysuit page at `sculptbody.store/products/sculptbodysuit`. Checkout stays on Shopify, so it needs its own subdomain.
 
 1. **Add a checkout subdomain.** At your domain provider, add a **CNAME** record: name `checkout`, value `shops.myshopify.com`. Then in **Settings → Domains → Connect existing domain**, enter `checkout.sculptbody.store`.
 2. **Make it the Online Store's primary domain.** In **Settings → Domains**, open `checkout.sculptbody.store` and choose **Set as primary**. Checkout then runs on `checkout.sculptbody.store` instead of `myshopify.com`.
