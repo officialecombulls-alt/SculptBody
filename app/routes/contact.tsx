@@ -2,6 +2,7 @@ import "~/styles/lp-styles";
 
 import { LpPage } from "~/components/lp/LpChrome";
 import { BRAND, LP_PATH, SALE_END } from "~/lib/lp-config";
+import { seoTags } from "~/lib/seo";
 import { fontPreloads } from "~/styles/font-preloads";
 
 import type { Route } from "./+types/contact";
@@ -11,7 +12,11 @@ export const handle = { storeChrome: false };
 export const links: Route.LinksFunction = () => fontPreloads;
 
 export function meta() {
-  return [{ title: `Contact us | ${BRAND.name}` }];
+  return seoTags({
+    title: `Contact us | ${BRAND.name}`,
+    description: `Questions about sizing, orders or returns? Email ${BRAND.name} at ${BRAND.email}, ${BRAND.hours}.`,
+    path: "/contact",
+  });
 }
 
 export function loader() {

@@ -17,6 +17,7 @@ import { envContext, storefrontClientContext } from "~/lib/context";
 import { i18n } from "~/lib/i18n";
 import { BRAND } from "~/lib/lp-config";
 import { routeTemplates } from "~/lib/route-templates";
+import { INDEXED_HOSTS } from "~/lib/seo";
 
 import type { Route } from "./+types/root";
 
@@ -55,6 +56,14 @@ export const middleware: Route.MiddlewareFunction[] = [
       if (redirect) return redirect;
     }
     requestContext.applyResponseHeaders(response.headers);
+    // Previews and the myshopify.dev address stay out of search results; only sculptbody.store is indexed.
+    if (!INDEXED_HOSTS.includes(new URL(request.url).hostname)) {
+      try {
+        response.headers.set("X-Robots-Tag", "noindex");
+      } catch {
+        // Some responses (e.g. redirects) have read-only headers; nothing to index there anyway.
+      }
+    }
     return response;
   },
 ];

@@ -5,6 +5,7 @@ import { gql } from "@shopify/hydrogen";
 import { LpPage } from "~/components/lp/LpChrome";
 import { storefrontClientContext } from "~/lib/context";
 import { BRAND, LP_PATH, SALE_END } from "~/lib/lp-config";
+import { seoTags } from "~/lib/seo";
 import { fontPreloads } from "~/styles/font-preloads";
 
 import type { Route } from "./+types/policy";
@@ -51,8 +52,13 @@ function boldSectionTitles(html: string): string {
   );
 }
 
-export function meta({ data }: Route.MetaArgs) {
-  return [{ title: `${data?.policy.title ?? "Policy"} | ${BRAND.name}` }];
+export function meta({ data, params }: Route.MetaArgs) {
+  const title = data?.policy.title ?? "Policy";
+  return seoTags({
+    title: `${title} | ${BRAND.name}`,
+    description: `${title} for ${BRAND.name}, the seamless shapewear store.`,
+    path: `/policies/${params.handle}`,
+  });
 }
 
 export async function loader({ context, params }: Route.LoaderArgs) {

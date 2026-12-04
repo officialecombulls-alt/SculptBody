@@ -1,3 +1,5 @@
+import { SITE_URL } from "~/lib/seo";
+
 /** Crawl rules: keep checkout, cart and Hydrogen endpoints out of search engines. */
 const RULES = `User-agent: *
 Disallow: /admin
@@ -13,6 +15,8 @@ User-agent: adsbot-google
 Disallow: /cart
 Disallow: /account
 Disallow: /checkout
+
+Sitemap: ${SITE_URL}/sitemap.xml
 `;
 
 export function loader() {

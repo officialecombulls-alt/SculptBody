@@ -448,3 +448,6 @@ body{margin:0}
   .home .hero-ctas .btn{flex:1 1 100%}
   .home .tier{padding:26px 20px 22px}
 }
+
+/* Phones and tablets: the hero photo comes first, above the headline */
+@media (max-width:960px){.home .hero-media{order:-1}}

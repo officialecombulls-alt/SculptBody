@@ -115,7 +115,7 @@ export function HeroGallery({
                 src={shopifyImageUrl(image.url, { width: 800 })}
                 srcSet={srcSet(image, STAGE_WIDTHS)}
                 sizes="(max-width: 960px) 100vw, 640px"
-                alt={image.altText || (index === 0 ? title : "")}
+                alt={image.altText || (index === 0 ? title : `${title}, photo ${index + 1}`)}
                 width={image.width ?? 900}
                 height={image.height ?? 900}
                 loading={index < 2 ? "eager" : "lazy"}
