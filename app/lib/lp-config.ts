@@ -201,57 +201,59 @@ export const toKg = (lbs: number) => Math.round(lbs * 0.4536);
  * matching custom.home_* product metafield when it is set, otherwise these.
  */
 const CDN = "https://cdn.shopify.com/s/files/1/0967/0993/5399/files";
+/** Files uploaded to this store (Shopify admin → Content → Files). */
+const STORE_CDN = "https://cdn.shopify.com/s/files/1/0810/8182/7506/files";
 export const HOME_DEFAULT_IMAGES = {
   hero: {
-    url: `${CDN}/1._Three_Women_in_Seamless_Shapewear.webp?v=1796131419`,
+    url: `${STORE_CDN}/1_85d32f5e-ce30-4d85-ad9d-6eccc36c8cf2.webp?v=1796394867`,
     altText: "Three women in the Mid-Thigh Bodysuit in Cocoa, Blush Pink and Carbon Black",
-    width: 1200,
-    height: 1311,
+    width: 1122,
+    height: 1402,
   },
   benefits: [
     {
-      url: `${CDN}/2._Chocolate_Ribbed_Activewear_Close-Up.webp?v=1796131419`,
+      url: `${STORE_CDN}/2_d6bd13d3-b55f-4f17-861e-6af8babc9d8a.webp?v=1796394867`,
       altText: "Close-up of the built-in cups and wide straps in Cocoa",
-      width: 1254,
-      height: 1254,
+      width: 1122,
+      height: 1402,
     },
     {
-      url: `${CDN}/3._Curvy_Chocolate_Brown_Shapewear_Portrait.webp?v=1796131418`,
-      altText: "Side view of the Cocoa bodysuit smoothing waist and hips",
-      width: 1254,
-      height: 1254,
+      url: `${STORE_CDN}/3_c4fa18b5-a59a-487f-be5e-13401ea7f9d6.webp?v=1796394867`,
+      altText: "Side view of the Cocoa bodysuit smoothing waist, hips and thighs",
+      width: 1122,
+      height: 1402,
     },
     {
-      url: `${CDN}/4._Elegant_Black_Midi_Dress_Portrait.webp?v=1796131418`,
-      altText: "Woman in a fitted black midi dress",
-      width: 1086,
-      height: 1448,
+      url: `${STORE_CDN}/4_1bfae9e1-dd4f-403f-9844-856e32d4f7e6.webp?v=1796394867`,
+      altText: "Woman in a fitted black midi dress with a smooth line from bust to thigh",
+      width: 1122,
+      height: 1402,
     },
   ],
   looks: [
     {
-      url: `${CDN}/5._Neutral_Linen_Layers_and_Brown_Shorts.webp?v=1796131419`,
-      altText: "Linen dress lifted to show the Cocoa bodysuit legs",
-      width: 1254,
-      height: 1254,
+      url: `${STORE_CDN}/5.webp?v=1796394867`,
+      altText: "Linen dress lifted to show the Cocoa bodysuit's mid-thigh legs",
+      width: 1122,
+      height: 1402,
     },
     {
-      url: `${CDN}/Curly-Haired_Woman_in_White_Tee_and_Jeans.webp?v=1796131924`,
-      altText: "Woman in jeans and a tucked white tee over the bodysuit",
-      width: 1086,
-      height: 1448,
+      url: `${STORE_CDN}/6.webp?v=1796394867`,
+      altText: "Woman in jeans and a tucked white tee, smooth over the hips",
+      width: 1122,
+      height: 1402,
     },
     {
-      url: `${CDN}/Champagne_Satin_Back_View.webp?v=1796131925`,
-      altText: "Back view of a champagne satin slip dress worn over the bodysuit",
-      width: 1086,
-      height: 1448,
+      url: `${STORE_CDN}/7.webp?v=1796394867`,
+      altText: "Back view of a champagne satin slip dress with no lines showing",
+      width: 1122,
+      height: 1402,
     },
     {
-      url: `${CDN}/Confident_Office_Chic_Stride.webp?v=1796131924`,
-      altText: "Woman in fitted office wear walking, with a smooth silhouette",
-      width: 1086,
-      height: 1448,
+      url: `${STORE_CDN}/8.webp?v=1796394867`,
+      altText: "Woman in a white blouse and fitted brown pencil skirt",
+      width: 1122,
+      height: 1402,
     },
   ],
   /** Shown in the closing band until custom.home_closing_image is set. */
@@ -267,9 +269,6 @@ export const HOME_DEFAULT_IMAGES = {
  * Landing page photos already on the Shopify CDN, in page order. Each slot uses the
  * matching custom.lp_* product metafield when it is set (slot by slot), otherwise these.
  */
-/** Files uploaded to this store (Shopify admin → Content → Files). */
-const STORE_CDN = "https://cdn.shopify.com/s/files/1/0810/8182/7506/files";
-
 export const LP_DEFAULT_IMAGES = {
   bento: [
     {
