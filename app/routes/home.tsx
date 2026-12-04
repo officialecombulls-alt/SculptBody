@@ -219,13 +219,11 @@ export async function loader({ context, request }: Route.LoaderArgs) {
     product: data.product,
     reviews: parseReviews((data.reviews?.nodes ?? []) as ReviewNode[]),
     saleActive: Date.now() < SALE_END,
-    /** "?rating-preview" shows the RATING_PREVIEW placeholder instead of the real rating. */
-    ratingPreview: new URL(request.url).searchParams.has("rating-preview"),
   };
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { product, reviews, saleActive, ratingPreview } = loaderData;
+  const { product, reviews, saleActive } = loaderData;
   const variants = product.variants.nodes as LpVariant[];
   const model = useMemo(() => buildProductModel(product.options, variants), [product.options, variants]);
   const baseVariant = variants.find((variant) => variant.availableForSale) ?? variants[0];
@@ -236,7 +234,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   );
   const best = offers[offers.length - 1];
   const single = offers[0];
-  const rating = reviewSummary(reviews, ratingPreview);
+  const rating = reviewSummary(reviews);
 
   return (
     <SaleContext.Provider value={saleActive}>

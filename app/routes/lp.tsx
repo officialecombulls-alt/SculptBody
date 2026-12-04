@@ -210,8 +210,6 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
     saleActive: Date.now() < SALE_END,
     /** "?shade=cocoa" (from the home page's shade cards) preselects that shade. */
     requestedShade: new URL(request.url).searchParams.get("shade"),
-    /** "?rating-preview" shows the RATING_PREVIEW placeholder instead of the real rating. */
-    ratingPreview: new URL(request.url).searchParams.has("rating-preview"),
   };
 }
 
@@ -281,7 +279,7 @@ export async function action({ context, request }: Route.ActionArgs) {
 const MAX_PICKS = Math.max(...BUNDLE_TIERS.map((tier) => tier.quantity));
 
 export default function LandingPage({ loaderData }: Route.ComponentProps) {
-  const { product, reviews, saleActive, requestedShade, ratingPreview } = loaderData;
+  const { product, reviews, saleActive, requestedShade } = loaderData;
   const variants = product.variants.nodes as LpVariant[];
   const model = useMemo(() => buildProductModel(product.options, variants), [product.options, variants]);
 
@@ -377,7 +375,7 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
             <HeroGallery images={product.images.nodes} shade={shadeModel} title={product.title} showShadeFirst={Boolean(linkedShade)} />
             <BuyBox
               title={product.title}
-              rating={reviewSummary(reviews, ratingPreview)}
+              rating={reviewSummary(reviews)}
               model={model}
               shade={shade}
               onShade={(name) => {
@@ -428,7 +426,7 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
             }}
           />
           <SizeGuide />
-          <Reviews reviews={reviews} ratingPreview={ratingPreview} />
+          <Reviews reviews={reviews} />
           <Faq offers={offers} />
           <FinalCta best={best} />
           <TrustStrip />
