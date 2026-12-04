@@ -453,9 +453,9 @@ body{margin:0}
 @media (max-width:960px){.home .hero-media{order:-1}}
 
 /* Cocoa wordmark (1200 × 98): sized by height, so it stays slim */
-.home .header .logo img{height:18px;width:auto}
-.home .footer-brand img{height:20px;width:auto}
-@media (max-width:600px){.home .header .logo img{height:15px}}
+.home .header .logo img{height:15px;width:auto}
+.home .footer-brand img{height:17px;width:auto}
+@media (max-width:600px){.home .header .logo img{height:13px}}
 
 /* =====================================================================
    Cool palette: white page, #F7F7F7 for tinted sections, the announcement
