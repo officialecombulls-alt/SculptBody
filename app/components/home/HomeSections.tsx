@@ -6,7 +6,6 @@ import { type BundleOffer, type LpImage, type Shade, formatMoney } from "~/compo
 import type { Review } from "~/components/lp/Reviews";
 import { SlotImage } from "~/components/lp/Sections";
 import { SizeTable } from "~/components/lp/SizeTable";
-import { shopifyImageUrl } from "~/lib/image";
 import { BRAND, DELIVERY_DAYS, LP_PATH, SALE_NAME } from "~/lib/lp-config";
 
 /* Home page sections, ported 1:1 from the original home page design file. Prices, shades,
@@ -107,7 +106,7 @@ export function HomeFooter({ hasReviews }: { hasReviews: boolean }) {
     <footer className="footer">
       <div className="wrap grid">
         <div className="footer-brand">
-          <BrandLogo height={32} onDark lazy />
+          <BrandLogo height={32} lazy />
           <p>{BRAND.tagline}</p>
           <p>
             <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
@@ -146,18 +145,15 @@ export function HomeFooter({ hasReviews }: { hasReviews: boolean }) {
 export function HomeHero({
   rating,
   image,
-  cardImage,
-  best,
 }: {
   rating: Rating;
   image: LpImage | null;
-  cardImage: LpImage | null;
-  best: BundleOffer | undefined;
 }) {
   const deliveryDate = useDeliveryDate();
   return (
     <section className="wrap grid hero" aria-labelledby="h-hero">
       <div className="hero-copy">
+        <p className="eyebrow">Seamless shapewear · Bra built in</p>
         {rating ? (
           <a className="hero-rating" href="#reviews">
             <Stars value={rating.average} />
@@ -207,27 +203,9 @@ export function HomeHero({
               eager
             />
           ) : (
-            <PromptBox text="Editorial portrait, 4:5. A curvy woman (US size 12–14) with long dark wavy hair stands relaxed in the Cocoa Mid-Thigh Bodysuit, three-quarter front angle, cropped from head to mid-thigh, soft smile, one hand resting on her hip. Plain warm light-grey wall (#E8E3DE), soft diffused daylight from the left, natural unretouched skin. Leave the bottom-left corner calm for the product card overlay. No text." />
+            <PromptBox text="Editorial portrait, 4:5. A curvy woman (US size 12–14) with long dark wavy hair stands relaxed in the Cocoa Mid-Thigh Bodysuit, three-quarter front angle, cropped from head to mid-thigh, soft smile, one hand resting on her hip. Plain warm light-grey wall (#E8E3DE), soft diffused daylight from the left, natural unretouched skin. No text." />
           )}
         </div>
-        <a className="hero-card" href={LP_PATH}>
-          {cardImage ? (
-            <img
-              src={shopifyImageUrl(cardImage.url, { width: 144, height: 144, crop: "center" })}
-              alt=""
-              width={72}
-              height={72}
-            />
-          ) : null}
-          <span>
-            <strong>Mid-Thigh Bodysuit</strong>
-            {best ? (
-              <span>
-                From {formatMoney(best.each, best.currencyCode)} each in a {best.quantity}-pack
-              </span>
-            ) : null}
-          </span>
-        </a>
       </div>
     </section>
   );
@@ -287,6 +265,7 @@ export function ShopByShade({ shades, price }: { shades: Shade[]; price: string 
     <section className="section" aria-labelledby="h-shop">
       <div className="wrap grid">
         <div className="head-row">
+          <p className="eyebrow">The shades</p>
           <h2 className="h h-l" id="h-shop">
             Find your shade
           </h2>
@@ -333,6 +312,7 @@ export function BundleBand({ offers }: { offers: BundleOffer[] }) {
     <section className="bundle" aria-labelledby="h-bundle">
       <div className="wrap grid">
         <div className="bundle-copy">
+          <p className="eyebrow">Bundles</p>
           <h2 className="h h-l" id="h-bundle">
             Build your set. Pay less for each.
           </h2>
@@ -400,6 +380,7 @@ export function Benefits({ images }: { images: LpImage[] }) {
     <section className="section" aria-labelledby="h-why">
       <div className="wrap grid">
         <div className="head-row">
+          <p className="eyebrow">Why it works</p>
           <h2 className="h h-l" id="h-why">
             One layer instead of three
           </h2>
@@ -412,9 +393,9 @@ export function Benefits({ images }: { images: LpImage[] }) {
                 {images[index] ? (
                   <SlotImage
                     image={images[index]}
-                    ratio={1}
+                    ratio={4 / 5}
                     widths={[320, 480, 640, 900]}
-                    sizes="(max-width: 520px) 100vw, (max-width: 900px) 160px, 420px"
+                    sizes="(max-width: 900px) 100vw, 420px"
                     className="slot-img"
                   />
                 ) : (
@@ -462,6 +443,7 @@ export function Looks({ images }: { images: LpImage[] }) {
       <div className="wrap">
         <div className="grid">
           <div className="head-row">
+            <p className="eyebrow">How to wear it</p>
             <h2 className="h h-l" id="h-looks">
               Wear it under anything
             </h2>
@@ -502,6 +484,7 @@ export function FitSection() {
     <section className="section fit" id="size" aria-labelledby="h-size">
       <div className="wrap grid">
         <div className="fit-copy">
+          <p className="eyebrow">Size guide</p>
           <h2 className="h h-l" id="h-size">
             Find your size in a minute
           </h2>
@@ -538,6 +521,7 @@ export function ReviewsSummary({ rating, reviews }: { rating: Rating; reviews: R
       <div className="wrap grid">
         <div className="rating-block">
           <div className="rating-big">
+            <p className="eyebrow">Customer reviews</p>
             <h2 className="h h-l" id="h-reviews">
               What our customers say
             </h2>
@@ -617,6 +601,7 @@ export function HomeFaq() {
     <section className="section" aria-labelledby="h-faq" style={{ background: "var(--blush)" }}>
       <div className="wrap grid">
         <div className="faq-head">
+          <p className="eyebrow">Good to know</p>
           <h2 className="h h-l" id="h-faq">
             Questions, answered
           </h2>

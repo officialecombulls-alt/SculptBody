@@ -47,32 +47,32 @@ export function SlotImage({
 
 const BENTO = [
   {
-    className: "tile tile--big",
+    className: "tile",
     ratio: 4 / 5,
-    sizes: "(max-width: 960px) 100vw, 640px",
+    sizes: "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 320px",
     prompt: "Waist-up side profile of a model in the Cocoa bodysuit, one hand on her waist, showing one smooth line from bust to hip. Warm beige backdrop, soft daylight, body unretouched.",
     title: "Smooths without squeezing",
     text: "Light compression through the waist and tummy evens out lines under fitted outfits, and you can still sit, eat and breathe normally.",
   },
   {
-    className: "tile tile--wide",
-    ratio: 16 / 7,
-    sizes: "(max-width: 960px) 100vw, 640px",
+    className: "tile",
+    ratio: 4 / 5,
+    sizes: "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 320px",
     prompt: "Close crop of bust and shoulders in the Black bodysuit: molded cups and wide straps lying flat, model in a low-back top with no bra straps showing.",
     title: "Your bra is built in",
     text: "Molded cups lift and shape without wires. Wide straps spread the weight, so nothing slips or digs in.",
   },
   {
-    className: "tile tile--half",
-    ratio: 1,
+    className: "tile",
+    ratio: 4 / 5,
     sizes: "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 320px",
     prompt: "Model mid-stride in a short summer dress, hem lifted by movement to show the Nude legs ending flat at mid-thigh.",
     title: "No more thigh chafe",
     text: "The legs end right where thighs rub, so dresses work even on hot days.",
   },
   {
-    className: "tile tile--half",
-    ratio: 1,
+    className: "tile",
+    ratio: 4 / 5,
     sizes: "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 320px",
     prompt: "Back view of a model in a tight white ribbed dress, bodysuit underneath: no seams, hooks or panty lines.",
     title: "Nothing to show through",
@@ -89,6 +89,7 @@ export function Bento({ images }: { images: LpImage[] }) {
     <section className="section" aria-labelledby="h-replace">
       <div className="wrap grid">
         <div className="section-head">
+          <p className="eyebrow">Why it works</p>
           <h2 className="display h-l" id="h-replace">
             One layer instead of three
           </h2>
@@ -137,6 +138,7 @@ export function BeforeAfter({ before, after }: { before: LpImage | null; after: 
     <section className="section" aria-labelledby="h-ba">
       <div className="wrap grid">
         <div className="ba-copy">
+          <p className="eyebrow">Side by side</p>
           <h2 className="display h-l" id="h-ba">
             Same dress. Same light.
           </h2>
@@ -199,6 +201,7 @@ export function ShadeFinder({
     <section className="section section--tint" aria-labelledby="h-shades">
       <div className="wrap grid">
         <div className="section-head">
+          <p className="eyebrow">Shade guide</p>
           <h2 className="display h-l" id="h-shades">
             {count} shades, matched to you
           </h2>
@@ -259,6 +262,7 @@ export function SizeGuide() {
     <section className="section" id="size" aria-labelledby="h-size">
       <div className="wrap grid">
         <div className="section-head">
+          <p className="eyebrow">Size guide</p>
           <h2 className="display h-l" id="h-size">
             Find your size in a minute
           </h2>
@@ -365,6 +369,7 @@ export function Faq({ offers }: { offers: BundleOffer[] }) {
     <section className="section section--tint" aria-labelledby="h-faq">
       <div className="wrap grid">
         <div className="faq-head">
+          <p className="eyebrow">Good to know</p>
           <h2 className="display h-l" id="h-faq">
             Questions, answered
           </h2>

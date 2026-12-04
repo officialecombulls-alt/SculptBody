@@ -248,8 +248,6 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <HomeHero
             rating={rating}
             image={metafieldImage(product.homeHeroImage?.reference) ?? HOME_DEFAULT_IMAGES.hero}
-            cardImage={model.shades[0]?.image ?? product.images.nodes[0] ?? null}
-            best={best}
           />
           <Promises />
           <ShopByShade shades={model.shades} price={single ? formatMoney(single.each, single.currencyCode) : null} />

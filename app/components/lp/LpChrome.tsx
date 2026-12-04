@@ -165,7 +165,7 @@ export function Footer({ home = "" }: { home?: string }) {
     <footer className="footer">
       <div className="wrap grid">
         <div className="footer-brand">
-          <BrandLogo height={32} onDark lazy />
+          <BrandLogo height={32} lazy />
           <p>
             Get in touch: <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
           </p>
