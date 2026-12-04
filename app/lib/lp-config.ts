@@ -127,24 +127,24 @@ export const SHADE_STYLES: Record<string, ShadeStyle> = {
   cocoa: {
     label: "Cocoa",
     hex: "#5B3B31",
-    stage: "#EFE2D6",
+    stage: "#F7F7F7",
     description: "Made for deeper skin tones, and for wearing under brown, black and dark prints.",
   },
   "carbon black": {
     label: "Carbon Black",
     hex: "#1B1B1B",
-    stage: "#EAE4DE",
+    stage: "#F7F7F7",
     description: "The easy pick under black and dark clothes, whatever your skin tone.",
   },
   "blush pink": {
     label: "Blush Pink",
     hex: "#E3C29E",
-    stage: "#F4EADF",
+    stage: "#F7F7F7",
     description: "Made for lighter skin tones, and the one to wear under white and pastels.",
   },
 };
 
-export const DEFAULT_SHADE_STYLE: ShadeStyle = { hex: "#D9C7B8", stage: "#EFE4D9", description: "" };
+export const DEFAULT_SHADE_STYLE: ShadeStyle = { hex: "#D9C7B8", stage: "#F7F7F7", description: "" };
 
 /**
  * Body measurements in inches and weight in lbs, from the supplier chart
