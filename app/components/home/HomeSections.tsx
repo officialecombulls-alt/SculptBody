@@ -1,7 +1,7 @@
 
 import { BrandLogo } from "~/components/BrandLogo";
 import { CountdownText, useDeliveryDate, useSaleActive } from "~/components/lp/Countdown";
-import { MobileMenu } from "~/components/lp/LpChrome";
+import { AnnouncementTicker, MobileMenu } from "~/components/lp/LpChrome";
 import { type BundleOffer, type LpImage, type Shade, formatMoney } from "~/components/lp/product";
 import type { Review } from "~/components/lp/Reviews";
 import { SlotImage } from "~/components/lp/Sections";
@@ -52,18 +52,7 @@ export type Rating = { average: number; count: number } | null;
 /* ---------- Announcement, header, footer ---------- */
 
 export function HomeAnnouncement({ maxSavePercent }: { maxSavePercent: number | null }) {
-  const saleActive = useSaleActive();
-  return (
-    <div className="announce" role="region" aria-label="Offer">
-      {saleActive && maxSavePercent ? (
-        <>
-          <strong>{SALE_NAME}:</strong> up to {maxSavePercent}% off bundles. Free shipping worldwide.
-        </>
-      ) : (
-        <>Free worldwide shipping on every order · 30-day returns</>
-      )}
-    </div>
-  );
+  return <AnnouncementTicker maxSavePercent={maxSavePercent} />;
 }
 
 /** `hasReviews` false drops the Reviews links while the reviews section is hidden. */
@@ -133,7 +122,7 @@ export function HomeFooter({ hasReviews }: { hasReviews: boolean }) {
           <span>
             © {new Date().getFullYear()} {BRAND.name}
           </span>
-          <span>Secure checkout by Shopify</span>
+          <span>Secure, encrypted checkout</span>
         </div>
       </div>
     </footer>
@@ -187,7 +176,7 @@ export function HomeHero({
           </span>
           <span>
             <Returns />
-            30-day returns
+            28-day money-back guarantee
           </span>
         </div>
       </div>
@@ -226,7 +215,7 @@ export function Promises() {
       text: "On every order, no minimum",
     },
     { icon: <Truck size={26} stroke="var(--plum)" />, title: `Arrives in about ${DELIVERY_DAYS} days`, text: "Tracking link sent by email" },
-    { icon: <Returns size={26} stroke="var(--plum)" />, title: "30-day returns", text: "Size exchanges, subject to stock" },
+    { icon: <Returns size={26} stroke="var(--plum)" />, title: "28-day money-back guarantee", text: "Or swap for another size, subject to stock" },
     {
       icon: (
         <Svg size={26} stroke="var(--plum)">
@@ -235,7 +224,7 @@ export function Promises() {
         </Svg>
       ),
       title: "Secure checkout",
-      text: "Powered by Shopify",
+      text: "Encrypted payments",
     },
   ];
   return (
@@ -590,7 +579,7 @@ export function HomeFaq() {
     },
     {
       q: "What if it doesn't fit?",
-      a: `You have 30 days to return unworn items or swap for another size, subject to stock. Email ${BRAND.email} and we'll take it from there.`,
+      a: `You have 28 days to return unworn items for your money back, or to swap for another size, subject to stock. Email ${BRAND.email} and we'll take it from there.`,
     },
     {
       q: "How do I wash it?",

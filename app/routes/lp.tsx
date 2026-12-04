@@ -182,7 +182,7 @@ export const handle = { storeChrome: false };
 export const links: Route.LinksFunction = () => fontPreloads;
 
 const LP_DESCRIPTION =
-  "Seamless shaping bodysuit with built-in cups, light tummy and waist control and mid-thigh legs that stop chafing. Wear it all day under dresses and jeans. Cocoa, Carbon Black and Blush Pink, XS to 3XL. Free worldwide shipping and 30-day returns.";
+  "Seamless shaping bodysuit with built-in cups, light tummy and waist control and mid-thigh legs that stop chafing. Wear it all day under dresses and jeans. Cocoa, Carbon Black and Blush Pink, XS to 3XL. Free worldwide shipping and a 28-day money-back guarantee.";
 
 export function meta({ data }: Route.MetaArgs) {
   if (!data?.product) return [{ title: BRAND.name }, { name: "robots", content: "noindex" }];
