@@ -1,0 +1,79 @@
+import "~/styles/lp-styles";
+
+import { gql } from "@shopify/hydrogen";
+
+import { LpPage } from "~/components/lp/LpChrome";
+import { storefrontClientContext } from "~/lib/context";
+import { BRAND, LP_PRODUCT_HANDLE, SALE_END } from "~/lib/lp-config";
+import { fontPreloads } from "~/styles/font-preloads";
+
+import type { Route } from "./+types/policy";
+
+/**
+ * Store policies (/policies/refund-policy, shipping-policy, privacy-policy,
+ * terms-of-service), written in Shopify admin under Settings → Policies.
+ */
+const POLICY_QUERY = gql(`
+  query StorePolicies {
+    shop {
+      privacyPolicy {
+        ...PolicyFields
+      }
+      refundPolicy {
+        ...PolicyFields
+      }
+      shippingPolicy {
+        ...PolicyFields
+      }
+      termsOfService {
+        ...PolicyFields
+      }
+    }
+  }
+  fragment PolicyFields on ShopPolicy {
+    handle
+    title
+    body
+  }
+`);
+
+export const handle = { storeChrome: false };
+
+export const links: Route.LinksFunction = () => fontPreloads;
+
+/**
+ * Policies pasted as plain text start each section with a short title line
+ * ("<p>What we refund<br>…"). Bold that line so sections read as headings.
+ */
+function boldSectionTitles(html: string): string {
+  return html.replace(/<p>([^<]{2,60}?)<br\s*\/?>/g, (match, title: string) =>
+    /[.,:;!?]\s*$/.test(title) || title.trim().startsWith("-") ? match : `<p><strong>${title}</strong><br>`,
+  );
+}
+
+export function meta({ data }: Route.MetaArgs) {
+  return [{ title: `${data?.policy.title ?? "Policy"} | ${BRAND.name}` }];
+}
+
+export async function loader({ context, params }: Route.LoaderArgs) {
+  const storefrontClient = context.get(storefrontClientContext);
+  const { data, errors } = await storefrontClient.graphql(POLICY_QUERY);
+  if (errors?.length) console.error(`Policy query failed: ${errors.map((e) => e.message).join("\n")}`);
+  const shop = data?.shop;
+  const policy = [shop?.privacyPolicy, shop?.refundPolicy, shop?.shippingPolicy, shop?.termsOfService].find(
+    (candidate) => candidate?.handle === params.handle,
+  );
+  // A missing policy means it hasn't been saved in Settings → Policies yet.
+  if (!policy) throw new Response("Not Found", { status: 404 });
+  return { policy: { ...policy, body: boldSectionTitles(policy.body) }, saleActive: Date.now() < SALE_END };
+}
+
+export default function PolicyRoute({ loaderData }: Route.ComponentProps) {
+  const { policy, saleActive } = loaderData;
+  return (
+    <LpPage title={policy.title} home={`/lp/${LP_PRODUCT_HANDLE}`} saleActive={saleActive}>
+      {/* Policy HTML is written by the merchant in Shopify admin. */}
+      <div className="policy-body" dangerouslySetInnerHTML={{ __html: policy.body }} />
+    </LpPage>
+  );
+}
