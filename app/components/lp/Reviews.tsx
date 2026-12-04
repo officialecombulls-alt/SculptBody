@@ -52,7 +52,8 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
     <section className="section revs" id="reviews" aria-labelledby="h-reviews">
       <div className="wrap">
         <header className="revs-head">
-          <h2 id="h-reviews">Reviews</h2>
+          <p className="eyebrow">Customer reviews</p>
+          <h2 id="h-reviews">What customers say</h2>
           {summary ? (
             <p className="revs-summary">
               <span>Rated</span>

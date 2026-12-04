@@ -42,7 +42,11 @@ export function BuyBox(props: BuyBoxProps) {
 
   return (
     <div className="buy">
-      <div style={{ display: "grid", gap: 14 }}>
+      <div className="buy-head">
+        <p className="eyebrow">Seamless shapewear · Bra built in</p>
+        <h1 className="display h-xl" id="pname">
+          {title}
+        </h1>
         {rating ? (
           <a className="rating" href="#reviews">
             <Stars value={rating.average} />
@@ -52,9 +56,6 @@ export function BuyBox(props: BuyBoxProps) {
             </span>
           </a>
         ) : null}
-        <h1 className="display h-xl" id="pname">
-          {title}
-        </h1>
         <p className="lede">
           One seamless layer that smooths your waist, tummy and thighs, lifts with built-in cups and stops thigh
           chafe. Light enough to wear from morning to night.

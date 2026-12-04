@@ -279,3 +279,172 @@ body{margin:0}
 }
 @media (max-width:520px){.home .promises li{padding:18px 0}}
 @media (max-width:960px){.home .fit-table{margin-top:24px}}
+
+/* =====================================================================
+   Sculptbody layout v2: same quiet, editorial look as the product page.
+   Centered section heads with a small label, hairlines instead of filled
+   boxes, square-cornered photos, pill buttons, a light footer.
+   Overrides the rules above.
+   ===================================================================== */
+.home{--r-s:6px;--r-m:8px;--r-l:4px;--sec-y:clamp(72px,8.5vw,128px);--head-gap:clamp(32px,4vw,56px)}
+.home .eyebrow{margin:0;font-size:12px;line-height:1.4;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--plum)}
+.home .h-xxl{font-size:clamp(40px,4.8vw,66px);line-height:1.06}
+.home .h-l{font-size:clamp(30px,3.4vw,46px);line-height:1.12}
+.home .lede{font-size:17px;color:var(--muted)}
+
+/* Buttons */
+.home .btn{border-radius:999px;min-height:54px;padding:0 32px;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.home .btn--ghost:hover{background:var(--ink);color:var(--paper)}
+.home .text-link{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+
+/* Announcement + header: logo on the left, links on the right */
+.home .announce{background:var(--blush);color:var(--ink);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:9px var(--margin)}
+.home .announce strong{font-weight:600}
+.home .header{background:rgba(247,242,236,.94)}
+.home .header .wrap{grid-template-columns:auto 1fr auto;column-gap:36px}
+.home .header .logo{grid-column:1;grid-row:1;justify-self:start}
+.home .header .logo img{height:26px}
+.home .nav{grid-column:2;grid-row:1;justify-self:end;gap:36px}
+.home .header-end{grid-column:3;grid-row:1;gap:36px}
+.home .nav,.home .header-end{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.home .header .menu-btn{grid-column:3;grid-row:1;justify-self:end;margin:0 -10px 0 0}
+@media (max-width:900px){.home .header-end{display:none}}
+
+/* Hero: photo left, copy right; rating sits under the buttons */
+.home .hero{padding-block:clamp(24px,3vw,48px) var(--sec-y);column-gap:clamp(24px,3.6vw,56px)}
+.home .hero-copy{gap:22px}
+.home .hero-copy .lede{max-width:46ch}
+.home .hero-ctas{margin-top:8px}
+.home .hero-rating{order:4;font-size:14px;color:var(--muted)}
+.home .hero-rating strong{color:var(--ink)}
+.home .hero-facts{order:5;gap:12px 28px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.home .hero-facts strong{letter-spacing:.14em}
+.home .hero-img{border-radius:var(--r-l)}
+@media (min-width:961px){
+  .home .hero-media{grid-column:1/7;grid-row:1}
+  .home .hero-copy{grid-column:8/13;grid-row:1}
+}
+
+/* Promises: a quiet strip of short labels */
+.home .promises li{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:12px;padding:22px 16px}
+.home .promises svg{width:20px;height:20px}
+.home .promises strong{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.home .promises li>span>span{display:none}
+@media (max-width:520px){.home .promises li{justify-content:start;padding:16px 0}}
+
+/* Section heads: centered, label above */
+.home .head-row{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start;text-align:center;gap:14px;margin-bottom:var(--head-gap)}
+.home .head-row .lede{max-width:56ch}
+.home .head-row .text-link{margin-top:6px}
+
+/* Shop by shade */
+.home .card{gap:14px}
+.home .card-img{border-radius:var(--r-l)}
+.home .card:hover .card-img{transform:none}
+.home .card-img img{transition:transform .6s ease}
+.home .card:hover .card-img img{transform:scale(1.03)}
+.home .card-name{font-size:20px}
+.home .card-price{font-size:15px;font-weight:500}
+.home .card-sub{font-size:14px;margin-top:-8px}
+
+/* Bundles: centered copy, three hairline panels, button underneath */
+.home .bundle{background:none;color:var(--ink)}
+.home .bundle .wrap{padding-block:0 var(--sec-y);row-gap:0}
+.home .bundle-copy{display:contents}
+.home .bundle-copy>*{grid-column:1/-1;justify-self:center;text-align:center}
+.home .bundle-copy .h{color:var(--ink);margin:14px 0 16px}
+.home .bundle-copy p{color:var(--muted);font-size:17px;max-width:52ch;margin:0 0 var(--head-gap)}
+.home .bundle-copy p.eyebrow{color:var(--plum);font-size:12px;margin:0}
+.home .timer{background:none;border:1px solid var(--line);margin:0 0 32px;justify-self:center}
+.home .bundle .btn--white{order:2;justify-self:center!important;margin-top:40px!important;background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.home .bundle .btn--white:hover{background:var(--btn-hover);border-color:var(--btn-hover);color:var(--paper)}
+.home .tiers{order:1;grid-column:2/12;gap:20px;padding-top:12px}
+.home .tier{background:transparent;border:1px solid var(--line);border-radius:var(--r-m);padding:36px 24px 30px;justify-items:center;text-align:center;gap:10px;color:var(--ink)}
+.home .tier--best{background:#fff;border-color:var(--ink)}
+.home .tier-qty{justify-content:center;opacity:1;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.home .tier-off,.home .tier--best .tier-off{background:transparent;color:var(--plum);border:1px solid currentColor;font-size:10.5px;letter-spacing:.08em;padding:0 6px}
+.home .tier-price{font-size:clamp(32px,3vw,40px)}
+.home .tier-each{opacity:1;color:var(--muted)}
+.home .tier-tag{top:-11px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.home .tier-tag--ghost{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media (max-width:960px){.home .tiers{grid-column:1/-1}}
+
+/* Why it works: numbered portrait tiles */
+.home .benefits{counter-reset:benefit;column-gap:var(--gutter)}
+.home .benefit{counter-increment:benefit;gap:14px}
+.home .benefit-img{aspect-ratio:4/5;border-radius:var(--r-l);margin-bottom:8px}
+.home .benefit h3::before{content:counter(benefit,decimal-leading-zero);display:block;margin-bottom:10px;font:600 12px/1 var(--body);letter-spacing:.18em;color:var(--plum)}
+.home .benefit p{font-size:15px}
+@media (max-width:900px){
+  .home .benefits{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+  .home .benefit{grid-template-columns:1fr;scroll-snap-align:start}
+  .home .benefit-img{grid-row:auto}
+}
+
+/* How to wear it */
+.home .look-img{border-radius:var(--r-l)}
+.home .look figcaption{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+
+/* Size guide: hairline table on Sand */
+.home .fit .table-box{border:0;border-top:1px solid var(--ink);border-radius:0;background:transparent}
+.home .fit thead th{background:transparent;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.home .fit .size-table tr>:first-child,.home .fit .size-table thead tr>:first-child{background:var(--blush)}
+.home .fit th,.home .fit td{border-bottom-color:#D9C2AD}
+.home .unit-toggle{background:transparent;border-color:#D9C2AD}
+.home .fit .text-link:hover{text-decoration-thickness:1px;color:var(--plum)}
+
+/* Reviews: centered head, open cards with a hairline on top */
+.home .rating-block{grid-template-columns:1fr;row-gap:0}
+.home .rating-big{display:contents}
+.home .rating-big>*{grid-column:1/-1;justify-self:center;text-align:center}
+.home .rating-num{display:none}
+.home .rating-big .h{margin:14px 0 18px}
+.home .rating-big .stars{font-size:18px}
+.home .rating-big .lede{font-size:15px;margin:8px 0 var(--head-gap)}
+.home .rating-big .btn{order:2;justify-self:center!important;margin-top:48px}
+.home .rating-side{order:1;grid-column:1/-1}
+.home .ugc{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.home .ugc-review{background:transparent;border-radius:0;border-top:1px solid var(--ink);min-height:0}
+.home .ugc-photo{border-radius:var(--r-l);margin-top:20px}
+.home .ugc-body{padding:20px 0 0;gap:10px}
+.home .ugc-title{font-size:18px}
+.home .ugc-text{font-size:15px;line-height:1.6;color:var(--muted)}
+.home .ugc-name{padding-top:6px;font-size:13px;letter-spacing:.04em}
+.home .ugc-verified{background:transparent;border:1px solid currentColor;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:0 6px}
+@media (max-width:600px){.home .ugc{grid-auto-columns:minmax(240px,80%)}}
+
+/* FAQ: centered head, narrow list */
+.home .faq-head{grid-column:1/-1;justify-items:center;text-align:center;gap:14px;margin-bottom:var(--head-gap)}
+.home .faq-list{grid-column:3/11;margin-top:0;border-top-color:var(--ink)}
+.home summary{font-size:16px;padding:20px 0}
+.home details{border-bottom-color:#D9C2AD}
+@media (max-width:960px){.home .faq-list{grid-column:1/-1}}
+
+/* Closing: Ink panel */
+.home .closing-inner{background:var(--ink);border-radius:var(--r-l)}
+.home .closing-copy .h{color:var(--paper)}
+.home .closing-copy .lede{color:rgba(247,242,236,.78)}
+.home .closing-copy .btn{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.home .closing-copy .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+
+/* Footer: Sand with Ink text */
+.home .footer{background:var(--blush);color:var(--ink)}
+.home .footer-brand img{height:28px}
+.home .footer-brand p,.home .footer a{color:var(--muted)}
+.home .footer a:hover{color:var(--ink)}
+.home .footer-col h2{color:var(--ink);font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.home .legal{border-top-color:#D4BFAC;color:var(--muted)}
+/* Labels on Sand use Ink (no Cocoa on Sand) */
+.home .fit .eyebrow,.home .faq-head .eyebrow{color:var(--ink)}
+/* The bundle band already ends with a full gap, so the next section starts flush */
+.home .bundle + .section{padding-top:0}
+.home .hero{padding-bottom:clamp(40px,5vw,72px)}
+@media (max-width:520px){
+  .home .promises ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home .promises li,.home .promises li+li{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px;padding:18px 6px;border:0}
+  .home .promises strong{font-size:10.5px;line-height:1.5}
+}
+@media (max-width:520px){
+  .home .hero-ctas .btn{flex:1 1 100%}
+  .home .tier{padding:26px 20px 22px}
+}
