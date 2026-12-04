@@ -47,7 +47,7 @@ export function Header({ home = "", hasReviews = true }: { home?: string; hasRev
           <a href={BRAND.trackOrderUrl}>Track my order</a>
         </nav>
         <a className="logo" href={BRAND.homeUrl} aria-label={`${BRAND.name} home`}>
-          <BrandLogo height={18} />
+          <BrandLogo height={15} />
         </a>
       </div>
     </header>
@@ -121,7 +121,7 @@ export function MobileMenu({ links }: { links: MenuLink[] }) {
       >
         <div className="drawer-panel">
           <div className="drawer-head">
-            <BrandLogo height={16} />
+            <BrandLogo height={14} />
             <button className="drawer-close" type="button" onClick={close} aria-label="Close menu">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />
@@ -165,7 +165,7 @@ export function Footer({ home = "" }: { home?: string }) {
     <footer className="footer">
       <div className="wrap grid">
         <div className="footer-brand">
-          <BrandLogo height={20} lazy />
+          <BrandLogo height={17} lazy />
           <p>
             Get in touch: <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
           </p>

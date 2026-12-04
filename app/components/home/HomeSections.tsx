@@ -86,7 +86,7 @@ export function HomeHeader({ hasReviews }: { hasReviews: boolean }) {
           {hasReviews ? <a href="#reviews">Reviews</a> : null}
         </nav>
         <a className="logo" href={BRAND.homeUrl} aria-label={`${BRAND.name} home`}>
-          <BrandLogo height={18} />
+          <BrandLogo height={15} />
         </a>
         <div className="header-end">
           <a className="hide-sm" href={BRAND.trackOrderUrl}>
@@ -106,7 +106,7 @@ export function HomeFooter({ hasReviews }: { hasReviews: boolean }) {
     <footer className="footer">
       <div className="wrap grid">
         <div className="footer-brand">
-          <BrandLogo height={20} lazy />
+          <BrandLogo height={17} lazy />
           <p>{BRAND.tagline}</p>
           <p>
             <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
