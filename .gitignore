@@ -1,0 +1,13 @@
+node_modules
+/.cache
+/build
+/dist
+/.react-router
+.env
+.env.*
+!.env.example
+.DS_Store
+.shopify
+storefront-graphql-env.d.ts
+customer-account-graphql-env.d.ts
+reference/ref-*.png

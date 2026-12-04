@@ -1,0 +1,20 @@
+/* Phone menu drawer (slides in from the left). Shared by the home and landing pages. */
+.drawer{position:fixed;inset:0 auto 0 0;margin:0;padding:0;border:0;width:min(86vw,360px);max-width:none;height:100%;max-height:none;background:#fff;color:var(--ink);transform:translateX(-100%);transition:transform .25s ease}
+.drawer[open]{transform:none}
+@starting-style{.drawer[open]{transform:translateX(-100%)}}
+.drawer.is-closing{transform:translateX(-100%)}
+.drawer::backdrop{background:rgba(0,0,0,.45);transition:opacity .25s ease}
+@starting-style{.drawer[open]::backdrop{opacity:0}}
+.drawer.is-closing::backdrop{opacity:0}
+.drawer-panel{display:flex;flex-direction:column;height:100%;overflow-y:auto}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 14px 20px;border-bottom:1px solid var(--line)}
+.drawer-head img{height:28px;width:auto}
+.drawer-close{width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.drawer-links,.drawer-small{list-style:none;margin:0;padding:0}
+.drawer-links a{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500;text-decoration:none;color:inherit}
+.drawer-small{padding:20px 20px 0;display:grid;gap:12px}
+.drawer-small a{font-size:14px;color:var(--muted);text-decoration:none}
+.drawer-contact{margin:auto 0 0;padding:20px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.drawer-contact a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.drawer,.drawer::backdrop{transition:none}}
+@media(min-width:901px){.drawer{display:none}}

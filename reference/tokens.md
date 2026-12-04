@@ -1,0 +1,35 @@
+# Sculptbody: design tokens
+
+Layout, spacing and type sizes are the same as the original landing and home page designs. Only the colours, fonts and logo below are Sculptbody's own.
+
+## Colours
+| Token | Value | Use |
+|---|---|---|
+| Ink | #1F1A17 | text, primary buttons, announcement bar, footer (`--ink`, `--black`, `--deep`, home `--btn`) |
+| Ink hover | #3A322D | button hover |
+| Cocoa | #6B4A3A | accent: links, tags, badges, selected borders, focus rings, stars, final CTA and home bundle band (`--plum`, `--focus`) |
+| Sand | #E9D5C3 | soft section backgrounds, cards, table heads (`--petal`, `--nude-ground`, `--card`, `--blush`, `--sand`) |
+| Ivory | #F7F2EC | page background, text on Ink and Cocoa (`--paper`) |
+| Muted | #5C5048 | secondary text (AA on Ivory 7.0, on Sand 5.5) |
+| Line | #E2D3C4 | borders, dividers |
+| Stage | #EFE4D9 | gallery and image backgrounds |
+| Selected card | #FFFFFF | selected bundle tier, shade and finder option |
+| Error | #A3233A | form errors (AA on Ivory 6.6) |
+
+Allowed text pairs: Ink on Ivory (15.5), Ink on Sand (12.1), Cocoa on Ivory (7.1), Ivory on Cocoa (7.1), Ivory on Ink (15.5). Never Cocoa on Sand or Ink on Cocoa.
+
+Shade swatches (product colours): Cocoa #5B3B31 · Black #1B1B1B · Nude #E3C29E. Gallery tints: #EFE2D6 · #EAE4DE · #F4EADF.
+
+## Type
+- Headlines: Cardo (400 and 700; headings set at 600 render in 700). Body, UI, buttons and nav: Montserrat 400–800.
+- Self-hosted with @fontsource (latin subset). Preloaded: Cardo 700, Montserrat 400 and 600.
+- Sizes, line heights and letter spacing as in the original design: scale 13 / 15 / 16 / 18 / 22 / 28 / 40 / 56 / 76.
+
+## Logo
+- Horizontal logo, 2400 × 412 px on the Shopify CDN: Ink on light backgrounds (header, menu), Ivory on the dark footer.
+- Header 30 px tall, menu 28 px, footer 32 px.
+- Favicon: `sculptbody-favicon.svg` (CDN) with `/favicon.ico` fallback and `/apple-touch-icon.png`.
+
+## Layout
+- Max width 1320px; margin 40px (20px ≤ 760px); 12-column grid, gutter 24px (16px ≤ 760px).
+- Breakpoints: 960px, 760px, 600px, 480px.
