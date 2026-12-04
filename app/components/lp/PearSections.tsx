@@ -11,7 +11,7 @@ const ZONES = [
   { swatch: "#5B3B31", name: "Back & sides", text: "Seamless knit with no side seams" },
 ];
 
-const CALLOUTS = ["Seamless fit", "Breathable fabric", "All-day comfort", "30-day returns"];
+const CALLOUTS = ["Seamless fit", "Breathable fabric", "All-day comfort", "28-day money back"];
 
 const Check = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
@@ -88,14 +88,14 @@ export function Compression({ image }: { image: LpImage | null }) {
 }
 
 const TRUST = [
-  { icon: "return", title: "30-day returns", text: "Changed your mind or need another size? You have 30 days." },
+  { icon: "return", title: "28-day money-back guarantee", text: "Changed your mind or need another size? You have 28 days to get your money back or swap." },
   {
     icon: "clock",
     title: "Fast delivery",
     text: `Arrives in about ${DELIVERY_DAYS} days, with a tracking link emailed the moment it ships.`,
   },
   { icon: "truck", title: "Free shipping", text: "Free worldwide shipping on every order, no minimum spend." },
-  { icon: "card", title: "Secure checkout", text: "Pay safely through Shopify's encrypted checkout." },
+  { icon: "card", title: "Secure checkout", text: "Pay safely through our encrypted checkout." },
   { icon: "chat", title: "Real help", text: `Questions about fit? Email ${BRAND.email} and a real person will reply.` },
 ];
 

@@ -9,7 +9,7 @@ import { SaleContext, useDeliveryDate, useSaleActive } from "./Countdown";
 function announcementItems(saleActive: boolean, maxSavePercent: number | null) {
   const always = [
     "Free worldwide shipping on every order",
-    "30-day returns",
+    "28-day money-back guarantee",
     `Arrives in about ${DELIVERY_DAYS} days`,
     "Bundle discount applied at checkout",
   ];

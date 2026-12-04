@@ -272,7 +272,7 @@ export function BuyBox(props: BuyBoxProps) {
         ) : null}
         <li>
           <Icon name="card" />
-          <span>Secure checkout, powered by Shopify</span>
+          <span>Secure, encrypted checkout</span>
         </li>
         <li>
           <Icon name="chat" />
@@ -280,7 +280,7 @@ export function BuyBox(props: BuyBoxProps) {
         </li>
         <li>
           <Icon name="return" />
-          <span>30-day returns and size exchanges</span>
+          <span>28-day money-back guarantee and size exchanges</span>
         </li>
         <li>
           <Icon name="tag" />
@@ -368,7 +368,7 @@ export function BuyBox(props: BuyBoxProps) {
             <ul>
               <li>Free shipping worldwide, with tracking by email</li>
               <li>Estimated delivery in {DELIVERY_DAYS} days</li>
-              <li>Returns and exchanges within 30 days of delivery</li>
+              <li>Money back or an exchange within 28 days of delivery</li>
               <li>Items must be unworn, unwashed, in original packaging with tags</li>
               <li>Size exchanges are subject to stock</li>
               <li>Damaged or wrong item? Email us within 24–48 hours of delivery with photos</li>
