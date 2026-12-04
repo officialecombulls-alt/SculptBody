@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { shopifyImageUrl } from "~/lib/image";
-import { RATING_PREVIEW, REVIEW_COUNT_TOTAL } from "~/lib/lp-config";
+import { REVIEW_COUNT_TOTAL, TEST_RATING } from "~/lib/lp-config";
 
 import { Stars } from "./BuyBox";
 import type { LpImage } from "./product";
@@ -18,9 +18,9 @@ export type Review = {
   verified: boolean;
 };
 
-/** `preview` (the ?rating-preview URL) swaps in the RATING_PREVIEW placeholder. */
-export function reviewSummary(reviews: Review[], preview = false) {
-  if (preview) return RATING_PREVIEW;
+/** TEST_RATING (pre-launch only) replaces the real rating while it is set. */
+export function reviewSummary(reviews: Review[]) {
+  if (TEST_RATING) return TEST_RATING;
   if (!reviews.length) return null;
   const average = reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
   const count = Math.max(REVIEW_COUNT_TOTAL ?? 0, reviews.length);
@@ -42,9 +42,9 @@ const PAGE = 5;
  * entries in Shopify admin. With no Active entries the section hides (no invented reviews).
  * "Write a review" is shown but disabled until a review form is connected.
  */
-export function Reviews({ reviews, ratingPreview = false }: { reviews: Review[]; ratingPreview?: boolean }) {
+export function Reviews({ reviews }: { reviews: Review[] }) {
   const [shown, setShown] = useState(PAGE);
-  const summary = reviewSummary(reviews, ratingPreview);
+  const summary = reviewSummary(reviews);
   const anyVerified = reviews.some((review) => review.verified);
   if (!summary) return null;
 

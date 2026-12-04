@@ -79,12 +79,12 @@ export const REVIEW_METAOBJECT_TYPE = "reviews";
 export const REVIEW_COUNT_TOTAL: number | null = null;
 
 /**
- * Placeholder rating for checking the layout with a large review count. Shown only
- * when the page URL ends in ?rating-preview (for example /?rating-preview or
- * /lp/sculptbodysuit?rating-preview). Shoppers on the normal URLs see the real
- * rating from the review entries. Remove once the review app is connected.
+ * PRE-LAUNCH TEST ONLY. While set, every rating line on the home and landing pages
+ * shows this placeholder instead of the real rating from the review entries.
+ * Set it to null before the store takes orders (when the review app is connected):
+ * a made-up review count must never be shown to paying shoppers.
  */
-export const RATING_PREVIEW = { average: 4.8, count: 2371 };
+export const TEST_RATING: { average: number; count: number } | null = { average: 4.8, count: 2371 };
 
 /** "Order now and it arrives by …" = today + this many days (confirmed by the merchant). */
 export const DELIVERY_DAYS = 4;
