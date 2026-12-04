@@ -101,8 +101,8 @@ export type BundleTier = {
 
 export const BUNDLE_TIERS: BundleTier[] = [
   { quantity: 1, name: "1 bodysuit", discountPerUnit: 0 },
-  { quantity: 2, name: "2 bodysuits", tag: "Most popular", discountPerUnit: 5 / 2 },
-  { quantity: 3, name: "3 bodysuits", tag: "Best value", discountPerUnit: 10 / 3 },
+  { quantity: 2, name: "2 bodysuits", tag: "Most Popular", discountPerUnit: 5 / 2 },
+  { quantity: 3, name: "3 bodysuits", tag: "Best Value", discountPerUnit: 10 / 3 },
 ];
 
 /** Tier selected when the page loads. */
@@ -121,19 +121,19 @@ export const SHADE_STYLES: Record<string, ShadeStyle> = {
     label: "Cocoa",
     hex: "#5B3B31",
     stage: "#EFE2D6",
-    description: "For deeper skin tones, and under brown, black or dark prints.",
+    description: "Made for deeper skin tones, and for wearing under brown, black and dark prints.",
   },
   "carbon black": {
     label: "Carbon Black",
     hex: "#1B1B1B",
     stage: "#EAE4DE",
-    description: "Under black and dark clothes, whatever your skin tone.",
+    description: "The easy pick under black and dark clothes, whatever your skin tone.",
   },
   "blush pink": {
     label: "Blush Pink",
     hex: "#E3C29E",
     stage: "#F4EADF",
-    description: "For lighter skin tones, and the one to wear under white.",
+    description: "Made for lighter skin tones, and the one to wear under white and pastels.",
   },
 };
 
@@ -197,7 +197,7 @@ const CDN = "https://cdn.shopify.com/s/files/1/0967/0993/5399/files";
 export const HOME_DEFAULT_IMAGES = {
   hero: {
     url: `${CDN}/1._Three_Women_in_Seamless_Shapewear.webp?v=1796131419`,
-    altText: "Three women in the Sculpt Bodysuit in Cocoa, Nude and Black",
+    altText: "Three women in the Mid-Thigh Bodysuit in Cocoa, Blush Pink and Carbon Black",
     width: 1200,
     height: 1311,
   },
@@ -247,6 +247,13 @@ export const HOME_DEFAULT_IMAGES = {
       height: 1448,
     },
   ],
+  /** Shown in the closing band until custom.home_closing_image is set. */
+  closing: {
+    url: `${CDN}/Chocolate_Brown_Seamless_Bodysuit_Portrait.webp?v=1796035726`,
+    altText: "Woman wearing the Cocoa Mid-Thigh Bodysuit",
+    width: 1254,
+    height: 1254,
+  },
 } as const;
 
 /**
@@ -257,7 +264,7 @@ export const LP_DEFAULT_IMAGES = {
   bento: [
     {
       url: `${CDN}/Cocoa_Seamless_Shapewear_Silhouette.webp?v=1796035726`,
-      altText: "Full-length silhouette of a woman in the Cocoa Sculpt Bodysuit",
+      altText: "Full-length silhouette of a woman in the Cocoa Mid-Thigh Bodysuit",
       width: 1024,
       height: 1536,
     },
@@ -282,7 +289,7 @@ export const LP_DEFAULT_IMAGES = {
   ],
   compression: {
     url: `${CDN}/Chocolate_Seamless_Shapewear_Bodysuit.webp?v=1796035727`,
-    altText: "Model wearing the Cocoa Sculpt Bodysuit",
+    altText: "Model wearing the Cocoa Mid-Thigh Bodysuit",
     width: 1122,
     height: 1402,
   },
@@ -294,7 +301,7 @@ export const LP_DEFAULT_IMAGES = {
   },
   after: {
     url: `${CDN}/Chocolate_Brown_Seamless_Bodysuit_Portrait.webp?v=1796035726`,
-    altText: "The same look worn with the Sculpt Bodysuit underneath",
+    altText: "The same look worn with the Mid-Thigh Bodysuit underneath",
     width: 1254,
     height: 1254,
   },

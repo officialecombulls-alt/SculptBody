@@ -21,8 +21,8 @@ Allowed text pairs: Ink on Ivory (15.5), Ink on Sand (12.1), Cocoa on Ivory (7.1
 Shade swatches (product colours): Cocoa #5B3B31 · Black #1B1B1B · Nude #E3C29E. Gallery tints: #EFE2D6 · #EAE4DE · #F4EADF.
 
 ## Type
-- Headlines: Cardo (400 and 700; headings set at 600 render in 700). Body, UI, buttons and nav: Montserrat 400–800.
-- Self-hosted with @fontsource (latin subset). Preloaded: Cardo 700, Montserrat 400 and 600.
+- Headlines: Marcellus (one weight, 400; headings are set at 400, never bold). Body, UI, buttons and nav: Jost 400–700.
+- Self-hosted with @fontsource (latin subset). Preloaded: Marcellus 400, Jost 400 and 500.
 - Sizes, line heights and letter spacing as in the original design: scale 13 / 15 / 16 / 18 / 22 / 28 / 40 / 56 / 76.
 
 ## Logo

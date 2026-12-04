@@ -52,7 +52,7 @@ const BENTO = [
     sizes: "(max-width: 960px) 100vw, 640px",
     prompt: "Waist-up side profile of a model in the Cocoa bodysuit, one hand on her waist, showing one smooth line from bust to hip. Warm beige backdrop, soft daylight, body unretouched.",
     title: "Smooths without squeezing",
-    text: "Light compression through the waist and tummy evens out lines under fitted outfits. You can still sit, eat and breathe normally.",
+    text: "Light compression through the waist and tummy evens out lines under fitted outfits, and you can still sit, eat and breathe normally.",
   },
   {
     className: "tile tile--wide",
@@ -60,23 +60,23 @@ const BENTO = [
     sizes: "(max-width: 960px) 100vw, 640px",
     prompt: "Close crop of bust and shoulders in the Black bodysuit: molded cups and wide straps lying flat, model in a low-back top with no bra straps showing.",
     title: "Your bra is built in",
-    text: "Molded cups lift without wires. Wide straps spread the weight so nothing slips or digs in.",
+    text: "Molded cups lift and shape without wires. Wide straps spread the weight, so nothing slips or digs in.",
   },
   {
     className: "tile tile--half",
     ratio: 1,
     sizes: "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 320px",
     prompt: "Model mid-stride in a short summer dress, hem lifted by movement to show the Nude legs ending flat at mid-thigh.",
-    title: "No thigh chafe",
-    text: "The legs end where thighs rub, so dresses work on hot days.",
+    title: "No more thigh chafe",
+    text: "The legs end right where thighs rub, so dresses work even on hot days.",
   },
   {
     className: "tile tile--half",
     ratio: 1,
     sizes: "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 320px",
     prompt: "Back view of a model in a tight white ribbed dress, bodysuit underneath: no seams, hooks or panty lines.",
-    title: "Invisible under tight fits",
-    text: "No side seams, hooks or panty lines to show through.",
+    title: "Nothing to show through",
+    text: "No side seams, hooks or panty lines under fitted clothes.",
   },
 ];
 
@@ -93,7 +93,8 @@ export function Bento({ images }: { images: LpImage[] }) {
             One layer instead of three
           </h2>
           <p className="lede">
-            It does the job of your bra, your shaping shorts and your anti-chafe shorts, in one seamless piece.
+            Your bra, your shaping shorts and your anti-chafe shorts, replaced by one seamless piece you can wear
+            all day.
           </p>
         </div>
         <div className="bento">
@@ -140,7 +141,8 @@ export function BeforeAfter({ before, after }: { before: LpImage | null; after: 
             Same dress. Same light.
           </h2>
           <p className="lede">
-            Drag the line to compare the same person in the same dress, with and without the bodysuit underneath.
+            The only difference is what's underneath. Drag the line to compare the same look with and without the
+            bodysuit.
           </p>
         </div>
         <div className="ba" style={{ ["--pos" as string]: `${position}%` }}>
@@ -201,7 +203,8 @@ export function ShadeFinder({
             {count} shades, matched to you
           </h2>
           <p className="lede">
-            Shapewear disappears when it matches your skin, not your outfit. Pick the shade closest to yours.
+            Shapewear blends in best when it matches your skin, not your outfit. Pick the shade closest to
+            yours.
           </p>
         </div>
         <div className="finder">
@@ -214,7 +217,7 @@ export function ShadeFinder({
                   .map((width) => `${shopifyImageUrl(shade.image!.url, { width })} ${width}w`)
                   .join(", ")}
                 sizes="(max-width: 960px) 100vw, 640px"
-                alt={`Sculpt Bodysuit in ${shade.label}`}
+                alt={`Mid-Thigh Bodysuit in ${shade.label}`}
                 width={900}
                 height={900}
                 loading="lazy"
@@ -257,17 +260,18 @@ export function SizeGuide() {
       <div className="wrap grid">
         <div className="section-head">
           <h2 className="display h-l" id="h-size">
-            Find your size
+            Find your size in a minute
           </h2>
           <p className="lede">
-            Measure your bust, your natural waist and the widest part of your hips, then match them below.
+            Grab a soft tape measure and check three spots: your bust, your natural waist and the widest part of
+            your hips. Then match them below.
           </p>
         </div>
         <div className="fit-table">
           <SizeTable />
           <p className="tip">
-            <strong>Between two sizes?</strong> If your waist and hip fall in different sizes, choose the size that
-            matches the larger measurement.
+            <strong>Between two sizes?</strong> Go with your larger measurement. The last column tells you exactly
+            which size to order.
           </p>
         </div>
         <div className="label-col">
@@ -319,7 +323,7 @@ function bundleSentence(offers: BundleOffer[]) {
     const price = formatMoney(offer.each, offer.currencyCode);
     if (offer.quantity === 1) return `1 for ${price}`;
     const last = index === offers.length - 1;
-    return `${offer.quantity}${last ? " or more" : ""} for ${price} each`;
+    return `${offer.quantity} for ${price} each`;
   });
   return parts.length > 1 ? `${parts.slice(0, -1).join(", ")}, ${parts[parts.length - 1]}` : parts[0] ?? "";
 }
@@ -329,7 +333,7 @@ export function Faq({ offers }: { offers: BundleOffer[] }) {
   const items: Array<[string, string]> = [
     [
       "How strong is the compression?",
-      "Light. It smooths and evens out lines rather than cinching you in, so it stays comfortable for a full day. If you want a waist-trainer squeeze, this isn’t it.",
+      "Light. It smooths and evens out lines rather than squeezing you in, so it stays comfortable from morning to night. If you want a waist-trainer squeeze, this isn’t it.",
     ],
     [
       "Is there an opening for the bathroom?",
@@ -341,7 +345,7 @@ export function Faq({ offers }: { offers: BundleOffer[] }) {
     ],
     [
       "Will it show under tight or white clothes?",
-      "There are no side seams, hooks or panty lines. Under white or light fabrics, choose the shade closest to your skin.",
+      "There are no side seams, hooks or panty lines to show through. Under white or light fabrics, choose the shade closest to your skin tone, not the color of your clothes.",
     ],
     [
       "Will the legs roll up?",
@@ -354,7 +358,7 @@ export function Faq({ offers }: { offers: BundleOffer[] }) {
     ],
     [
       "How does the bundle discount work?",
-      `The more you add, the less each costs: ${bundleSentence(offers)}. Mix any shades and sizes. The discount applies at checkout automatically.`,
+      `The more you add, the less each costs: ${bundleSentence(offers)}. Mix any shades and sizes. The discount comes off automatically at checkout, no code needed.`,
     ],
   ];
   return (
@@ -397,7 +401,7 @@ export function FinalCta({ best }: { best: BundleOffer | undefined }) {
           <h2 className="display h-l" id="h-final">
             {heading}
           </h2>
-          <p>Plus free shipping worldwide. Mix any shades and sizes.</p>
+          <p>One to wear, one to spare, one in the wash. Mix any shades and sizes, with free shipping worldwide.</p>
         </div>
         <div className="final-act">
           {saleActive ? (

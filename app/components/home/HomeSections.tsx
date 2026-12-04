@@ -61,7 +61,7 @@ export function HomeAnnouncement({ maxSavePercent }: { maxSavePercent: number | 
           <strong>{SALE_NAME}:</strong> up to {maxSavePercent}% off bundles. Free shipping worldwide.
         </>
       ) : (
-        <>Free shipping worldwide, with tracking by email.</>
+        <>Free worldwide shipping on every order · 30-day returns</>
       )}
     </div>
   );
@@ -117,7 +117,7 @@ export function HomeFooter({ hasReviews }: { hasReviews: boolean }) {
         </div>
         <nav className="footer-col" aria-labelledby="f-shop">
           <h2 id="f-shop">Shop</h2>
-          <a href={LP_PATH}>Sculpt Bodysuit</a>
+          <a href={LP_PATH}>Mid-Thigh Bodysuit</a>
           <a href="#size">Size guide</a>
           {hasReviews ? <a href="#reviews">Reviews</a> : null}
           <a href={BRAND.trackOrderUrl}>Track my order</a>
@@ -167,11 +167,12 @@ export function HomeHero({
           </a>
         ) : null}
         <h1 className="h h-xxl" id="h-hero">
-          Smooth under everything you wear.
+          Smooth from bust to thigh, in one seamless layer.
         </h1>
         <p className="lede">
-          The Sculpt Bodysuit replaces your bra, your shaping shorts and your anti-chafe shorts. Seamless light
-          compression, built-in cups and mid-thigh legs, in three shades matched to skin.
+          The Mid-Thigh Bodysuit does the job of three: molded cups instead of a bra, light compression instead of
+          shaping shorts, and mid-thigh legs instead of anti-chafe shorts. Comfortable enough to wear from morning
+          to night.
         </p>
         <div className="hero-ctas">
           <a className="btn" href={LP_PATH}>
@@ -205,7 +206,7 @@ export function HomeHero({
               eager
             />
           ) : (
-            <PromptBox text="Editorial portrait, 4:5. A curvy woman (US size 12–14) with long dark wavy hair stands relaxed in the Cocoa Sculpt Bodysuit, three-quarter front angle, cropped from head to mid-thigh, soft smile, one hand resting on her hip. Plain warm light-grey wall (#E8E3DE), soft diffused daylight from the left, natural unretouched skin. Leave the bottom-left corner calm for the product card overlay. No text." />
+            <PromptBox text="Editorial portrait, 4:5. A curvy woman (US size 12–14) with long dark wavy hair stands relaxed in the Cocoa Mid-Thigh Bodysuit, three-quarter front angle, cropped from head to mid-thigh, soft smile, one hand resting on her hip. Plain warm light-grey wall (#E8E3DE), soft diffused daylight from the left, natural unretouched skin. Leave the bottom-left corner calm for the product card overlay. No text." />
           )}
         </div>
         <a className="hero-card" href={LP_PATH}>
@@ -218,7 +219,7 @@ export function HomeHero({
             />
           ) : null}
           <span>
-            <strong>Sculpt Bodysuit</strong>
+            <strong>Mid-Thigh Bodysuit</strong>
             {best ? (
               <span>
                 From {formatMoney(best.each, best.currencyCode)} each in a {best.quantity}-pack
@@ -243,9 +244,9 @@ export function Promises() {
         </Svg>
       ),
       title: "Free worldwide shipping",
-      text: "No minimum spend",
+      text: "On every order, no minimum",
     },
-    { icon: <Truck size={26} stroke="var(--plum)" />, title: `Arrives in about ${DELIVERY_DAYS} days`, text: "Tracking link by email" },
+    { icon: <Truck size={26} stroke="var(--plum)" />, title: `Arrives in about ${DELIVERY_DAYS} days`, text: "Tracking link sent by email" },
     { icon: <Returns size={26} stroke="var(--plum)" />, title: "30-day returns", text: "Size exchanges, subject to stock" },
     {
       icon: (
@@ -255,7 +256,7 @@ export function Promises() {
         </Svg>
       ),
       title: "Secure checkout",
-      text: "Shopify payments",
+      text: "Powered by Shopify",
     },
   ];
   return (
@@ -286,10 +287,11 @@ export function ShopByShade({ shades, price }: { shades: Shade[]; price: string 
       <div className="wrap grid">
         <div className="head-row">
           <h2 className="h h-l" id="h-shop">
-            Shop by shade
+            Find your shade
           </h2>
           <p className="lede muted">
-            Pick the shade closest to your skin and it disappears under clothes. Mix shades in any bundle.
+            Shapewear blends in best when it matches your skin, not your outfit. Pick the shade closest to yours,
+            and mix shades in any bundle.
           </p>
         </div>
         <div className="products">
@@ -298,7 +300,7 @@ export function ShopByShade({ shades, price }: { shades: Shade[]; price: string 
               <div className="card-img" style={{ background: shade.stage }}>
                 {shade.image ? (
                   <SlotImage
-                    image={{ ...shade.image, altText: `Sculpt Bodysuit in ${shade.label}` }}
+                    image={{ ...shade.image, altText: `Mid-Thigh Bodysuit in ${shade.label}` }}
                     ratio={4 / 5}
                     widths={[400, 600, 800, 1000]}
                     sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 420px"
@@ -331,9 +333,9 @@ export function BundleBand({ offers }: { offers: BundleOffer[] }) {
       <div className="wrap grid">
         <div className="bundle-copy">
           <h2 className="h h-l" id="h-bundle">
-            The more you add, the less each costs.
+            Build your set. Pay less for each.
           </h2>
-          <p>Mix any shades and sizes. The discount is applied at checkout, no code needed.</p>
+          <p>Mix any shades and sizes. Your bundle discount comes off automatically at checkout, no code needed.</p>
           {saleActive ? (
             <div className="timer">
               <span>{SALE_NAME} price ends in</span>
@@ -374,19 +376,19 @@ export function BundleBand({ offers }: { offers: BundleOffer[] }) {
 const BENEFITS = [
   {
     title: "Your bra is built in",
-    text: "Molded cups lift without wires. Wide straps spread the weight so nothing slips.",
+    text: "Molded cups lift and shape without wires. Wide straps spread the weight, so nothing slips or digs in.",
     prompt:
       "Tight close-up of chest and shoulders in the Cocoa bodysuit, front three-quarter, cropped chin to below the bust band. Molded cups with a natural lift and no wire outline, wide straps lying flat. Light-grey wall, soft daylight, 1:1.",
   },
   {
     title: "Smooths without squeezing",
-    text: "Light compression evens out lines under fitted clothes. You can still sit, eat and breathe.",
+    text: "Light compression evens out your waist, tummy and hips under fitted clothes, and you can still sit, eat and breathe.",
     prompt:
       "Side-profile close-up from under the bust to the upper thigh in the Cocoa bodysuit, hand resting on the waist. One smooth line over waist and hip, no rolls at any edge. Light-grey wall, soft daylight, 1:1.",
   },
   {
-    title: "No thigh chafe",
-    text: "The legs end right where thighs rub, so dresses work on hot days.",
+    title: "No more thigh chafe",
+    text: "The legs end at mid-thigh, right where thighs rub, so dresses work even on the hottest days.",
     prompt:
       "Close-up of the upper thighs mid-step, a cream linen dress hem lifted by movement to show the Cocoa leg ending flat at mid-thigh, not rolled. Light-grey wall, soft daylight, 1:1.",
   },
@@ -400,7 +402,7 @@ export function Benefits({ images }: { images: LpImage[] }) {
           <h2 className="h h-l" id="h-why">
             One layer instead of three
           </h2>
-          <p className="lede muted">Everything the bodysuit does, without anything digging in.</p>
+          <p className="lede muted">A bra, shaping shorts and anti-chafe shorts, replaced by one seamless piece.</p>
         </div>
         <div className="benefits">
           {BENEFITS.map((benefit, index) => (
@@ -460,7 +462,7 @@ export function Looks({ images }: { images: LpImage[] }) {
         <div className="grid">
           <div className="head-row">
             <h2 className="h h-l" id="h-looks">
-              Wear it under
+              Wear it under anything
             </h2>
             <a className="text-link" href={LP_PATH}>
               Shop the bodysuit
@@ -500,12 +502,12 @@ export function FitSection() {
       <div className="wrap grid">
         <div className="fit-copy">
           <h2 className="h h-l" id="h-size">
-            Find your size
+            Find your size in a minute
           </h2>
-          <p className="lede">Measure your bust, natural waist and the widest part of your hips.</p>
+          <p className="lede">Grab a soft tape measure and check three spots: your bust, your natural waist and the widest part of your hips.</p>
           <p className="muted">
-            If your waist and hip fall in different sizes, choose the size that matches the larger measurement. The
-            last column shows which size to order.
+            Between two sizes? Go with your larger measurement. The last column tells you exactly which size to
+            order.
           </p>
           <a className="text-link" href={`${LP_PATH}#buy`} style={{ justifySelf: "start" }}>
             Shop your size
@@ -535,7 +537,7 @@ export function ReviewsSummary({ rating, reviews }: { rating: Rating; reviews: R
         <div className="rating-block">
           <div className="rating-big">
             <h2 className="h h-l" id="h-reviews">
-              What customers say
+              What our customers say
             </h2>
             <span className="rating-num" aria-hidden="true">
               {rating.average.toFixed(1)}
@@ -590,7 +592,7 @@ export function HomeFaq() {
   const items = [
     {
       q: "How strong is the compression?",
-      a: "Light. It smooths and evens out lines rather than cinching you in, so it stays comfortable all day.",
+      a: "Light. It smooths and evens out lines rather than squeezing you in, so you can wear it comfortably all day.",
     },
     {
       q: "Is there an opening for the bathroom?",
@@ -602,7 +604,7 @@ export function HomeFaq() {
     },
     {
       q: "What if it doesn't fit?",
-      a: `You have 30 days to return unworn items or exchange for another size, subject to stock. Email ${BRAND.email} to start.`,
+      a: `You have 30 days to return unworn items or swap for another size, subject to stock. Email ${BRAND.email} and we'll take it from there.`,
     },
     {
       q: "How do I wash it?",
@@ -646,14 +648,17 @@ export function Closing({ best, image }: { best: BundleOffer | undefined; image:
       ? `${NUMBER_WORDS[best.quantity] ?? best.quantity} bodysuits, ${formatMoney(best.each, best.currencyCode)} each.`
       : "Smooth under everything you wear.";
   return (
-    <section className="section closing" aria-labelledby="h-close" style={{ paddingTop: "clamp(72px,9vw,128px)" }}>
+    <section className="section closing" aria-labelledby="h-close" style={{ paddingTop: "var(--sec-y)" }}>
       <div className="wrap grid">
         <div className="closing-inner">
           <div className="closing-copy">
             <h2 className="h h-l" id="h-close">
               {heading}
             </h2>
-            <p className="lede">Mix Cocoa, Carbon Black and Blush Pink in any sizes. Free shipping worldwide.</p>
+            <p className="lede">
+              One to wear, one to spare, one in the wash. Mix Cocoa, Carbon Black and Blush Pink in any sizes, with
+              free shipping worldwide.
+            </p>
             <a className="btn" href={`${LP_PATH}#buy`} style={{ justifySelf: "start" }}>
               Choose your bundle
             </a>
@@ -668,7 +673,7 @@ export function Closing({ best, image }: { best: BundleOffer | undefined; image:
                 className="slot-img"
               />
             ) : (
-              <PromptBox text="Flat lay of three Sculpt Bodysuits folded side by side, Cocoa, Carbon Black and Blush Pink, on a soft linen surface, top-down, soft daylight, generous empty space. No text." />
+              <PromptBox text="Flat lay of three Mid-Thigh Bodysuits folded side by side, Cocoa, Carbon Black and Blush Pink, on a soft linen surface, top-down, soft daylight, generous empty space. No text." />
             )}
           </div>
         </div>

@@ -7,8 +7,8 @@
   --stage:#EFE4D9; --focus:#6B4A3A; --deep:#1F1A17; --sand:#E9D5C3; --selected:#FFFFFF; --star-off:#D8C3AF;
   --r-s:10px; --r-m:16px; --r-l:24px;
   --maxw:1320px; --gutter:24px; --margin:40px;
-  --serif:Cardo, Georgia, "Times New Roman", serif;
-  --sans:Montserrat, "Helvetica Neue", Arial, sans-serif;
+  --serif:Marcellus, Georgia, "Times New Roman", serif;
+  --sans:Jost, "Helvetica Neue", Arial, sans-serif;
 }
 @media(max-width:760px){
 .lp{--gutter:16px;--margin:20px}
@@ -28,7 +28,7 @@
 .lp .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--margin)}
 .lp .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
 /* Type scale: 13 / 15 / 16 / 18 / 22 / 28 / 40 / 56 / 76 */
-.lp .display{font-family:var(--serif);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0}
+.lp .display{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.12;margin:0}
 .lp .h-xl{font-size:clamp(40px,6.2vw,76px)}
 .lp .h-l{font-size:clamp(34px,4.4vw,56px)}
 .lp .h-m{font-size:clamp(28px,3vw,40px)}
@@ -157,7 +157,7 @@
 .lp .tile .media{aspect-ratio:4/3}
 .lp .tile .media .prompt{border-radius:0;border-width:0 0 1.5px 0}
 .lp .tile-body{padding:24px 28px 28px;display:grid;gap:8px}
-.lp .tile h3{margin:0;font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.2;letter-spacing:-.02em}
+.lp .tile h3{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2;letter-spacing:-.01em}
 .lp .tile p{margin:0;max-width:44ch}
 .lp .tile--big{grid-column:1/7;grid-row:span 2}
 .lp .tile--big .media{aspect-ratio:auto;flex:1;min-height:360px}
@@ -207,7 +207,7 @@
 .lp .finder-opt:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
 .lp .finder-opt input{position:absolute;opacity:0;pointer-events:none}
 .lp .finder-opt .dot{width:52px;height:52px}
-.lp .finder-name{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.02em;line-height:1.2;display:block}
+.lp .finder-name{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:0;line-height:1.2;display:block}
 .lp .finder-desc{font-size:15px;color:var(--muted);display:block;margin-top:4px}
 .lp .finder-side .btn{margin-top:8px}
 @media(max-width:960px){
@@ -237,13 +237,13 @@
 .lp td{font-variant-numeric:tabular-nums}
 .lp .care{position:relative;background:var(--paper);border:1.5px solid var(--plum);border-radius:6px 6px 18px 18px;padding:40px 28px 28px;box-shadow:0 0 0 6px var(--paper),0 0 0 7.5px var(--line)}
 .lp .care::before{content:"";position:absolute;top:14px;left:50%;width:44px;height:6px;margin-left:-22px;border-radius:3px;background:var(--line)}
-.lp .care h3{margin:0 0 18px;font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:-.02em;text-align:center}
+.lp .care h3{margin:0 0 18px;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:0;text-align:center}
 .lp .care dl{margin:0;display:grid;gap:14px}
 .lp .care dt{font-size:13px;color:var(--muted)}
 .lp .care dd{margin:2px 0 0;font-size:16px}
 .lp .care-icons{display:flex;gap:14px;justify-content:center;padding-top:18px;margin-top:18px;border-top:1px dashed var(--line)}
 /* Reviews: card style */
-.lp .reviews h2{font-family:var(--serif);font-weight:600;letter-spacing:-.03em;font-size:clamp(30px,3.4vw,44px);text-align:center;margin:0 0 40px}
+.lp .reviews h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;font-size:clamp(30px,3.4vw,44px);text-align:center;margin:0 0 40px}
 .lp .review-rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--margin);padding:4px var(--margin) 12px;scrollbar-width:thin}
 .lp .review-rail:focus-visible{outline-offset:-2px}
 .lp .review{flex:0 0 300px;scroll-snap-align:start;background:var(--card);border:1px solid var(--ink);border-radius:20px;padding:15px;display:flex;flex-direction:column;gap:6px;font-size:12px}
@@ -353,13 +353,13 @@ body{margin:0}
 .lp .page-back:hover{text-decoration:underline;text-underline-offset:3px}
 .lp .page h1{font-size:clamp(34px,4.4vw,56px);margin-bottom:32px}
 .lp .policy-body{font-size:16px;line-height:1.7}
-.lp .policy-body h2,.lp .policy-body h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;margin:32px 0 8px}
+.lp .policy-body h2,.lp .policy-body h3{font-family:var(--serif);font-weight:400;letter-spacing:0;margin:32px 0 8px}
 .lp .policy-body p{margin:0 0 16px}
 .lp .policy-body ul,.lp .policy-body ol{padding-left:22px;margin:0 0 16px}
 .lp .policy-body ul{list-style:disc}
 .lp .policy-body a{text-underline-offset:3px}
 .lp .contact-card{background:var(--nude-ground);border-radius:var(--r-l);padding:clamp(24px,4vw,40px);display:grid;gap:16px;margin-bottom:32px}
-.lp .contact-card h2{margin:0;font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.02em}
+.lp .contact-card h2{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:0}
 .lp .contact-card p{margin:0}
 .lp .contact-card .btn{justify-self:start}
 .lp .contact-list{margin:0 0 32px;padding-left:22px;list-style:disc;display:grid;gap:6px}
@@ -372,15 +372,15 @@ body{margin:0}
 @media (max-width:480px){.lp .hide-sm{display:none}.lp .announce{font-size:13px;padding-inline:12px}}
 .lp .thumb{flex-shrink:0}
 
-/* ===== Type scale matched to pearshapewear.com (headings in Cardo, text in Montserrat) ===== */
-.lp{font-size:14px;line-height:22px;letter-spacing:.24px}
+/* ===== Type scale (headings in Marcellus, text in Jost) ===== */
+.lp{font-size:15px;line-height:24px;letter-spacing:.1px}
 .lp .display{letter-spacing:normal}
-.lp .h-xl{font-size:34px;line-height:1.2;font-weight:600}
-.lp .h-l{font-size:34px;line-height:48px;font-weight:500;letter-spacing:.05em}
-.lp .h-m{font-size:26px;line-height:30px;font-weight:600}
-.lp .lede{font-size:14px;line-height:22px}
+.lp .h-xl{font-size:36px;line-height:1.18;font-weight:400}
+.lp .h-l{font-size:clamp(30px,3.4vw,40px);line-height:1.2;font-weight:400;letter-spacing:0}
+.lp .h-m{font-size:28px;line-height:1.2;font-weight:400}
+.lp .lede{font-size:16px;line-height:26px}
 .lp .small{font-size:12px}
-.lp .btn{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.7px}
+.lp .btn{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px}
 .lp .price-now{font-size:24px;font-weight:600}
 .lp .price-was{font-size:16px}
 .lp .price-save{font-size:13px}
@@ -392,29 +392,30 @@ body{margin:0}
 .lp .tier-total{font-size:16px}
 .lp .tier-tag{font-size:11px}
 .lp .pick-label,.lp .size-select,.lp .size-help,.lp .error{font-size:13px}
-.lp .tile h3{font-size:26px;line-height:30px;font-weight:600;letter-spacing:normal}
+.lp .tile h3{font-size:26px;line-height:32px;font-weight:400;letter-spacing:normal}
 .lp .tile--half h3{font-size:22px;line-height:28px}
-.lp .tile p,.lp .finder-desc,.lp .tip,.lp .final-copy p{font-size:14px;line-height:22px}
+.lp .tile p,.lp .finder-desc,.lp .tip,.lp .final-copy p{font-size:15px;line-height:24px}
 .lp .finder-name{font-size:20px;letter-spacing:normal}
 .lp table{font-size:14px}
 .lp thead th{font-size:13px}
 .lp .care h3{font-size:22px;letter-spacing:normal}
 .lp .care dd{font-size:14px}
-.lp summary{font-size:16px;font-weight:400;letter-spacing:.32px}
-.lp details p{font-size:14px;line-height:22px}
+.lp summary{font-size:17px;font-weight:400;letter-spacing:.1px}
+.lp details p{font-size:15px;line-height:24px}
 .lp .footer{font-size:14px}
 .lp .announce{font-size:13px;letter-spacing:.3px}
-.lp .page h1{font-size:34px;line-height:1.2;font-weight:600}
+.lp .page h1{font-size:36px;line-height:1.18;font-weight:400}
 @media (max-width:760px){
-  .lp .h-xl,.lp .page h1{font-size:28px}
-  .lp summary{font-size:14px}
+  .lp .h-xl,.lp .page h1{font-size:30px}
+  .lp .h-l{font-size:30px}
+  .lp summary{font-size:16px}
 }
 
 /* Stars (green, Judge.me style) and the hero rating link */
 .lp .stars{position:relative;display:inline-block;color:var(--star-off);letter-spacing:2px;line-height:1;white-space:nowrap}
 .lp .stars-on{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--plum)}
 .lp .rating{gap:8px}
-.lp .rating-text{font-size:12px;text-decoration:underline;text-underline-offset:2px}
+.lp .rating-text{font-size:13px;text-decoration:underline;text-underline-offset:2px}
 
 /* Below the buy button (Pear layout, Sculptbody details) */
 .lp .ship-box{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;background:var(--sand);padding:15px;font-size:14px;line-height:22px}
@@ -422,7 +423,7 @@ body{margin:0}
 .lp .ship-box b{font-weight:700}
 .lp .ship-box u{font-weight:600;text-underline-offset:2px}
 .lp .perks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.lp .perks li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;font-size:13px;font-weight:500;letter-spacing:.65px}
+.lp .perks li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;font-size:14px;font-weight:500;letter-spacing:.1px}
 .lp .info-acc{border-top:1px solid var(--line)}
 .lp .info-acc details{border-bottom:1px solid var(--line)}
 .lp .info-acc summary{padding:18px 0;grid-template-columns:1fr 16px}
@@ -437,14 +438,14 @@ body{margin:0}
 .lp .comp{background:var(--sand)}
 .lp .comp .grid{align-items:center;row-gap:40px}
 .lp .comp-copy{grid-column:1/7}
-.lp .comp-kicker{margin:0 0 8px;font-size:16px}
+.lp .comp-kicker{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--plum)}
 .lp .comp-title{margin:0}
 .lp .comp-sub{margin:8px 0 28px;font-size:16px;color:var(--muted)}
 .lp .comp-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:420px}
 .lp .comp-list li{display:grid;grid-template-columns:44px 1fr;gap:20px;align-items:center;background:var(--paper);border-radius:10px;padding:14px 20px}
 .lp .comp-swatch{width:44px;height:10px;border-radius:5px}
-.lp .comp-list strong{display:block;font-size:14px;font-weight:700}
-.lp .comp-list span span{font-size:13px}
+.lp .comp-list strong{display:block;font-size:15px;font-weight:600}
+.lp .comp-list span span{font-size:14px;color:var(--muted)}
 .lp .comp-visual{grid-column:7/13;position:relative;padding:24px 0}
 .lp .comp-media{position:relative;width:min(100%,400px);aspect-ratio:4/5;margin-inline:auto;border-radius:var(--r-l);overflow:hidden;background:var(--stage)}
 .lp .comp-media img{width:100%;height:100%;object-fit:contain}
@@ -468,14 +469,14 @@ body{margin:0}
 .lp .trust{padding-block:56px;border-top:1px solid var(--sand)}
 .lp .trust-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;text-align:center}
 .lp .trust-list li{display:grid;justify-items:center;gap:10px;align-content:start}
-.lp .trust-list strong{font-size:16px;font-weight:700}
+.lp .trust-list strong{font-size:16px;font-weight:600}
 .lp .trust-list p{margin:0;font-size:14px;line-height:22px;color:var(--muted)}
 @media (max-width:960px){.lp .trust-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.lp .trust-list li:last-child{grid-column:1/-1}}
 
 /* Reviews (Pear / Judge.me list style) */
 .lp .revs .wrap{max-width:1100px}
 .lp .revs-head{display:grid;justify-items:center;gap:14px;text-align:center;margin-bottom:32px}
-.lp .revs-head h2{margin:0;font-family:var(--serif);font-weight:500;font-size:34px;line-height:48px;letter-spacing:.05em}
+.lp .revs-head h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.2;letter-spacing:0}
 .lp .revs-summary{margin:0;display:flex;align-items:center;gap:10px;font-size:14px}
 .lp .revs-summary strong{font-size:22px;font-weight:700}
 .lp .revs-verified{display:inline-flex;align-items:center;gap:6px;background:var(--sand);padding:2px 8px;font-size:13px}
@@ -531,8 +532,8 @@ body{margin:0}
   .lp .footer .wrap{padding-bottom:104px}
 }
 
-/* Hero buy button: black, "Add to Cart · total" */
-.lp #atc{background:var(--ink);justify-content:center;text-transform:none;font-size:16px;letter-spacing:.3px}
+/* Hero buy button: black, "Buy now · total" */
+.lp #atc{background:var(--ink);justify-content:center;text-transform:none;font-size:17px;font-weight:500;letter-spacing:.3px}
 .lp #atc:hover{background:var(--black-hover)}
 
 /* Phone menu button */
@@ -555,3 +556,16 @@ body{margin:0}
 
 /* Bundle saving badge */
 .lp .tier-off{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--plum);color:var(--paper);font-size:11px;font-weight:700;letter-spacing:.3px;vertical-align:1px}
+
+/* Bundle badges ("Most Popular", "Best Value") sit on the top right edge of their bar */
+.lp .tiers{gap:18px;padding-top:6px}
+.lp .tier-wrap{position:relative}
+.lp .tier .tier-tag{position:absolute;top:-12px;right:16px;z-index:1;line-height:18px;padding:2px 10px;letter-spacing:.3px;white-space:nowrap}
+
+/* Spacing fixes: two tinted sections in a row share one gap instead of doubling it */
+.lp .section--tint + .section--tint{padding-top:0}
+@media (max-width:600px){
+  .lp .comp-visual{gap:10px}
+  .lp .trust-list{gap:28px 16px}
+  .lp .ship-box{padding:14px 16px}
+}

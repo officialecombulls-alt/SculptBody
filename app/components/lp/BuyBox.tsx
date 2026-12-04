@@ -56,8 +56,8 @@ export function BuyBox(props: BuyBoxProps) {
           {title}
         </h1>
         <p className="lede">
-          Smooths your waist, tummy and thighs under fitted clothes. Built-in cups mean no bra, and the light
-          compression is comfortable enough to wear all day.
+          One seamless layer that smooths your waist, tummy and thighs, lifts with built-in cups and stops thigh
+          chafe. Light enough to wear from morning to night.
         </p>
       </div>
 
@@ -93,11 +93,11 @@ export function BuyBox(props: BuyBoxProps) {
       <ul className="checks">
         <li>
           <Check />
-          <span>Seamless, so no lines under bodycon, knits or jeans</span>
+          <span>Seamless knit that lies flat under bodycon, knits and jeans</span>
         </li>
         <li>
           <Check />
-          <span>Built-in cups and wide straps, no bra needed</span>
+          <span>Molded cups and wide straps, so you can skip the bra</span>
         </li>
         <li>
           <Check />
@@ -130,7 +130,7 @@ export function BuyBox(props: BuyBoxProps) {
 
       <fieldset>
         <legend>
-          Bundle <span>(mix shades and sizes)</span>
+          Choose your bundle <span>(mix any shades and sizes)</span>
         </legend>
         <div className="tiers">
           {offers.map((offer) => {
@@ -146,11 +146,9 @@ export function BuyBox(props: BuyBoxProps) {
                     onChange={() => props.onSelect(offer.quantity)}
                   />
                   <span className="radio" aria-hidden="true" />
+                  {offer.tag ? <span className="tier-tag">{offer.tag}</span> : null}
                   <span style={{ display: "grid", gap: 2 }}>
-                    <span className="tier-name">
-                      {offer.name}
-                      {offer.tag ? <span className="tier-tag">{offer.tag}</span> : null}
-                    </span>
+                    <span className="tier-name">{offer.name}</span>
                     <span className="tier-sub">
                       {formatMoney(offer.each, offer.currencyCode)}
                       {offer.quantity > 1 ? " each" : ""}
@@ -248,15 +246,16 @@ export function BuyBox(props: BuyBoxProps) {
       <button className="btn btn--block" type="button" id="atc" onClick={props.onBuy} disabled={pending || !selected}>
         {pending
           ? "Going to checkout…"
-          : `Add to Cart${selected ? ` · ${formatMoney(selected.total, selected.currencyCode)}` : ""}`}
+          : `Buy now${selected ? ` · ${formatMoney(selected.total, selected.currencyCode)}` : ""}`}
       </button>
 
       <div className="ship-box">
         <Icon name="truck" size={26} />
         <p>
-          <b>Free Worldwide Shipping · Arrives in {DELIVERY_DAYS} Days</b>
+          <b>Free worldwide shipping · arrives in about {DELIVERY_DAYS} days</b>
           <br />
-          Order today and get it by <u>{deliveryDate ?? "…"}</u>. Your tracking link is emailed when it ships.
+          Order today and it should arrive by <u>{deliveryDate ?? "…"}</u>. We email your tracking link as soon as it
+          ships.
         </p>
       </div>
 
@@ -265,25 +264,25 @@ export function BuyBox(props: BuyBoxProps) {
           <li>
             <Icon name="star" />
             <span>
-              Highly Rated By Our Customers <span aria-hidden="true">★★★★★</span>
+              Rated {rating.average.toFixed(1)} out of 5 by our customers
             </span>
           </li>
         ) : null}
         <li>
           <Icon name="card" />
-          <span>Secure Shopify Checkout &amp; Trusted Payments</span>
+          <span>Secure checkout, powered by Shopify</span>
         </li>
         <li>
           <Icon name="chat" />
-          <span>Fit &amp; Size Help From Our Team</span>
+          <span>Fit and sizing help from a real person</span>
         </li>
         <li>
           <Icon name="return" />
-          <span>30-Day Returns &amp; Size Exchanges</span>
+          <span>30-day returns and size exchanges</span>
         </li>
         <li>
           <Icon name="tag" />
-          <span>Bundle Discount Applied at Checkout, No Code Needed</span>
+          <span>Bundle discount applied at checkout, no code needed</span>
         </li>
       </ul>
 
@@ -295,7 +294,7 @@ export function BuyBox(props: BuyBoxProps) {
           </summary>
           <div className="info-body">
             <p>
-              <strong>Smooth. Seamless. Bra built in.</strong>
+              <strong>Smooth lines, bra built in, no chafe.</strong>
             </p>
             <ul>
               <li>Smooths your waist, tummy and thighs under fitted clothes</li>

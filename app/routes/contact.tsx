@@ -23,7 +23,7 @@ export default function Contact({ loaderData }: Route.ComponentProps) {
   return (
     <LpPage title="Contact us" home={home} saleActive={loaderData.saleActive}>
       <div className="contact-card">
-        <h2>Email us</h2>
+        <h2>We’re here to help</h2>
         <p>
           Write to <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> and a real person will reply, {BRAND.hours}.
         </p>
@@ -31,7 +31,7 @@ export default function Contact({ loaderData }: Route.ComponentProps) {
           Email {BRAND.email}
         </a>
       </div>
-      <p>To help us answer quickly, include:</p>
+      <p>To get you an answer faster, please include:</p>
       <ul className="contact-list">
         <li>Your order number (it's in your order confirmation email)</li>
         <li>The email address you ordered with</li>
