@@ -569,3 +569,13 @@ body{margin:0}
   .lp .trust-list{gap:28px 16px}
   .lp .ship-box{padding:14px 16px}
 }
+/* Jost sets a little smaller than Montserrat: lift the small text one step */
+.lp .checks{font-size:15px}
+.lp legend{font-size:14px}
+.lp .tier-name{font-size:16px}
+.lp .tier-sub,.lp .tier-was{font-size:14px}
+.lp .tier-total{font-size:17px}
+.lp .rev-body{font-size:15px;line-height:24px}
+.lp .rev-title,.lp .rev-author strong{font-size:14px}
+.lp .ship-box{font-size:15px;line-height:23px}
+.lp .info-body{font-size:15px;line-height:24px}
