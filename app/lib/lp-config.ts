@@ -15,15 +15,13 @@ export const BRAND = {
   /** "Track my order" link. Points to the contact page until there is a real tracking page. */
   trackOrderUrl: "/contact",
   /**
-   * Horizontal wordmark on the Shopify CDN, 2400 × 412 px. `src` is the Ink version
-   * for light backgrounds (header, menu); `srcOnDark` the Ivory one for dark
-   * backgrounds (footer). Rendered by <BrandLogo>, which asks the CDN for a small copy.
+   * Cocoa wordmark on the Shopify CDN, 1200 × 98 px, used in the header, menu and
+   * footer. Rendered by <BrandLogo>, which asks the CDN for a small copy.
    */
   logo: {
-    src: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbody-horizontal-ink-2400w.png?v=1796362042",
-    srcOnDark: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbody-horizontal-ivory-2400w.png?v=1796362047",
-    width: 2400,
-    height: 412,
+    src: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbody-wordmark-cocoa-1200w.png?v=1796393417",
+    width: 1200,
+    height: 98,
   },
   favicon: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbody-favicon.svg?v=1796362025",
 } as const;

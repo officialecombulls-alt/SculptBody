@@ -451,3 +451,8 @@ body{margin:0}
 
 /* Phones and tablets: the hero photo comes first, above the headline */
 @media (max-width:960px){.home .hero-media{order:-1}}
+
+/* Cocoa wordmark (1200 × 98): sized by height, so it stays slim */
+.home .header .logo img{height:18px;width:auto}
+.home .footer-brand img{height:20px;width:auto}
+@media (max-width:600px){.home .header .logo img{height:15px}}
