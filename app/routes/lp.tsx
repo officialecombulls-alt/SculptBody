@@ -26,15 +26,16 @@ import { storefrontClientContext } from "~/lib/context";
 import { type ReviewNode, metafieldImage, metafieldImages, parseReviews, withDefaults } from "~/lib/shopify-data";
 import {
   BRAND,
+  TEST_RATING,
   BUNDLE_TIERS,
   DEFAULT_BUNDLE_QUANTITY,
   LP_DEFAULT_IMAGES,
   REVIEW_METAOBJECT_TYPE,
   SALE_END,
-  SALE_NAME,
   SIZE_ATTRIBUTE,
   SIZE_CHART,
 } from "~/lib/lp-config";
+import { SITE_URL, absoluteUrl, jsonLd, seoTags } from "~/lib/seo";
 import { fontPreloads } from "~/styles/font-preloads";
 
 import type { Route } from "./+types/lp";
@@ -180,17 +181,81 @@ export const handle = { storeChrome: false };
 
 export const links: Route.LinksFunction = () => fontPreloads;
 
+const LP_DESCRIPTION =
+  "Seamless shaping bodysuit with built-in cups, light tummy and waist control and mid-thigh legs that stop chafing. Wear it all day under dresses and jeans. Cocoa, Carbon Black and Blush Pink, XS to 3XL. Free worldwide shipping and 30-day returns.";
+
 export function meta({ data }: Route.MetaArgs) {
-  if (!data?.product) return [{ title: BRAND.name }];
-  const tagline = data.saleActive ? `${SALE_NAME} bundle pricing` : "Seamless shaping bodysuit";
+  if (!data?.product) return [{ title: BRAND.name }, { name: "robots", content: "noindex" }];
+  const { product, reviews } = data;
+  const path = `/products/${product.handle}`;
+  const images = product.images.nodes;
   return [
-    { title: `${BRAND.name} ${data.product.title}: ${tagline}` },
-    {
-      name: "description",
-      content:
-        "Seamless shaping bodysuit with built-in cups and mid-thigh legs. Light compression you can wear all day. Mix shades and sizes in a bundle, with free worldwide shipping and 30-day returns.",
-    },
+    ...seoTags({
+      title: `${product.title}: Seamless Shapewear with Built-in Bra`,
+      description: LP_DESCRIPTION,
+      path,
+      image: images[0],
+      type: "product",
+    }),
+    jsonLd(productLd(product, reviews, path)),
   ];
+}
+
+/** Product, price and breadcrumb for Google (schema.org). */
+function productLd(
+  product: NonNullable<Route.ComponentProps["loaderData"]>["product"],
+  reviews: Review[],
+  path: string,
+) {
+  const variants = product.variants.nodes;
+  const available = variants.filter((variant) => variant.availableForSale);
+  const priced = (available.length ? available : variants).map((variant) => Number(variant.price.amount));
+  const currency = variants[0]?.price.currencyCode ?? "USD";
+  const url = absoluteUrl(path);
+  const productData: Record<string, unknown> = {
+    "@type": "Product",
+    "@id": `${url}#product`,
+    name: product.title,
+    description: LP_DESCRIPTION,
+    url,
+    image: product.images.nodes.slice(0, 8).map((image) => image.url),
+    brand: { "@type": "Brand", name: BRAND.name },
+    category: "Apparel & Accessories > Clothing > Underwear & Socks > Shapewear",
+    offers: {
+      "@type": "Offer",
+      url,
+      price: priced.length ? Math.min(...priced).toFixed(2) : undefined,
+      priceCurrency: currency,
+      availability: available.length ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@type": "Organization", name: BRAND.name },
+    },
+  };
+  // Star ratings in search results come only from the real reviews on the page,
+  // and never while the pre-launch TEST_RATING is switched on.
+  if (!TEST_RATING && reviews.length) {
+    const average = reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
+    productData.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: average.toFixed(1),
+      reviewCount: reviews.length,
+      bestRating: 5,
+      worstRating: 1,
+    };
+  }
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      productData,
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: product.title, item: url },
+        ],
+      },
+    ],
+  };
 }
 
 export async function loader({ context, params, request }: Route.LoaderArgs) {

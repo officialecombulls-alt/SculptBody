@@ -35,6 +35,8 @@ import {
 import { type ReviewNode, metafieldImage, metafieldImages, parseReviews, withDefaults } from "~/lib/shopify-data";
 import { fontPreloads } from "~/styles/font-preloads";
 
+import { jsonLd, organizationLd, seoTags } from "~/lib/seo";
+
 import type { Route } from "./+types/home";
 
 /**
@@ -192,14 +194,19 @@ export const handle = { storeChrome: false };
 
 export const links: Route.LinksFunction = () => fontPreloads;
 
-export function meta() {
+export function meta({ data }: Route.MetaArgs) {
+  const image = data?.product
+    ? (metafieldImage(data.product.homeHeroImage?.reference) ?? HOME_DEFAULT_IMAGES.hero)
+    : HOME_DEFAULT_IMAGES.hero;
   return [
-    { title: `${BRAND.name}: seamless shapewear with the bra built in` },
-    {
-      name: "description",
-      content:
-        "One seamless bodysuit that does the job of a bra, shaping shorts and anti-chafe shorts. Light compression, built-in cups and mid-thigh legs in Cocoa, Carbon Black and Blush Pink. Free worldwide shipping and 30-day returns.",
-    },
+    ...seoTags({
+      title: BRAND.name,
+      description:
+        "Seamless shapewear bodysuit with a built-in bra, light tummy and waist control and mid-thigh legs that stop chafing. In Cocoa, Carbon Black and Blush Pink, sizes XS to 3XL. Free worldwide shipping and 30-day returns.",
+      path: "/",
+      image,
+    }),
+    jsonLd(organizationLd()),
   ];
 }
 
