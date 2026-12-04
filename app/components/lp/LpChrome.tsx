@@ -24,9 +24,10 @@ export function Announcement({ maxSavePercent }: { maxSavePercent: number | null
 
 /**
  * `home` prefixes in-page anchors when the header is rendered off the landing page
- * (policies, contact), e.g. "/lp/sculptbodysuit".
+ * (policies, contact), e.g. "/lp/sculptbodysuit". `hasReviews` false drops the
+ * Reviews link while there is no reviews section to jump to.
  */
-export function Header({ home = "" }: { home?: string }) {
+export function Header({ home = "", hasReviews = true }: { home?: string; hasReviews?: boolean }) {
   return (
     <header className="header">
       <div className="wrap">
@@ -35,7 +36,7 @@ export function Header({ home = "" }: { home?: string }) {
             { href: BRAND.homeUrl, label: "Home" },
             { href: `${home}#buy`, label: "Shop now" },
             { href: `${home}#size`, label: "Size guide" },
-            { href: `${home}#reviews`, label: "Reviews" },
+            ...(hasReviews ? [{ href: `${home}#reviews`, label: "Reviews" }] : []),
             { href: BRAND.trackOrderUrl, label: "Track my order" },
             { href: "/contact", label: "Contact us" },
           ]}

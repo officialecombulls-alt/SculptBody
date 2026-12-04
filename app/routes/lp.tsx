@@ -208,7 +208,7 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
     product: data.product,
     reviews: parseReviews((data.reviews?.nodes ?? []) as ReviewNode[]),
     saleActive: Date.now() < SALE_END,
-    /** "?shade=Black" (from the home page's shade cards) preselects that shade. */
+    /** "?shade=cocoa" (from the home page's shade cards) preselects that shade. */
     requestedShade: new URL(request.url).searchParams.get("shade"),
   };
 }
@@ -369,7 +369,7 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
           Skip to the bundle picker
         </a>
         <Announcement maxSavePercent={maxSavePercent} />
-        <Header />
+        <Header hasReviews={reviews.length > 0} />
         <main id="main-content">
           <section className="wrap grid hero" id="buy" aria-labelledby="pname">
             <HeroGallery images={product.images.nodes} shade={shadeModel} title={product.title} showShadeFirst={Boolean(linkedShade)} />

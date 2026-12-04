@@ -1,7 +1,7 @@
 import { BRAND, DELIVERY_DAYS, ORDERABLE_SIZES, SALE_NAME, UNAVAILABLE_SIZES } from "~/lib/lp-config";
 
 import { CountdownText, useDeliveryDate, useSaleActive } from "./Countdown";
-import { type BundleOffer, type ProductModel, type SizeChoice, findVariant, formatMoney } from "./product";
+import { type BundleOffer, type ProductModel, type SizeChoice, findVariant, formatMoney, shadeLabel } from "./product";
 
 export type Pick = { shade: string | null; size: string };
 
@@ -108,7 +108,7 @@ export function BuyBox(props: BuyBoxProps) {
       {hasShades ? (
         <fieldset>
           <legend>
-            Shade: <span>{shade}</span>
+            Shade: <span>{shadeLabel(model, shade)}</span>
           </legend>
           <div className="shades">
             {model.shades.map((option) => (
@@ -121,7 +121,7 @@ export function BuyBox(props: BuyBoxProps) {
                   onChange={() => props.onShade(option.name)}
                 />
                 <span className="dot" style={{ background: option.hex }} />
-                <span>{option.name}</span>
+                <span>{option.label}</span>
               </label>
             ))}
           </div>
@@ -176,12 +176,12 @@ export function BuyBox(props: BuyBoxProps) {
                           <fieldset className="mini-shades">
                             <legend className="sr-only">Shade for bodysuit {index + 1}</legend>
                             {model.shades.map((option) => (
-                              <label className="mini" title={option.name} key={option.name}>
+                              <label className="mini" title={option.label} key={option.name}>
                                 <input
                                   type="radio"
                                   name={`pick${index}`}
                                   value={option.name}
-                                  aria-label={option.name}
+                                  aria-label={option.label}
                                   checked={pick.shade === option.name}
                                   onChange={() => props.onPickShade(index, option.name)}
                                 />
@@ -341,7 +341,7 @@ export function BuyBox(props: BuyBoxProps) {
               <li>Molded cups without wires, wide straps</li>
               <li>Mid-thigh legs knit to lie flat</li>
               <li>One piece with no crotch opening</li>
-              <li>Shades: {model.shades.map((option) => option.name).join(", ") || "see above"}</li>
+              <li>Shades: {model.shades.map((option) => option.label).join(", ") || "see above"}</li>
             </ul>
           </div>
         </details>

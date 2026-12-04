@@ -41,6 +41,7 @@ html:has(.home){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .home .btn--white:hover{background:var(--blush);border-color:var(--blush);color:var(--ink)}
 .home .text-link{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .home .text-link:hover{color:var(--plum)}
+.home .fit .text-link:hover{color:var(--ink);text-decoration-thickness:2px}
 .home .prompt{width:100%;height:100%;border:1.5px dashed #C9B09A;border-radius:inherit;background:rgba(255,255,255,.45);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(18px,6%,48px)}
 .home .prompt b{font-size:13px;font-weight:600;color:var(--muted)}
 .home .prompt p{margin:0;font-size:clamp(14px,1.3vw,17px);line-height:1.55;color:#3A322D;max-width:46ch}
@@ -126,7 +127,7 @@ html:has(.home){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .home .tier-price{font-family:var(--head);font-weight:600;font-size:clamp(30px,3vw,40px);letter-spacing:-.03em;line-height:1.05}
 .home .tier-each{font-size:14px;opacity:.8}
 .home .tier-tag{justify-self:start;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--plum);color:var(--paper);margin-bottom:4px}
-.home .tier-tag--ghost{background:rgba(255,255,255,.16)}
+.home .tier-tag--ghost{background:rgba(31,26,23,.3)}
 .home .bundle-cta{grid-column:7/13}
 @media (max-width:960px){.home .bundle-copy,.home .tiers,.home .bundle-cta{grid-column:1/-1}}
 @media (max-width:520px){.home .tiers{grid-template-columns:1fr}}

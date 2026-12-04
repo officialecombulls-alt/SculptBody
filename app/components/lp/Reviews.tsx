@@ -37,13 +37,14 @@ const PAGE = 5;
 
 /**
  * Reviews in the Pear / Judge.me list style. Real reviews only: "Review" metaobject
- * entries in Shopify admin. With none yet, the section says so (no invented reviews).
+ * entries in Shopify admin. With no Active entries the section hides (no invented reviews).
  * "Write a review" is shown but disabled until a review form is connected.
  */
 export function Reviews({ reviews }: { reviews: Review[] }) {
   const [shown, setShown] = useState(PAGE);
   const summary = reviewSummary(reviews);
   const anyVerified = reviews.some((review) => review.verified);
+  if (!summary) return null;
 
   return (
     <section className="section revs" id="reviews" aria-labelledby="h-reviews">

@@ -89,44 +89,48 @@ export type BundleTier = {
   tag?: string;
   /**
    * Money off each bodysuit, in the store currency. DISPLAY ONLY: Shopify charges it
-   * through automatic discounts that must match exactly:
-   *   Discounts → Create discount → Amount off products → Automatic discount,
-   *   applies to the Sculpt Bodysuit, "Amount off each item":
-   *     • minimum quantity of items 2 → $5.00 off each
-   *     • minimum quantity of items 3 → $10.00 off each
-   * Change one, change the other. (Carried over from the original store; not yet checked against
-   * the Sculptbody store's discounts or a test checkout.)
+   * through the store's automatic discounts (Discounts), which take a fixed amount
+   * off the whole order:
+   *   • "Mid-Thigh Bodysuit Buy 2": $5.00 off the order of 2 → $2.50 off each
+   *   • "Mid-Thigh Bodysuit Buy 3": $10.00 off the order of 3 → $10 / 3 off each
+   * Test carts on 2026-12-04 ($35.00 each): 1 = $35.00, 2 = $65.00, 3 = $95.00.
+   * Change a discount in Shopify, change it here too.
    */
   discountPerUnit: number;
 };
 
 export const BUNDLE_TIERS: BundleTier[] = [
   { quantity: 1, name: "1 bodysuit", discountPerUnit: 0 },
-  { quantity: 2, name: "2 bodysuits", tag: "Most popular", discountPerUnit: 5 },
-  { quantity: 3, name: "3 bodysuits", tag: "Best value", discountPerUnit: 10 },
+  { quantity: 2, name: "2 bodysuits", tag: "Most popular", discountPerUnit: 5 / 2 },
+  { quantity: 3, name: "3 bodysuits", tag: "Best value", discountPerUnit: 10 / 3 },
 ];
 
 /** Tier selected when the page loads. */
 export const DEFAULT_BUNDLE_QUANTITY = 2;
 
 /**
- * Shade look, matched to the product's colour option values by name. Swatch colours
- * set on the option in Shopify win over `hex`. `stage` tints the gallery background.
+ * Shade look, matched to the product's Color option values by name (lower case, as
+ * in Shopify: "cocoa", "carbon black", "blush pink"). `label` is how the page writes
+ * the name; checkout still uses Shopify's own value. Swatch colours set on the option
+ * in Shopify win over `hex`. `stage` tints the gallery background.
  */
-export type ShadeStyle = { hex: string; stage: string; description: string };
+export type ShadeStyle = { label?: string; hex: string; stage: string; description: string };
 
 export const SHADE_STYLES: Record<string, ShadeStyle> = {
   cocoa: {
+    label: "Cocoa",
     hex: "#5B3B31",
     stage: "#EFE2D6",
     description: "For deeper skin tones, and under brown, black or dark prints.",
   },
-  black: {
+  "carbon black": {
+    label: "Carbon Black",
     hex: "#1B1B1B",
     stage: "#EAE4DE",
     description: "Under black and dark clothes, whatever your skin tone.",
   },
-  nude: {
+  "blush pink": {
+    label: "Blush Pink",
     hex: "#E3C29E",
     stage: "#F4EADF",
     description: "For lighter skin tones, and the one to wear under white.",

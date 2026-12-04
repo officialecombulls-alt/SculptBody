@@ -198,7 +198,7 @@ export function meta() {
     {
       name: "description",
       content:
-        "The Sculpt Bodysuit: seamless light compression, built-in cups and mid-thigh legs in Cocoa, Black and Nude. Free shipping worldwide, 30-day returns and size exchanges.",
+        "The Sculpt Bodysuit: seamless light compression, built-in cups and mid-thigh legs in Cocoa, Carbon Black and Blush Pink. Free shipping worldwide, 30-day returns and size exchanges.",
     },
   ];
 }
@@ -243,7 +243,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           Skip to content
         </a>
         <HomeAnnouncement maxSavePercent={maxSavePercent} />
-        <HomeHeader />
+        <HomeHeader hasReviews={Boolean(rating)} />
         <main id="main">
           <HomeHero
             rating={rating}
@@ -261,7 +261,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <HomeFaq />
           <Closing best={best} image={metafieldImage(product.homeClosingImage?.reference)} />
         </main>
-        <HomeFooter />
+        <HomeFooter hasReviews={Boolean(rating)} />
       </div>
     </SaleContext.Provider>
   );

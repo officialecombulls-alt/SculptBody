@@ -214,7 +214,7 @@ export function ShadeFinder({
                   .map((width) => `${shopifyImageUrl(shade.image!.url, { width })} ${width}w`)
                   .join(", ")}
                 sizes="(max-width: 960px) 100vw, 640px"
-                alt={`Sculpt Bodysuit in ${shade.name}`}
+                alt={`Sculpt Bodysuit in ${shade.label}`}
                 width={900}
                 height={900}
                 loading="lazy"
@@ -234,13 +234,13 @@ export function ShadeFinder({
                 />
                 <span className="dot" style={{ background: option.hex }} />
                 <span>
-                  <span className="finder-name">{option.name}</span>
+                  <span className="finder-name">{option.label}</span>
                   {option.description ? <span className="finder-desc">{option.description}</span> : null}
                 </span>
               </label>
             ))}
             <button className="btn btn--block" type="button" onClick={() => onChoose(shade.name)}>
-              <span>Choose {shade.name}</span>
+              <span>Choose {shade.label}</span>
               {fromPrice ? <span>From {fromPrice}</span> : null}
             </button>
           </fieldset>
