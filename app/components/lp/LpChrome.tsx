@@ -16,7 +16,7 @@ export function Announcement({ maxSavePercent }: { maxSavePercent: number | null
           <span className="hide-sm">. Free shipping worldwide</span>.
         </>
       ) : (
-        <>Free shipping worldwide, with tracking by email.</>
+        <>Free worldwide shipping on every order · 30-day returns</>
       )}
     </div>
   );

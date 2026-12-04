@@ -5,10 +5,10 @@ import { Icon } from "./BuyBox";
 import type { LpImage } from "./product";
 
 const ZONES = [
-  { swatch: "#E8D9CE", name: "Waist & tummy", text: "Light compression · smoothing effect" },
-  { swatch: "#E3C29E", name: "Bust", text: "Built-in molded cups · lift without wires" },
-  { swatch: "#B9825F", name: "Thighs", text: "Mid-thigh legs · no chafing" },
-  { swatch: "#5B3B31", name: "Back & sides", text: "Seamless knit · no visible lines" },
+  { swatch: "#E8D9CE", name: "Waist & tummy", text: "Light compression that evens out your shape" },
+  { swatch: "#E3C29E", name: "Bust", text: "Molded cups that lift without wires" },
+  { swatch: "#B9825F", name: "Thighs", text: "Mid-thigh legs that stop chafing" },
+  { swatch: "#5B3B31", name: "Back & sides", text: "Seamless knit with no side seams" },
 ];
 
 const CALLOUTS = ["Seamless fit", "Breathable fabric", "All-day comfort", "30-day returns"];
@@ -21,7 +21,7 @@ const Check = () => (
 );
 
 /**
- * "Compression, crafted for you": where the bodysuit works, plus a product photo
+ * "Light compression, right where it counts": where the bodysuit works, plus a product photo
  * with callouts. Photo: product metafield custom.lp_compression_image (one file);
  * until it's uploaded the slot shows the image prompt.
  */
@@ -30,13 +30,13 @@ export function Compression({ image }: { image: LpImage | null }) {
     <section className="section section--tint comp" aria-labelledby="h-comp">
       <div className="wrap grid">
         <div className="comp-copy">
-          <p className="comp-kicker">From smooth to sculpted.</p>
+          <p className="comp-kicker">Where it works</p>
           <h2 className="display h-l comp-title" id="h-comp">
-            Compression,
+            Light compression,
             <br />
-            crafted for you.
+            right where it counts.
           </h2>
-          <p className="comp-sub">One light level. Smooth all day.</p>
+          <p className="comp-sub">Firm enough to smooth, gentle enough to wear all day.</p>
           <ul className="comp-list">
             {ZONES.map((zone) => (
               <li key={zone.name}>
@@ -59,7 +59,7 @@ export function Compression({ image }: { image: LpImage | null }) {
                   .map((width) => `${shopifyImageUrl(image.url, { width })} ${width}w`)
                   .join(", ")}
                 sizes="(max-width: 960px) 100vw, 560px"
-                alt={image.altText ?? "Sculpt Bodysuit"}
+                alt={image.altText ?? "Mid-Thigh Bodysuit"}
                 width={900}
                 height={1100}
                 loading="lazy"
@@ -68,7 +68,7 @@ export function Compression({ image }: { image: LpImage | null }) {
               <div className="prompt">
                 <b>Image prompt</b>
                 <p>
-                  Cut-out product shot of the Cocoa Sculpt Bodysuit, three-quarter front view, on a plain light grey
+                  Cut-out product shot of the Cocoa Mid-Thigh Bodysuit, three-quarter front view, on a plain light grey
                   background with a soft dotted halo behind it. No model, no text, subject centred with space on both
                   sides for the callout labels.
                 </p>
@@ -88,15 +88,15 @@ export function Compression({ image }: { image: LpImage | null }) {
 }
 
 const TRUST = [
-  { icon: "home", title: "In Stock", text: "In stock and ready to ship. Get your bodysuit now!" },
+  { icon: "return", title: "30-day returns", text: "Changed your mind or need another size? You have 30 days." },
   {
     icon: "clock",
-    title: "Fast Delivery",
-    text: `Arrives in about ${DELIVERY_DAYS} days, with a tracking link emailed when it ships.`,
+    title: "Fast delivery",
+    text: `Arrives in about ${DELIVERY_DAYS} days, with a tracking link emailed the moment it ships.`,
   },
-  { icon: "truck", title: "Free Shipping", text: "Enjoy free shipping worldwide on every order, with no minimum spend." },
-  { icon: "card", title: "Secure Checkout", text: "Secure Shopify checkout with encrypted payment options." },
-  { icon: "chat", title: "Support", text: `Email ${BRAND.email}. We're here to answer questions and help with sizing.` },
+  { icon: "truck", title: "Free shipping", text: "Free worldwide shipping on every order, no minimum spend." },
+  { icon: "card", title: "Secure checkout", text: "Pay safely through Shopify's encrypted checkout." },
+  { icon: "chat", title: "Real help", text: `Questions about fit? Email ${BRAND.email} and a real person will reply.` },
 ];
 
 /** Five promises with icons, as in Pear's footer strip, using Sculptbody's own terms. */

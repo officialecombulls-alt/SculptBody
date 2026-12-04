@@ -188,7 +188,7 @@ export function meta({ data }: Route.MetaArgs) {
     {
       name: "description",
       content:
-        "Seamless shaping bodysuit with built-in cups and mid-thigh legs. Mix shades and sizes in a bundle. Free shipping worldwide.",
+        "Seamless shaping bodysuit with built-in cups and mid-thigh legs. Light compression you can wear all day. Mix shades and sizes in a bundle, with free worldwide shipping and 30-day returns.",
     },
   ];
 }
