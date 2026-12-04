@@ -162,7 +162,8 @@ export function HomeHero({
           <a className="hero-rating" href="#reviews">
             <Stars value={rating.average} />
             <span>
-              <strong>{rating.average.toFixed(1)}</strong> from {rating.count.toLocaleString("en-US")} review{rating.count === 1 ? "" : "s"}
+              Rated <strong>{rating.average.toFixed(1)}</strong> from {rating.count.toLocaleString("en-US")} Review
+              {rating.count === 1 ? "" : "s"}
             </span>
           </a>
         ) : null}
@@ -524,13 +525,14 @@ export function FitSection() {
 /* ---------- Reviews summary ---------- */
 
 /**
- * Rating summary and three review tiles, from the same "reviews" metaobjects as
- * the landing page. Reviews with a photo come first; the full list is on the
- * landing page. Hidden while there are no reviews.
+ * Rating summary and the first three review tiles, from the same "reviews" metaobjects
+ * as the landing page, in the same order. The full list is on the landing page.
+ * Hidden while there are no reviews.
  */
 export function ReviewsSummary({ rating, reviews }: { rating: Rating; reviews: Review[] }) {
   if (!rating) return null;
-  const picks = [...reviews.filter((review) => review.photo), ...reviews.filter((review) => !review.photo)].slice(0, 3);
+  // Same order as the landing page: highest rated first, then oldest.
+  const picks = reviews.slice(0, 3);
   return (
     <section className="section" id="reviews" aria-labelledby="h-reviews">
       <div className="wrap grid">
@@ -544,7 +546,7 @@ export function ReviewsSummary({ rating, reviews }: { rating: Rating; reviews: R
             </span>
             <Stars value={rating.average} />
             <p className="lede muted">
-              Rated {rating.average.toFixed(1)} out of 5 from {rating.count.toLocaleString("en-US")} review{rating.count === 1 ? "" : "s"}.
+              Rated {rating.average.toFixed(1)} from {rating.count.toLocaleString("en-US")} Review{rating.count === 1 ? "" : "s"}
             </p>
             <a className="btn btn--ghost" href={`${LP_PATH}#reviews`} style={{ justifySelf: "start" }}>
               Read the reviews

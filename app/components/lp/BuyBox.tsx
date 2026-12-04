@@ -264,7 +264,8 @@ export function BuyBox(props: BuyBoxProps) {
           <li>
             <Icon name="star" />
             <span>
-              Rated {rating.average.toFixed(1)} out of 5 by our customers
+              Rated {rating.average.toFixed(1)} from {rating.count.toLocaleString("en-US")} Review
+              {rating.count === 1 ? "" : "s"}
             </span>
           </li>
         ) : null}

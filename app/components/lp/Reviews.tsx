@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { shopifyImageUrl } from "~/lib/image";
-import { REVIEW_COUNT_TOTAL } from "~/lib/lp-config";
+import { RATING_PREVIEW, REVIEW_COUNT_TOTAL } from "~/lib/lp-config";
 
 import { Stars } from "./BuyBox";
 import type { LpImage } from "./product";
@@ -18,7 +18,9 @@ export type Review = {
   verified: boolean;
 };
 
-export function reviewSummary(reviews: Review[]) {
+/** `preview` (the ?rating-preview URL) swaps in the RATING_PREVIEW placeholder. */
+export function reviewSummary(reviews: Review[], preview = false) {
+  if (preview) return RATING_PREVIEW;
   if (!reviews.length) return null;
   const average = reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
   const count = Math.max(REVIEW_COUNT_TOTAL ?? 0, reviews.length);
@@ -40,9 +42,9 @@ const PAGE = 5;
  * entries in Shopify admin. With no Active entries the section hides (no invented reviews).
  * "Write a review" is shown but disabled until a review form is connected.
  */
-export function Reviews({ reviews }: { reviews: Review[] }) {
+export function Reviews({ reviews, ratingPreview = false }: { reviews: Review[]; ratingPreview?: boolean }) {
   const [shown, setShown] = useState(PAGE);
-  const summary = reviewSummary(reviews);
+  const summary = reviewSummary(reviews, ratingPreview);
   const anyVerified = reviews.some((review) => review.verified);
   if (!summary) return null;
 
@@ -53,9 +55,10 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
           <h2 id="h-reviews">Reviews</h2>
           {summary ? (
             <p className="revs-summary">
+              <span>Rated</span>
               <strong>{summary.average.toFixed(1)}</strong>
               <span>
-                {summary.count.toLocaleString("en-US")} review{summary.count === 1 ? "" : "s"}
+                from {summary.count.toLocaleString("en-US")} Review{summary.count === 1 ? "" : "s"}
               </span>
               {anyVerified ? (
                 <span className="revs-verified">

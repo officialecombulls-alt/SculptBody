@@ -63,7 +63,8 @@ export function parseReviews(nodes: ReviewNode[]): Review[] {
       sortKey: text("date") ?? node.updatedAt,
     });
   }
+  // Highest rated first; reviews with the same rating oldest first.
   return reviews
-    .sort((a, b) => b.sortKey.localeCompare(a.sortKey))
+    .sort((a, b) => b.rating - a.rating || a.sortKey.localeCompare(b.sortKey))
     .map(({ sortKey: _sortKey, ...review }) => review);
 }

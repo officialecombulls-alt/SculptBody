@@ -78,6 +78,14 @@ export const REVIEW_METAOBJECT_TYPE = "reviews";
  */
 export const REVIEW_COUNT_TOTAL: number | null = null;
 
+/**
+ * Placeholder rating for checking the layout with a large review count. Shown only
+ * when the page URL ends in ?rating-preview (for example /?rating-preview or
+ * /lp/sculptbodysuit?rating-preview). Shoppers on the normal URLs see the real
+ * rating from the review entries. Remove once the review app is connected.
+ */
+export const RATING_PREVIEW = { average: 4.8, count: 2371 };
+
 /** "Order now and it arrives by …" = today + this many days (confirmed by the merchant). */
 export const DELIVERY_DAYS = 4;
 
