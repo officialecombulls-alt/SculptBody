@@ -15,15 +15,13 @@ export const BRAND = {
   /** "Track my order" link. Points to the contact page until there is a real tracking page. */
   trackOrderUrl: "/contact",
   /**
-   * Horizontal wordmark on the Shopify CDN, 2400 × 412 px. `src` is the Ink version
-   * for light backgrounds (header, menu); `srcOnDark` the Ivory one for dark
-   * backgrounds (footer). Rendered by <BrandLogo>, which asks the CDN for a small copy.
+   * Cocoa wordmark on the Shopify CDN, 1200 × 98 px, used in the header, menu and
+   * footer. Rendered by <BrandLogo>, which asks the CDN for a small copy.
    */
   logo: {
-    src: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbody-horizontal-ink-2400w.png?v=1796362042",
-    srcOnDark: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbody-horizontal-ivory-2400w.png?v=1796362047",
-    width: 2400,
-    height: 412,
+    src: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbody-wordmark-cocoa-1200w.png?v=1796393417",
+    width: 1200,
+    height: 98,
   },
   favicon: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbody-favicon.svg?v=1796362025",
 } as const;
@@ -129,24 +127,24 @@ export const SHADE_STYLES: Record<string, ShadeStyle> = {
   cocoa: {
     label: "Cocoa",
     hex: "#5B3B31",
-    stage: "#EFE2D6",
+    stage: "#F7F7F7",
     description: "Made for deeper skin tones, and for wearing under brown, black and dark prints.",
   },
   "carbon black": {
     label: "Carbon Black",
     hex: "#1B1B1B",
-    stage: "#EAE4DE",
+    stage: "#F7F7F7",
     description: "The easy pick under black and dark clothes, whatever your skin tone.",
   },
   "blush pink": {
     label: "Blush Pink",
     hex: "#E3C29E",
-    stage: "#F4EADF",
+    stage: "#F7F7F7",
     description: "Made for lighter skin tones, and the one to wear under white and pastels.",
   },
 };
 
-export const DEFAULT_SHADE_STYLE: ShadeStyle = { hex: "#D9C7B8", stage: "#EFE4D9", description: "" };
+export const DEFAULT_SHADE_STYLE: ShadeStyle = { hex: "#D9C7B8", stage: "#F7F7F7", description: "" };
 
 /**
  * Body measurements in inches and weight in lbs, from the supplier chart
@@ -203,57 +201,59 @@ export const toKg = (lbs: number) => Math.round(lbs * 0.4536);
  * matching custom.home_* product metafield when it is set, otherwise these.
  */
 const CDN = "https://cdn.shopify.com/s/files/1/0967/0993/5399/files";
+/** Files uploaded to this store (Shopify admin → Content → Files). */
+const STORE_CDN = "https://cdn.shopify.com/s/files/1/0810/8182/7506/files";
 export const HOME_DEFAULT_IMAGES = {
   hero: {
-    url: `${CDN}/1._Three_Women_in_Seamless_Shapewear.webp?v=1796131419`,
+    url: `${STORE_CDN}/1_85d32f5e-ce30-4d85-ad9d-6eccc36c8cf2.webp?v=1796394867`,
     altText: "Three women in the Mid-Thigh Bodysuit in Cocoa, Blush Pink and Carbon Black",
-    width: 1200,
-    height: 1311,
+    width: 1122,
+    height: 1402,
   },
   benefits: [
     {
-      url: `${CDN}/2._Chocolate_Ribbed_Activewear_Close-Up.webp?v=1796131419`,
+      url: `${STORE_CDN}/2_d6bd13d3-b55f-4f17-861e-6af8babc9d8a.webp?v=1796394867`,
       altText: "Close-up of the built-in cups and wide straps in Cocoa",
-      width: 1254,
-      height: 1254,
+      width: 1122,
+      height: 1402,
     },
     {
-      url: `${CDN}/3._Curvy_Chocolate_Brown_Shapewear_Portrait.webp?v=1796131418`,
-      altText: "Side view of the Cocoa bodysuit smoothing waist and hips",
-      width: 1254,
-      height: 1254,
+      url: `${STORE_CDN}/3_c4fa18b5-a59a-487f-be5e-13401ea7f9d6.webp?v=1796394867`,
+      altText: "Side view of the Cocoa bodysuit smoothing waist, hips and thighs",
+      width: 1122,
+      height: 1402,
     },
     {
-      url: `${CDN}/4._Elegant_Black_Midi_Dress_Portrait.webp?v=1796131418`,
-      altText: "Woman in a fitted black midi dress",
-      width: 1086,
-      height: 1448,
+      url: `${STORE_CDN}/4_1bfae9e1-dd4f-403f-9844-856e32d4f7e6.webp?v=1796394867`,
+      altText: "Woman in a fitted black midi dress with a smooth line from bust to thigh",
+      width: 1122,
+      height: 1402,
     },
   ],
   looks: [
     {
-      url: `${CDN}/5._Neutral_Linen_Layers_and_Brown_Shorts.webp?v=1796131419`,
-      altText: "Linen dress lifted to show the Cocoa bodysuit legs",
-      width: 1254,
-      height: 1254,
+      url: `${STORE_CDN}/5.webp?v=1796394867`,
+      altText: "Linen dress lifted to show the Cocoa bodysuit's mid-thigh legs",
+      width: 1122,
+      height: 1402,
     },
     {
-      url: `${CDN}/Curly-Haired_Woman_in_White_Tee_and_Jeans.webp?v=1796131924`,
-      altText: "Woman in jeans and a tucked white tee over the bodysuit",
-      width: 1086,
-      height: 1448,
+      url: `${STORE_CDN}/6.webp?v=1796394867`,
+      altText: "Woman in jeans and a tucked white tee, smooth over the hips",
+      width: 1122,
+      height: 1402,
     },
     {
-      url: `${CDN}/Champagne_Satin_Back_View.webp?v=1796131925`,
-      altText: "Back view of a champagne satin slip dress worn over the bodysuit",
-      width: 1086,
-      height: 1448,
+      url: `${STORE_CDN}/7.webp?v=1796394867`,
+      altText: "Back view of a champagne satin slip dress with no lines showing",
+      width: 1122,
+      height: 1402,
     },
     {
-      url: `${CDN}/Confident_Office_Chic_Stride.webp?v=1796131924`,
-      altText: "Woman in fitted office wear walking, with a smooth silhouette",
-      width: 1086,
-      height: 1448,
+      url: `${STORE_CDN}/8.webp?v=1796394867`,
+      altText: "Woman in a white blouse and fitted brown pencil skirt",
+      width: 1122,
+      height: 1402,
     },
   ],
   /** Shown in the closing band until custom.home_closing_image is set. */
@@ -272,35 +272,35 @@ export const HOME_DEFAULT_IMAGES = {
 export const LP_DEFAULT_IMAGES = {
   bento: [
     {
-      url: `${CDN}/Cocoa_Seamless_Shapewear_Silhouette.webp?v=1796035726`,
-      altText: "Full-length silhouette of a woman in the Cocoa Mid-Thigh Bodysuit",
-      width: 1024,
-      height: 1536,
-    },
-    {
-      url: `${CDN}/Chocolate_Ribbed_Tank_Close-Up.webp?v=1796035727`,
-      altText: "Close-up of the built-in cups and straps in Cocoa",
-      width: 1536,
-      height: 1024,
-    },
-    {
-      url: `${CDN}/Chocolate_Brown_Ribbed_Dress_Silhouette.webp?v=1796035727`,
-      altText: "Smooth line under a fitted brown ribbed dress",
+      url: `${STORE_CDN}/1_9480e15f-f71d-488b-a101-d9d6bb8b98b1.webp?v=1796393992`,
+      altText: "Side view of a woman in the Cocoa Mid-Thigh Bodysuit, smooth from waist to thigh",
       width: 1254,
       height: 1254,
     },
     {
-      url: `${CDN}/download.webp?v=1796035727`,
-      altText: "Detail of the seamless bodysuit fabric and leg",
-      width: 1200,
-      height: 1200,
+      url: `${STORE_CDN}/2_0790b90f-bf33-43af-a4bc-df3d7ab04eab.webp?v=1796393992`,
+      altText: "Close-up of the built-in cups and wide straps in Cocoa",
+      width: 1254,
+      height: 1254,
+    },
+    {
+      url: `${STORE_CDN}/3_db296fd8-f0b9-43c0-ab4d-ce7bd4641b04.webp?v=1796393992`,
+      altText: "Back view of the Cocoa Mid-Thigh Bodysuit with its mid-thigh legs",
+      width: 1254,
+      height: 1254,
+    },
+    {
+      url: `${STORE_CDN}/4_b81a368b-6b71-4b81-83bd-3613d6681f20.webp?v=1796393992`,
+      altText: "Linen dress lifted to show the Cocoa bodysuit's smooth mid-thigh leg",
+      width: 1254,
+      height: 1254,
     },
   ],
   compression: {
-    url: `${CDN}/Chocolate_Seamless_Shapewear_Bodysuit.webp?v=1796035727`,
-    altText: "Model wearing the Cocoa Mid-Thigh Bodysuit",
-    width: 1122,
-    height: 1402,
+    url: `${STORE_CDN}/Cocoa_Brown_Seamless_Shapewear_Bodysuit.webp?v=1796394339`,
+    altText: "The Cocoa Mid-Thigh Bodysuit, seamless shapewear with a built-in bra",
+    width: 1254,
+    height: 1254,
   },
   before: {
     url: `${CDN}/Wrinkled_Black_Dress_Studio_Portrait.webp?v=1796035726`,
