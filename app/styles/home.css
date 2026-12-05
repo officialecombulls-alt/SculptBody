@@ -2,7 +2,7 @@
  * Home page (sculptbody.shop/), ported from the original home page design file.
  * Every rule is scoped under .home so it can't touch the landing page.
  */
-.home{/* Sculptbodywears palette: Ink #1F1A17, Cocoa #6B4A3A, Sand #E9D5C3, Ivory #F7F2EC.
+.home{/* Sculptbody palette: Ink #1F1A17, Cocoa #6B4A3A, Sand #E9D5C3, Ivory #F7F2EC.
   --plum keeps its name but is the Cocoa accent; --blush/--petal are Sand; buttons are Ink. */
   --ink:#1F1A17; --muted:#5C5048; --line:#E2D3C4; --paper:#F7F2EC;
   --blush:#E9D5C3; --petal:#E9D5C3; --plum:#6B4A3A; --plum-hover:#3A322D; --deep:#1F1A17;
@@ -281,7 +281,7 @@ body{margin:0}
 @media (max-width:960px){.home .fit-table{margin-top:24px}}
 
 /* =====================================================================
-   Sculptbodywears layout v2: same quiet, editorial look as the product page.
+   Sculptbody layout v2: same quiet, editorial look as the product page.
    Centered section heads with a small label, hairlines instead of filled
    boxes, square-cornered photos, pill buttons, a light footer.
    Overrides the rules above.

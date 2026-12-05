@@ -2,7 +2,7 @@ import { shopifyImageUrl } from "~/lib/image";
 import { BRAND } from "~/lib/lp-config";
 
 /**
- * The Sculptbodywears wordmark at a given display height. The 1200 px original stays
+ * The Sculptbody wordmark at a given display height. The 1200 px original stays
  * on the Shopify CDN; the browser gets a copy sized for 1x/2x/3x screens.
  */
 export function BrandLogo({ height, lazy = false }: { height: number; lazy?: boolean }) {
