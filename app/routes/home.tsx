@@ -202,7 +202,7 @@ export function meta({ data }: Route.MetaArgs) {
     ...seoTags({
       title: BRAND.name,
       description:
-        "Seamless shapewear bodysuit with a built-in bra, light tummy and waist control and mid-thigh legs that stop chafing. In Cocoa, Carbon Black and Blush Pink, sizes XS to 3XL. Free worldwide shipping and a 28-day money-back guarantee.",
+        "Seamless shapewear bodysuit with a built-in bra, light tummy and waist control and mid-thigh legs that stop chafing. In Cocoa, Carbon Black and Blush Pink, sizes XS to 3XL. Delivered in 5–8 days, with a 28-day money-back guarantee.",
       path: "/",
       image,
     }),

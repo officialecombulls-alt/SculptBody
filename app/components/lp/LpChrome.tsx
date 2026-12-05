@@ -1,16 +1,15 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { BrandLogo } from "~/components/BrandLogo";
-import { BRAND, DELIVERY_DAYS, SALE_NAME } from "~/lib/lp-config";
+import { BRAND, DELIVERY_RANGE, SALE_NAME } from "~/lib/lp-config";
 
 import { SaleContext, useDeliveryDate, useSaleActive } from "./Countdown";
 
 /** The offer bar's messages. Sale wording disappears by itself at SALE_END. */
 function announcementItems(saleActive: boolean, maxSavePercent: number | null) {
   const always = [
-    "Free worldwide shipping on every order",
     "28-day money-back guarantee",
-    `Arrives in about ${DELIVERY_DAYS} days`,
+    `Delivered in ${DELIVERY_RANGE}`,
     "Bundle discount applied at checkout",
   ];
   return saleActive && maxSavePercent ? [`${SALE_NAME}: up to ${maxSavePercent}% off bundles`, ...always] : always;
@@ -242,7 +241,7 @@ export function StickyBar({ label, watchId }: { label: string; watchId: string }
     <div className={`sticky${shown ? " is-shown" : ""}`} aria-hidden={!shown}>
       <div className="sticky-text">
         <strong>{label}</strong>
-        <span className="small muted">Arrives by {deliveryDate ?? "…"}</span>
+        <span className="small muted">Arrives {deliveryDate ?? `in ${DELIVERY_RANGE}`}</span>
       </div>
       <a ref={linkRef} className="btn" href="#buy" tabIndex={shown ? 0 : -1}>
         Choose your bundle

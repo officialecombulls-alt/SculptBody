@@ -6,7 +6,7 @@ import { type BundleOffer, type LpImage, type Shade, formatMoney } from "~/compo
 import type { Review } from "~/components/lp/Reviews";
 import { SlotImage } from "~/components/lp/Sections";
 import { SizeTable } from "~/components/lp/SizeTable";
-import { BRAND, DELIVERY_DAYS, LP_PATH, SALE_NAME } from "~/lib/lp-config";
+import { BRAND, DELIVERY_RANGE, LP_PATH, SALE_NAME } from "~/lib/lp-config";
 
 /* Home page sections, ported 1:1 from the original home page design file. Prices, shades,
    ratings and photos come from Shopify; empty photo slots show their image prompt. */
@@ -171,8 +171,8 @@ export function HomeHero({
         <div className="hero-facts">
           <span>
             <Truck />
-            Arrives by{" "}
-            <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{deliveryDate ?? `${DELIVERY_DAYS} days`}</strong>
+            Arrives{" "}
+            <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{deliveryDate ?? `in ${DELIVERY_RANGE}`}</strong>
           </span>
           <span>
             <Returns />
@@ -211,10 +211,10 @@ export function Promises() {
           <path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" />
         </Svg>
       ),
-      title: "Free worldwide shipping",
-      text: "On every order, no minimum",
+      title: "Clear shipping costs",
+      text: "Shown at checkout before you pay",
     },
-    { icon: <Truck size={26} stroke="var(--plum)" />, title: `Arrives in about ${DELIVERY_DAYS} days`, text: "Tracking link sent by email" },
+    { icon: <Truck size={26} stroke="var(--plum)" />, title: `Delivered in ${DELIVERY_RANGE}`, text: "Tracking link sent by email" },
     { icon: <Returns size={26} stroke="var(--plum)" />, title: "28-day money-back guarantee", text: "Or swap for another size, subject to stock" },
     {
       icon: (
@@ -575,7 +575,7 @@ export function HomeFaq() {
     },
     {
       q: "How long does delivery take?",
-      a: `Shipping is free worldwide with no minimum spend. Orders arrive in about ${DELIVERY_DAYS} days, and your tracking link is emailed when your order ships.`,
+      a: `Orders arrive in ${DELIVERY_RANGE}. The shipping cost is shown at checkout before you pay, and your tracking link is emailed when your order ships.`,
     },
     {
       q: "What if it doesn't fit?",
@@ -632,8 +632,8 @@ export function Closing({ best, image }: { best: BundleOffer | undefined; image:
               {heading}
             </h2>
             <p className="lede">
-              One to wear, one to spare, one in the wash. Mix Cocoa, Carbon Black and Blush Pink in any sizes, with
-              free shipping worldwide.
+              One to wear, one to spare, one in the wash. Mix Cocoa, Carbon Black and Blush Pink in any
+              sizes.
             </p>
             <a className="btn" href={`${LP_PATH}#buy`} style={{ justifySelf: "start" }}>
               Choose your bundle

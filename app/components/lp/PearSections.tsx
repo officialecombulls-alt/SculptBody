@@ -1,5 +1,5 @@
 import { shopifyImageUrl } from "~/lib/image";
-import { BRAND, DELIVERY_DAYS } from "~/lib/lp-config";
+import { BRAND, DELIVERY_RANGE } from "~/lib/lp-config";
 
 import { Icon } from "./BuyBox";
 import type { LpImage } from "./product";
@@ -92,9 +92,9 @@ const TRUST = [
   {
     icon: "clock",
     title: "Fast delivery",
-    text: `Arrives in about ${DELIVERY_DAYS} days, with a tracking link emailed the moment it ships.`,
+    text: `Arrives in ${DELIVERY_RANGE}, with a tracking link emailed the moment it ships.`,
   },
-  { icon: "truck", title: "Free shipping", text: "Free worldwide shipping on every order, no minimum spend." },
+  { icon: "truck", title: "Clear shipping costs", text: "The shipping cost is shown at checkout before you pay." },
   { icon: "card", title: "Secure checkout", text: "Pay safely through our encrypted checkout." },
   { icon: "chat", title: "Real help", text: `Questions about fit? Email ${BRAND.email} and a real person will reply.` },
 ];

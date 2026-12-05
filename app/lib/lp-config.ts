@@ -85,8 +85,10 @@ export const REVIEW_COUNT_TOTAL: number | null = null;
  */
 export const TEST_RATING: { average: number; count: number } | null = { average: 4.8, count: 2371 };
 
-/** "Order now and it arrives by …" = today + this many days (confirmed by the merchant). */
-export const DELIVERY_DAYS = 4;
+/** Delivery time confirmed by the merchant: 5 to 8 days after the order. */
+export const DELIVERY_DAYS = { min: 5, max: 8 } as const;
+/** The same range as text, e.g. "5–8 days". */
+export const DELIVERY_RANGE = `${DELIVERY_DAYS.min}–${DELIVERY_DAYS.max} days`;
 
 export type BundleTier = {
   quantity: number;

@@ -91,7 +91,7 @@ The "Shop by shade" cards use each shade's **variant image**, and the customer p
 
 ## 5. Shipping and Markets
 
-- **Settings → Shipping and delivery:** for every zone you ship to, add a free rate, for example "Free shipping (with tracking)" at **$0.00**. The pages promise free worldwide shipping and arrival **4 days** after the order (`DELIVERY_DAYS`).
+- **Settings → Shipping and delivery:** add a rate for every zone you ship to. The pages say shipping is charged at checkout and promise arrival in **5–8 days** after the order (`DELIVERY_DAYS` in `app/lib/lp-config.ts`).
 - **Settings → Markets:** every country you ship to must be in an active market, or it can't check out.
 
 ## 6. Store basics
