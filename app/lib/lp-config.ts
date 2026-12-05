@@ -5,7 +5,7 @@
 
 /** Brand details used across the page, footer, policies and contact page. Rebrand here. */
 export const BRAND = {
-  name: "Sculptbodywears",
+  name: "Sculptbody",
   email: "support@sculptbody.com",
   hours: "Monday to Friday, 9 AM to 5 PM EST",
   /** Short line under the logo in the home page footer. */
@@ -53,7 +53,7 @@ export function redirectToLandingPage(request: Request) {
 }
 
 /**
- * Sale end. Sculptbodywears has no sale running, so this date is in the past and the
+ * Sale end. Sculptbody has no sale running, so this date is in the past and the
  * page shows no sale wording, badges or timers. For a sale, set its end time (with
  * timezone) and name here; everything sale-related ends by itself at SALE_END.
  * Prices still come from Shopify, so change compare-at prices and automatic
@@ -72,8 +72,8 @@ export const REVIEW_METAOBJECT_TYPE = "reviews";
 /**
  * Total review count shown in the rating lines ("Rated 4.8 from N Reviews").
  * The page shows whichever is larger: this number or the Active review entries.
- * null = count only the Active Sculptbodywears review entries in Shopify. Set it to
- * Sculptbodywears' own real review total once there is one; never an invented number.
+ * null = count only the Active Sculptbody review entries in Shopify. Set it to
+ * Sculptbody's own real review total once there is one; never an invented number.
  */
 export const REVIEW_COUNT_TOTAL: number | null = null;
 

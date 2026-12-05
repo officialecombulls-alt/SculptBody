@@ -1,4 +1,4 @@
-# Shopify admin setup for the Sculptbodywears store
+# Shopify admin setup for the Sculptbody store
 
 Every key, amount and name below is copied from the code. Change one here and it has to change in the code too.
 
@@ -67,7 +67,7 @@ Shopify fills in the key from the name, so edit it to match the table exactly. T
 
 The "Shop by shade" cards use each shade's **variant image**, and the customer photos in "What customers say" are the photos attached to your Reviews entries, so neither needs a metafield.
 
-**Important:** the default photos are files in another store's Shopify Files (CDN folder `0967/0993/5399`), not Sculptbodywears'. They keep working only as long as those files stay there. To make Sculptbodywears independent, upload them into Sculptbodywears' **Content → Files** and tell me the new links, or upload them straight into the metafields above.
+**Important:** the default photos are files in another store's Shopify Files (CDN folder `0967/0993/5399`), not Sculptbody's. They keep working only as long as those files stay there. To make Sculptbody independent, upload them into Sculptbody's **Content → Files** and tell me the new links, or upload them straight into the metafields above.
 
 ## 4. Reviews (only real ones)
 
@@ -86,7 +86,7 @@ The "Shop by shade" cards use each shade's **variant image**, and the customer p
 
 - **Options:** turn on **Storefronts access** and **Active-draft status**.
 - **Adding reviews:** add each one under **Content → Metaobjects → Reviews** and set it to **Active**. Drafts don't show.
-- **Rating and count:** the stars are the average of the Active entries' ratings, rounded to one decimal. The count is the number of Active entries (`REVIEW_COUNT_TOTAL` is `null`). When Sculptbodywears has its own real review total, tell me and I'll set `REVIEW_COUNT_TOTAL` to it.
+- **Rating and count:** the stars are the average of the Active entries' ratings, rounded to one decimal. The count is the number of Active entries (`REVIEW_COUNT_TOTAL` is `null`). When Sculptbody has its own real review total, tell me and I'll set `REVIEW_COUNT_TOTAL` to it.
 - **When the section appears:** with no Active entries, the rating lines and both review sections stay hidden.
 
 ## 5. Shipping and Markets

@@ -1,6 +1,6 @@
-# Sculptbodywears: design tokens
+# Sculptbody: design tokens
 
-Layout, spacing and type sizes are the same as the original landing and home page designs. Only the colours, fonts and logo below are Sculptbodywears' own.
+Layout, spacing and type sizes are the same as the original landing and home page designs. Only the colours, fonts and logo below are Sculptbody's own.
 
 ## Colours
 | Token | Value | Use |
