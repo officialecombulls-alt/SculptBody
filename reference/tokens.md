@@ -26,8 +26,8 @@ Shade swatches (product colours): Cocoa #5B3B31 · Black #1B1B1B · Nude #E3C29E
 - Sizes, line heights and letter spacing as in the original design: scale 13 / 15 / 16 / 18 / 22 / 28 / 40 / 56 / 76.
 
 ## Logo
-- Ink wordmark, 1200 × 68 px PNG on a transparent background (Shopify CDN `sculptbodywears-A-waistband-ink-1200w.png`). Light backgrounds only.
-- Header 19 px tall (14 px on phones), menu 14 px, footer 17 px.
+- Cocoa wordmark, 1200 × 98 px PNG (Shopify CDN `sculptbody-wordmark-cocoa-1200w.png`).
+- Header 15 px tall (13 px on phones), menu 14 px, footer 17 px.
 - Favicon: `sculptbody-favicon.svg` (CDN) with `/favicon.ico` fallback and `/apple-touch-icon.png`.
 
 ## Layout

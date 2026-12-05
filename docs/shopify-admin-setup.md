@@ -4,7 +4,7 @@ Every key, amount and name below is copied from the code. Change one here and it
 
 Things that update by themselves once you save them in Shopify: product photos, prices, compare-at prices, shades, sizes, section photos, reviews and policies. Things that need a code change: page copy, layout, the size chart, the sale end time and the bundle discount amounts.
 
-The site itself is the Hydrogen storefront (sculptbodywears.store once the domain is connected). The Online Store theme ("View your store") is a separate site and doesn't show these pages.
+The site itself is the Hydrogen storefront (sculptbody.shop once the domain is connected). The Online Store theme ("View your store") is a separate site and doesn't show these pages.
 
 ## 1. The product
 
@@ -100,16 +100,16 @@ The "Shop by shade" cards use each shade's **variant image**, and the customer p
 - **Settings → Payments:** an active payment provider.
 - **Settings → Policies:** save text for **Refund**, **Shipping**, **Privacy** and **Terms of service**. Footer links to an unsaved policy show "Page not found".
 
-## 7. Domains (sculptbodywears.store)
+## 7. Domains (sculptbody.shop)
 
-The Hydrogen storefront serves the whole site: the home page at `sculptbodywears.store/` and the bodysuit page at `sculptbodywears.store/products/sculptbodysuit`. Checkout stays on Shopify, so it needs its own subdomain.
+The Hydrogen storefront serves the whole site: the home page at `sculptbody.shop/` and the bodysuit page at `sculptbody.shop/products/sculptbodysuit`. Checkout stays on Shopify, so it needs its own subdomain.
 
-1. **Add a checkout subdomain.** At your domain provider, add a **CNAME** record: name `checkout`, value `shops.myshopify.com`. Then in **Settings → Domains → Connect existing domain**, enter `checkout.sculptbodywears.store`.
-2. **Make it the Online Store's primary domain.** In **Settings → Domains**, open `checkout.sculptbodywears.store` and choose **Set as primary**. Checkout then runs on `checkout.sculptbodywears.store` instead of `myshopify.com`.
-3. **Give sculptbodywears.store to Hydrogen.** Go to **Sales channels → Hydrogen → (your storefront) → Storefront settings → Domains**. Add `sculptbodywears.store` and `www.sculptbodywears.store` and assign both to **Production**. Shopify shows any DNS records it needs; add those at your domain provider too.
-4. **Wait, then check.** DNS can take up to an hour. `https://sculptbodywears.store` should then show the home page, and **Shop the bodysuit** should open the product page.
+1. **Add a checkout subdomain.** At your domain provider, add a **CNAME** record: name `checkout`, value `shops.myshopify.com`. Then in **Settings → Domains → Connect existing domain**, enter `checkout.sculptbody.shop`.
+2. **Make it the Online Store's primary domain.** In **Settings → Domains**, open `checkout.sculptbody.shop` and choose **Set as primary**. Checkout then runs on `checkout.sculptbody.shop` instead of `myshopify.com`.
+3. **Give sculptbody.shop to Hydrogen.** Go to **Sales channels → Hydrogen → (your storefront) → Storefront settings → Domains**. Add `sculptbody.shop` and `www.sculptbody.shop` and assign both to **Production**. Shopify shows any DNS records it needs; add those at your domain provider too.
+4. **Wait, then check.** DNS can take up to an hour. `https://sculptbody.shop` should then show the home page, and **Shop the bodysuit** should open the product page.
 
-After step 3 the Online Store theme is no longer served on sculptbodywears.store. `sculptbodywears.store/products/sculptbodysuit` redirects to the landing page; other theme pages (collections, other products, blog, `/pages/...`) show "Page not found".
+After step 3 the Online Store theme is no longer served on sculptbody.shop. `sculptbody.shop/products/sculptbodysuit` redirects to the landing page; other theme pages (collections, other products, blog, `/pages/...`) show "Page not found".
 
 ## 8. Sales
 

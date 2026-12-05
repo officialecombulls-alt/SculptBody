@@ -10,18 +10,18 @@ export const BRAND = {
   hours: "Monday to Friday, 9 AM to 5 PM EST",
   /** Short line under the logo in the home page footer. */
   tagline: "Seamless shapewear with the bra built in.",
-  /** The home page of this storefront (sculptbodywears.store). "Home" links and logos go here. */
+  /** The home page of this storefront (sculptbody.shop). "Home" links and logos go here. */
   homeUrl: "/",
   /** "Track my order" link. Points to the contact page until there is a real tracking page. */
   trackOrderUrl: "/contact",
   /**
-   * Ink wordmark on the Shopify CDN, 1200 × 68 px, transparent background, used in
-   * the header, menu and footer. Light backgrounds only. Rendered by <BrandLogo>, which asks the CDN for a small copy.
+   * Cocoa wordmark on the Shopify CDN, 1200 × 98 px, used in the header, menu and
+   * footer. Rendered by <BrandLogo>, which asks the CDN for a small copy.
    */
   logo: {
-    src: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbodywears-A-waistband-ink-1200w.png?v=1796452488",
+    src: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbody-wordmark-cocoa-1200w.png?v=1796393417",
     width: 1200,
-    height: 68,
+    height: 98,
   },
   favicon: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbody-favicon.svg?v=1796362025",
 } as const;

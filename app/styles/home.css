@@ -1,5 +1,5 @@
 /*
- * Home page (sculptbodywears.store/), ported from the original home page design file.
+ * Home page (sculptbody.shop/), ported from the original home page design file.
  * Every rule is scoped under .home so it can't touch the landing page.
  */
 .home{/* Sculptbodywears palette: Ink #1F1A17, Cocoa #6B4A3A, Sand #E9D5C3, Ivory #F7F2EC.
@@ -452,10 +452,10 @@ body{margin:0}
 /* Phones and tablets: the hero photo comes first, above the headline */
 @media (max-width:960px){.home .hero-media{order:-1}}
 
-/* Ink wordmark (1200 × 68): sized by height, so it stays slim */
-.home .header .logo img{height:19px;width:auto}
+/* Cocoa wordmark (1200 × 98): sized by height, so it stays slim */
+.home .header .logo img{height:15px;width:auto}
 .home .footer-brand img{height:17px;width:auto}
-@media (max-width:600px){.home .header .logo img{height:14px}}
+@media (max-width:600px){.home .header .logo img{height:13px}}
 
 /* =====================================================================
    Cool palette: white page, #F7F7F7 for tinted sections, the announcement
