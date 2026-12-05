@@ -1,4 +1,4 @@
-import { BRAND, DELIVERY_DAYS, ORDERABLE_SIZES, SALE_NAME, UNAVAILABLE_SIZES } from "~/lib/lp-config";
+import { BRAND, DELIVERY_RANGE, ORDERABLE_SIZES, SALE_NAME, UNAVAILABLE_SIZES } from "~/lib/lp-config";
 
 import { CountdownText, useDeliveryDate, useSaleActive } from "./Countdown";
 import { type BundleOffer, type ProductModel, type SizeChoice, findVariant, formatMoney, shadeLabel } from "./product";
@@ -253,9 +253,9 @@ export function BuyBox(props: BuyBoxProps) {
       <div className="ship-box">
         <Icon name="truck" size={26} />
         <p>
-          <b>Free worldwide shipping · arrives in about {DELIVERY_DAYS} days</b>
+          <b>Delivered in {DELIVERY_RANGE}, with tracking</b>
           <br />
-          Order today and it should arrive by <u>{deliveryDate ?? "…"}</u>. We email your tracking link as soon as it
+          Order today and it should arrive <u>{deliveryDate ?? "…"}</u>. We email your tracking link as soon as it
           ships.
         </p>
       </div>
@@ -366,8 +366,8 @@ export function BuyBox(props: BuyBoxProps) {
           </summary>
           <div className="info-body">
             <ul>
-              <li>Free shipping worldwide, with tracking by email</li>
-              <li>Estimated delivery in {DELIVERY_DAYS} days</li>
+              <li>Shipping cost shown at checkout, with tracking by email</li>
+              <li>Estimated delivery in {DELIVERY_RANGE}</li>
               <li>Money back or an exchange within 28 days of delivery</li>
               <li>Items must be unworn, unwashed, in original packaging with tags</li>
               <li>Size exchanges are subject to stock</li>
