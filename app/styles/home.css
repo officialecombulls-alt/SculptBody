@@ -1,8 +1,8 @@
 /*
- * Home page (sculptbody.store/), ported from the original home page design file.
+ * Home page (sculptbodywears.store/), ported from the original home page design file.
  * Every rule is scoped under .home so it can't touch the landing page.
  */
-.home{/* Sculptbody palette: Ink #1F1A17, Cocoa #6B4A3A, Sand #E9D5C3, Ivory #F7F2EC.
+.home{/* Sculptbodywears palette: Ink #1F1A17, Cocoa #6B4A3A, Sand #E9D5C3, Ivory #F7F2EC.
   --plum keeps its name but is the Cocoa accent; --blush/--petal are Sand; buttons are Ink. */
   --ink:#1F1A17; --muted:#5C5048; --line:#E2D3C4; --paper:#F7F2EC;
   --blush:#E9D5C3; --petal:#E9D5C3; --plum:#6B4A3A; --plum-hover:#3A322D; --deep:#1F1A17;
@@ -281,7 +281,7 @@ body{margin:0}
 @media (max-width:960px){.home .fit-table{margin-top:24px}}
 
 /* =====================================================================
-   Sculptbody layout v2: same quiet, editorial look as the product page.
+   Sculptbodywears layout v2: same quiet, editorial look as the product page.
    Centered section heads with a small label, hairlines instead of filled
    boxes, square-cornered photos, pill buttons, a light footer.
    Overrides the rules above.
@@ -452,10 +452,10 @@ body{margin:0}
 /* Phones and tablets: the hero photo comes first, above the headline */
 @media (max-width:960px){.home .hero-media{order:-1}}
 
-/* Cocoa wordmark (1200 × 98): sized by height, so it stays slim */
-.home .header .logo img{height:15px;width:auto}
+/* Ink wordmark (1200 × 68): sized by height, so it stays slim */
+.home .header .logo img{height:19px;width:auto}
 .home .footer-brand img{height:17px;width:auto}
-@media (max-width:600px){.home .header .logo img{height:13px}}
+@media (max-width:600px){.home .header .logo img{height:14px}}
 
 /* =====================================================================
    Cool palette: white page, #F7F7F7 for tinted sections, the announcement

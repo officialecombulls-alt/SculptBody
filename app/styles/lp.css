@@ -1,6 +1,6 @@
 /* Landing page styles, ported from the original design file; every rule scoped under .lp. */
 .lp{
-  /* Sculptbody palette: Ink #1F1A17, Cocoa #6B4A3A, Sand #E9D5C3, Ivory #F7F2EC.
+  /* Sculptbodywears palette: Ink #1F1A17, Cocoa #6B4A3A, Sand #E9D5C3, Ivory #F7F2EC.
      --plum keeps its name but is the Cocoa accent; --petal/--nude-ground/--card are Sand. */
   --ink:#1F1A17; --black:#1F1A17; --black-hover:#3A322D; --paper:#F7F2EC; --muted:#5C5048; --line:#E2D3C4;
   --nude:#E3C29E; --nude-ground:#E9D5C3; --petal:#E9D5C3; --cocoa:#5B3B31; --plum:#6B4A3A; --card:#E9D5C3;
@@ -417,7 +417,7 @@ body{margin:0}
 .lp .rating{gap:8px}
 .lp .rating-text{font-size:13px;text-decoration:underline;text-underline-offset:2px}
 
-/* Below the buy button (Pear layout, Sculptbody details) */
+/* Below the buy button (Pear layout, Sculptbodywears details) */
 .lp .ship-box{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;background:var(--sand);padding:15px;font-size:14px;line-height:22px}
 .lp .ship-box p{margin:0}
 .lp .ship-box b{font-weight:700}
@@ -581,7 +581,7 @@ body{margin:0}
 .lp .info-body{font-size:15px;line-height:24px}
 
 /* =====================================================================
-   Sculptbody layout v2: an editorial, quiet look. Centered section heads
+   Sculptbodywears layout v2: an editorial, quiet look. Centered section heads
    with a small label, hairlines instead of filled boxes, square-cornered
    photos, pill buttons, a light footer. Overrides the rules above.
    ===================================================================== */
@@ -752,10 +752,10 @@ body{margin:0}
 /* Labels on Sand use Ink (no Cocoa on Sand) */
 .lp .section--tint:not(.comp) .eyebrow{color:var(--ink)}
 
-/* Cocoa wordmark (1200 × 98): sized by height, so it stays slim */
-.lp .header .logo img{height:15px;width:auto}
+/* Ink wordmark (1200 × 68): sized by height, so it stays slim */
+.lp .header .logo img{height:19px;width:auto}
 .lp .footer-brand img{height:17px;width:auto}
-@media (max-width:600px){.lp .header .logo img{height:13px}}
+@media (max-width:600px){.lp .header .logo img{height:14px}}
 
 /* Shade guide: rows with even inner padding, so the selected row's fill and the
    ring around its swatch sit fully inside the row; a closing hairline under the last row */

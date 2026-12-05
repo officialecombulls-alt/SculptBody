@@ -40,7 +40,7 @@ import { jsonLd, organizationLd, seoTags } from "~/lib/seo";
 import type { Route } from "./+types/home";
 
 /**
- * Home page (sculptbody.store/). Prices, shades and product photos come from the Sculpt
+ * Home page (sculptbodywears.store/). Prices, shades and product photos come from the Sculpt
  * Bodysuit in Shopify; section photos from its `custom.home_*` metafields; the
  * rating and customer photos from the "reviews" metaobjects. Every "Shop" link
  * goes to the landing page, which is where people buy.

@@ -56,7 +56,7 @@ export const middleware: Route.MiddlewareFunction[] = [
       if (redirect) return redirect;
     }
     requestContext.applyResponseHeaders(response.headers);
-    // Previews and the myshopify.dev address stay out of search results; only sculptbody.store is indexed.
+    // Previews and the myshopify.dev address stay out of search results; only sculptbodywears.store is indexed.
     if (!INDEXED_HOSTS.includes(new URL(request.url).hostname)) {
       try {
         response.headers.set("X-Robots-Tag", "noindex");

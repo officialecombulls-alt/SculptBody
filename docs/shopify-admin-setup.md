@@ -1,10 +1,10 @@
-# Shopify admin setup for the Sculptbody store
+# Shopify admin setup for the Sculptbodywears store
 
 Every key, amount and name below is copied from the code. Change one here and it has to change in the code too.
 
 Things that update by themselves once you save them in Shopify: product photos, prices, compare-at prices, shades, sizes, section photos, reviews and policies. Things that need a code change: page copy, layout, the size chart, the sale end time and the bundle discount amounts.
 
-The site itself is the Hydrogen storefront (sculptbody.store once the domain is connected). The Online Store theme ("View your store") is a separate site and doesn't show these pages.
+The site itself is the Hydrogen storefront (sculptbodywears.store once the domain is connected). The Online Store theme ("View your store") is a separate site and doesn't show these pages.
 
 ## 1. The product
 
@@ -67,7 +67,7 @@ Shopify fills in the key from the name, so edit it to match the table exactly. T
 
 The "Shop by shade" cards use each shade's **variant image**, and the customer photos in "What customers say" are the photos attached to your Reviews entries, so neither needs a metafield.
 
-**Important:** the default photos are files in another store's Shopify Files (CDN folder `0967/0993/5399`), not Sculptbody's. They keep working only as long as those files stay there. To make Sculptbody independent, upload them into Sculptbody's **Content → Files** and tell me the new links, or upload them straight into the metafields above.
+**Important:** the default photos are files in another store's Shopify Files (CDN folder `0967/0993/5399`), not Sculptbodywears'. They keep working only as long as those files stay there. To make Sculptbodywears independent, upload them into Sculptbodywears' **Content → Files** and tell me the new links, or upload them straight into the metafields above.
 
 ## 4. Reviews (only real ones)
 
@@ -86,7 +86,7 @@ The "Shop by shade" cards use each shade's **variant image**, and the customer p
 
 - **Options:** turn on **Storefronts access** and **Active-draft status**.
 - **Adding reviews:** add each one under **Content → Metaobjects → Reviews** and set it to **Active**. Drafts don't show.
-- **Rating and count:** the stars are the average of the Active entries' ratings, rounded to one decimal. The count is the number of Active entries (`REVIEW_COUNT_TOTAL` is `null`). When Sculptbody has its own real review total, tell me and I'll set `REVIEW_COUNT_TOTAL` to it.
+- **Rating and count:** the stars are the average of the Active entries' ratings, rounded to one decimal. The count is the number of Active entries (`REVIEW_COUNT_TOTAL` is `null`). When Sculptbodywears has its own real review total, tell me and I'll set `REVIEW_COUNT_TOTAL` to it.
 - **When the section appears:** with no Active entries, the rating lines and both review sections stay hidden.
 
 ## 5. Shipping and Markets
@@ -100,16 +100,16 @@ The "Shop by shade" cards use each shade's **variant image**, and the customer p
 - **Settings → Payments:** an active payment provider.
 - **Settings → Policies:** save text for **Refund**, **Shipping**, **Privacy** and **Terms of service**. Footer links to an unsaved policy show "Page not found".
 
-## 7. Domains (sculptbody.store)
+## 7. Domains (sculptbodywears.store)
 
-The Hydrogen storefront serves the whole site: the home page at `sculptbody.store/` and the bodysuit page at `sculptbody.store/products/sculptbodysuit`. Checkout stays on Shopify, so it needs its own subdomain.
+The Hydrogen storefront serves the whole site: the home page at `sculptbodywears.store/` and the bodysuit page at `sculptbodywears.store/products/sculptbodysuit`. Checkout stays on Shopify, so it needs its own subdomain.
 
-1. **Add a checkout subdomain.** At your domain provider, add a **CNAME** record: name `checkout`, value `shops.myshopify.com`. Then in **Settings → Domains → Connect existing domain**, enter `checkout.sculptbody.store`.
-2. **Make it the Online Store's primary domain.** In **Settings → Domains**, open `checkout.sculptbody.store` and choose **Set as primary**. Checkout then runs on `checkout.sculptbody.store` instead of `myshopify.com`.
-3. **Give sculptbody.store to Hydrogen.** Go to **Sales channels → Hydrogen → (Sculptbody storefront) → Storefront settings → Domains**. Add `sculptbody.store` and `www.sculptbody.store` and assign both to **Production**. Shopify shows any DNS records it needs; add those at your domain provider too.
-4. **Wait, then check.** DNS can take up to an hour. `https://sculptbody.store` should then show the home page, and **Shop the bodysuit** should open the product page.
+1. **Add a checkout subdomain.** At your domain provider, add a **CNAME** record: name `checkout`, value `shops.myshopify.com`. Then in **Settings → Domains → Connect existing domain**, enter `checkout.sculptbodywears.store`.
+2. **Make it the Online Store's primary domain.** In **Settings → Domains**, open `checkout.sculptbodywears.store` and choose **Set as primary**. Checkout then runs on `checkout.sculptbodywears.store` instead of `myshopify.com`.
+3. **Give sculptbodywears.store to Hydrogen.** Go to **Sales channels → Hydrogen → (your storefront) → Storefront settings → Domains**. Add `sculptbodywears.store` and `www.sculptbodywears.store` and assign both to **Production**. Shopify shows any DNS records it needs; add those at your domain provider too.
+4. **Wait, then check.** DNS can take up to an hour. `https://sculptbodywears.store` should then show the home page, and **Shop the bodysuit** should open the product page.
 
-After step 3 the Online Store theme is no longer served on sculptbody.store. `sculptbody.store/products/sculptbodysuit` redirects to the landing page; other theme pages (collections, other products, blog, `/pages/...`) show "Page not found".
+After step 3 the Online Store theme is no longer served on sculptbodywears.store. `sculptbodywears.store/products/sculptbodysuit` redirects to the landing page; other theme pages (collections, other products, blog, `/pages/...`) show "Page not found".
 
 ## 8. Sales
 

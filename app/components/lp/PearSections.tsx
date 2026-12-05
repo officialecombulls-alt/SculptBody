@@ -99,7 +99,7 @@ const TRUST = [
   { icon: "chat", title: "Real help", text: `Questions about fit? Email ${BRAND.email} and a real person will reply.` },
 ];
 
-/** Five promises with icons, as in Pear's footer strip, using Sculptbody's own terms. */
+/** Five promises with icons, as in Pear's footer strip, using Sculptbodywears' own terms. */
 export function TrustStrip() {
   return (
     <section className="trust" aria-label="Why shop with us">
