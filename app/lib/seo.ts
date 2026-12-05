@@ -4,12 +4,12 @@ import { BRAND } from "~/lib/lp-config";
 /**
  * Search engine and link-preview tags. Every page points its canonical URL at the
  * live domain, so preview deployments and the myshopify.dev address never compete
- * with sculptbody.store in search results.
+ * with sculptbodywears.store in search results.
  */
-export const SITE_URL = "https://sculptbody.store";
+export const SITE_URL = "https://sculptbodywears.store";
 
 /** Hosts that should be indexed. Any other host (previews, myshopify.dev, localhost) gets noindex. */
-export const INDEXED_HOSTS = ["sculptbody.store", "www.sculptbody.store"];
+export const INDEXED_HOSTS = ["sculptbodywears.store", "www.sculptbodywears.store"];
 
 export function absoluteUrl(path: string) {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;

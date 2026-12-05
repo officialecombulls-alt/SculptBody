@@ -5,23 +5,23 @@
 
 /** Brand details used across the page, footer, policies and contact page. Rebrand here. */
 export const BRAND = {
-  name: "Sculptbody",
+  name: "Sculptbodywears",
   email: "support@sculptbody.com",
   hours: "Monday to Friday, 9 AM to 5 PM EST",
   /** Short line under the logo in the home page footer. */
   tagline: "Seamless shapewear with the bra built in.",
-  /** The home page of this storefront (sculptbody.store). "Home" links and logos go here. */
+  /** The home page of this storefront (sculptbodywears.store). "Home" links and logos go here. */
   homeUrl: "/",
   /** "Track my order" link. Points to the contact page until there is a real tracking page. */
   trackOrderUrl: "/contact",
   /**
-   * Cocoa wordmark on the Shopify CDN, 1200 × 98 px, used in the header, menu and
-   * footer. Rendered by <BrandLogo>, which asks the CDN for a small copy.
+   * Ink wordmark on the Shopify CDN, 1200 × 68 px, transparent background, used in
+   * the header, menu and footer. Light backgrounds only. Rendered by <BrandLogo>, which asks the CDN for a small copy.
    */
   logo: {
-    src: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbody-wordmark-cocoa-1200w.png?v=1796393417",
+    src: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbodywears-A-waistband-ink-1200w.png?v=1796452488",
     width: 1200,
-    height: 98,
+    height: 68,
   },
   favicon: "https://cdn.shopify.com/s/files/1/0810/8182/7506/files/sculptbody-favicon.svg?v=1796362025",
 } as const;
@@ -53,7 +53,7 @@ export function redirectToLandingPage(request: Request) {
 }
 
 /**
- * Sale end. Sculptbody has no sale running, so this date is in the past and the
+ * Sale end. Sculptbodywears has no sale running, so this date is in the past and the
  * page shows no sale wording, badges or timers. For a sale, set its end time (with
  * timezone) and name here; everything sale-related ends by itself at SALE_END.
  * Prices still come from Shopify, so change compare-at prices and automatic
@@ -72,8 +72,8 @@ export const REVIEW_METAOBJECT_TYPE = "reviews";
 /**
  * Total review count shown in the rating lines ("Rated 4.8 from N Reviews").
  * The page shows whichever is larger: this number or the Active review entries.
- * null = count only the Active Sculptbody review entries in Shopify. Set it to
- * Sculptbody's own real review total once there is one; never an invented number.
+ * null = count only the Active Sculptbodywears review entries in Shopify. Set it to
+ * Sculptbodywears' own real review total once there is one; never an invented number.
  */
 export const REVIEW_COUNT_TOTAL: number | null = null;
 
