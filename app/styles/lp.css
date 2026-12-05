@@ -752,10 +752,10 @@ body{margin:0}
 /* Labels on Sand use Ink (no Cocoa on Sand) */
 .lp .section--tint:not(.comp) .eyebrow{color:var(--ink)}
 
-/* Ink wordmark (1200 × 68): sized by height, so it stays slim */
-.lp .header .logo img{height:19px;width:auto}
+/* Cocoa wordmark (1200 × 98): sized by height, so it stays slim */
+.lp .header .logo img{height:15px;width:auto}
 .lp .footer-brand img{height:17px;width:auto}
-@media (max-width:600px){.lp .header .logo img{height:14px}}
+@media (max-width:600px){.lp .header .logo img{height:13px}}
 
 /* Shade guide: rows with even inner padding, so the selected row's fill and the
    ring around its swatch sit fully inside the row; a closing hairline under the last row */
