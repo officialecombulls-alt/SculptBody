@@ -100,9 +100,9 @@ export type BundleTier = {
    * Money off each bodysuit, in the store currency. DISPLAY ONLY: Shopify charges it
    * through the store's automatic discounts (Discounts), which take a fixed amount
    * off the whole order:
-   *   • "Mid-Thigh Bodysuit Buy 2": $5.00 off the order of 2 → $2.50 off each
-   *   • "Mid-Thigh Bodysuit Buy 3": $10.00 off the order of 3 → $10 / 3 off each
-   * Test carts on 2026-12-04 ($35.00 each): 1 = $35.00, 2 = $65.00, 3 = $95.00.
+   *   • "Mid-Thigh Bodysuit Buy 2": $10.00 off the order of 2 → $5 off each
+   *   • "Mid-Thigh Bodysuit Buy 3": $27.00 off the order of 3 → $9 off each
+   * Test carts on 2026-12-06 ($35.00 each): 1 = $35.00, 2 = $60.00, 3 = $78.00.
    * Change a discount in Shopify, change it here too.
    */
   discountPerUnit: number;
@@ -110,8 +110,8 @@ export type BundleTier = {
 
 export const BUNDLE_TIERS: BundleTier[] = [
   { quantity: 1, name: "1 bodysuit", discountPerUnit: 0 },
-  { quantity: 2, name: "2 bodysuits", tag: "Most Popular", discountPerUnit: 5 / 2 },
-  { quantity: 3, name: "3 bodysuits", tag: "Best Value", discountPerUnit: 10 / 3 },
+  { quantity: 2, name: "2 bodysuits", tag: "Most Popular", discountPerUnit: 10 / 2 },
+  { quantity: 3, name: "3 bodysuits", tag: "Best Value", discountPerUnit: 27 / 3 },
 ];
 
 /** Tier selected when the page loads. */
