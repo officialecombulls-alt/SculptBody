@@ -84,7 +84,7 @@ export const REVIEW_COUNT_TOTAL: number | null = null;
  * itself: when reviews are added or removed in Shopify, update it, or set it to
  * null to calculate from the entries again. Only ever real figures.
  */
-export const TEST_RATING: { average: number; count: number } | null = { average: 4.9, count: 10 };
+export const TEST_RATING: { average: number; count: number } | null = { average: 4.8, count: 2371 };
 
 /**
  * Master switch for everything review-related: star ratings, "Rated … from N
