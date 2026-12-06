@@ -21,6 +21,7 @@ import {
 import { SaleContext } from "~/components/lp/Countdown";
 import { type LpVariant, buildProductModel, bundleOffers, formatMoney } from "~/components/lp/product";
 import { reviewSummary } from "~/components/lp/Reviews";
+import { bundlePricesForPage } from "~/lib/bundle-prices.server";
 import { storefrontClientContext } from "~/lib/context";
 import {
   BRAND,
@@ -225,16 +226,17 @@ export async function loader({ context, request }: Route.LoaderArgs) {
   return {
     product: data.product,
     reviews: parseReviews((data.reviews?.nodes ?? []) as ReviewNode[]),
+    bundlePrices: await bundlePricesForPage(context, data.product.variants.nodes),
     saleActive: Date.now() < SALE_END,
   };
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { product, reviews, saleActive } = loaderData;
+  const { product, reviews, saleActive, bundlePrices } = loaderData;
   const variants = product.variants.nodes as LpVariant[];
   const model = useMemo(() => buildProductModel(product.options, variants), [product.options, variants]);
   const baseVariant = variants.find((variant) => variant.availableForSale) ?? variants[0];
-  const offers = useMemo(() => (baseVariant ? bundleOffers(BUNDLE_TIERS, baseVariant) : []), [baseVariant]);
+  const offers = useMemo(() => (baseVariant ? bundleOffers(BUNDLE_TIERS, baseVariant, bundlePrices) : []), [baseVariant, bundlePrices]);
   const maxSavePercent = offers.reduce<number | null>(
     (best, offer) => (offer.savePercent && offer.savePercent > (best ?? 0) ? offer.savePercent : best),
     null,

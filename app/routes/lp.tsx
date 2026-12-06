@@ -22,6 +22,7 @@ import { Compression, TrustStrip } from "~/components/lp/PearSections";
 import { type Review, Reviews, reviewSummary } from "~/components/lp/Reviews";
 import { BeforeAfter, Bento, Faq, FinalCta, ShadeFinder, SizeGuide } from "~/components/lp/Sections";
 import { type LpCartLine, useLpCheckout } from "~/components/lp/useLpCheckout";
+import { bundlePricesForPage } from "~/lib/bundle-prices.server";
 import { storefrontClientContext } from "~/lib/context";
 import { type ReviewNode, metafieldImage, metafieldImages, parseReviews, withDefaults } from "~/lib/shopify-data";
 import {
@@ -272,6 +273,7 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
   return {
     product: data.product,
     reviews: parseReviews((data.reviews?.nodes ?? []) as ReviewNode[]),
+    bundlePrices: await bundlePricesForPage(context, data.product.variants.nodes),
     saleActive: Date.now() < SALE_END,
     /** "?shade=cocoa" (from the home page's shade cards) preselects that shade. */
     requestedShade: new URL(request.url).searchParams.get("shade"),
@@ -344,14 +346,14 @@ export async function action({ context, request }: Route.ActionArgs) {
 const MAX_PICKS = Math.max(...BUNDLE_TIERS.map((tier) => tier.quantity));
 
 export default function LandingPage({ loaderData }: Route.ComponentProps) {
-  const { product, reviews, saleActive, requestedShade } = loaderData;
+  const { product, reviews, saleActive, requestedShade, bundlePrices } = loaderData;
   const variants = product.variants.nodes as LpVariant[];
   const model = useMemo(() => buildProductModel(product.options, variants), [product.options, variants]);
 
   // Bundle prices come from the first available variant's Shopify price and
   // compare-at price; automatic discounts charge the bundle price at checkout.
   const baseVariant = variants.find((variant) => variant.availableForSale) ?? variants[0];
-  const offers = useMemo(() => (baseVariant ? bundleOffers(BUNDLE_TIERS, baseVariant) : []), [baseVariant]);
+  const offers = useMemo(() => (baseVariant ? bundleOffers(BUNDLE_TIERS, baseVariant, bundlePrices) : []), [baseVariant, bundlePrices]);
   const maxSavePercent = offers.reduce<number | null>(
     (best, offer) => (offer.savePercent && offer.savePercent > (best ?? 0) ? offer.savePercent : best),
     null,
