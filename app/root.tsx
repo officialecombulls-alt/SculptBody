@@ -1,9 +1,13 @@
 import {
   createShopifyRequestContext,
   createStorefrontClient,
+  gql,
   handleShopifyRedirects,
   handleShopifyRoutes,
+  type ShopifyScriptsShop,
 } from "@shopify/hydrogen";
+import { ShopifyScripts } from "@shopify/hydrogen/react";
+import { useEffect } from "react";
 import {
   isRouteErrorResponse,
   Links,
@@ -11,9 +15,13 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
+  useRouteLoaderData,
 } from "react-router";
 
+import { AnalyticsEvent, getAnalytics } from "~/lib/analytics";
 import { envContext, storefrontClientContext } from "~/lib/context";
+import { startMetaPixel } from "~/lib/meta-pixel";
 import { i18n } from "~/lib/i18n";
 import { BRAND } from "~/lib/lp-config";
 import { routeTemplates } from "~/lib/route-templates";
@@ -68,6 +76,43 @@ export const middleware: Route.MiddlewareFunction[] = [
   },
 ];
 
+const SHOP_ID_QUERY = gql(`
+  query ShopIdForAnalytics {
+    shop {
+      id
+    }
+  }
+`);
+
+/**
+ * Shop identifiers for Shopify's scripts (analytics, consent banner, Customer Privacy
+ * API) and the Meta Pixel ID. Only public values: these reach the browser.
+ */
+export async function loader({ context }: Route.LoaderArgs) {
+  const env = context.get(envContext);
+  let shopId = env.SHOP_ID ?? null;
+  if (!shopId) {
+    const { data } = await context.get(storefrontClientContext).graphql(SHOP_ID_QUERY);
+    shopId = data?.shop.id ?? null;
+  }
+  const shop: ShopifyScriptsShop | null = shopId
+    ? { shopId, storefrontId: env.PUBLIC_STOREFRONT_ID || "0", myshopifyDomain: env.PUBLIC_STORE_DOMAIN }
+    : null;
+  return { shop, metaPixelId: env.PUBLIC_META_PIXEL_ID || null };
+}
+
+/** Page views on every navigation, and the Meta Pixel once the analytics bus exists. */
+function AnalyticsTracker({ metaPixelId }: { metaPixelId: string | null }) {
+  const location = useLocation();
+  useEffect(() => {
+    startMetaPixel(metaPixelId);
+  }, [metaPixelId]);
+  useEffect(() => {
+    getAnalytics()?.publish(AnalyticsEvent.PAGE_VIEWED);
+  }, [location.pathname, location.search]);
+  return null;
+}
+
 export const links: Route.LinksFunction = () => [
   { rel: "icon", type: "image/svg+xml", href: BRAND.favicon },
   { rel: "alternate icon", href: "/favicon.ico" },
@@ -75,6 +120,8 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const root = useRouteLoaderData<typeof loader>("root");
+  const shop = root?.shop ?? null;
   return (
     <html lang="en">
       <head>
@@ -82,8 +129,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        {shop ? (
+          <ShopifyScripts
+            shop={shop}
+            i18n={{ language: "EN", country: "US", currency: "USD" }}
+            consent={{ mode: "default-banner" }}
+            analytics={{ channel: shop.storefrontId === "0" ? "headless" : "hydrogen" }}
+          />
+        ) : null}
       </head>
       <body>
+        {shop ? <AnalyticsTracker metaPixelId={root?.metaPixelId ?? null} /> : null}
         {children}
         <ScrollRestoration />
         <Scripts />

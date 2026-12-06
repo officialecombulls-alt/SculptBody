@@ -10,5 +10,7 @@ interface Env {
   PUBLIC_STOREFRONT_ID?: string;
   PUBLIC_CHECKOUT_DOMAIN?: string;
   SHOP_ID?: string;
+  /** Meta (Facebook) Pixel ID. Public: it is sent to the browser. */
+  PUBLIC_META_PIXEL_ID?: string;
   SESSION_SECRET?: string;
 }

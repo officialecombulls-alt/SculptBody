@@ -1,7 +1,7 @@
 import "~/styles/lp-styles";
 
-import { gql } from "@shopify/hydrogen";
-import { useCallback, useMemo, useState } from "react";
+import { gql, type PayloadFor } from "@shopify/hydrogen";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { data as dataResponse, redirect } from "react-router";
 
 import { BuyBox, type Pick } from "~/components/lp/BuyBox";
@@ -12,22 +12,23 @@ import {
   type LpImage,
   type LpVariant,
   buildProductModel,
+  buildCheckoutLines,
   bundleOffers,
-  findVariant,
+  firstMissingSize,
   formatMoney,
   sizeChoices,
-  variantSizeFor,
 } from "~/components/lp/product";
 import { Compression, TrustStrip } from "~/components/lp/PearSections";
 import { type Review, Reviews, reviewSummary } from "~/components/lp/Reviews";
-import { BeforeAfter, Bento, Faq, FinalCta, ShadeFinder, SizeGuide } from "~/components/lp/Sections";
+import { Bento, Faq, FinalCta, ShadeFinder, SizeGuide } from "~/components/lp/Sections";
 import { type LpCartLine, useLpCheckout } from "~/components/lp/useLpCheckout";
+import { AnalyticsEvent, getAnalytics } from "~/lib/analytics";
 import { bundlePricesForPage } from "~/lib/bundle-prices.server";
 import { storefrontClientContext } from "~/lib/context";
+import { trackCheckoutStart } from "~/lib/meta-pixel";
 import { type ReviewNode, metafieldImage, metafieldImages, parseReviews, withDefaults } from "~/lib/shopify-data";
 import {
   BRAND,
-  TEST_RATING,
   BUNDLE_TIERS,
   DEFAULT_BUNDLE_QUANTITY,
   LP_DEFAULT_IMAGES,
@@ -183,11 +184,11 @@ export const handle = { storeChrome: false };
 export const links: Route.LinksFunction = () => fontPreloads;
 
 const LP_DESCRIPTION =
-  "Seamless shaping bodysuit with built-in cups, light tummy and waist control and mid-thigh legs that stop chafing. Wear it all day under dresses and jeans. Cocoa, Carbon Black and Blush Pink, XS to 3XL. Delivered in 5–8 days, with a 28-day money-back guarantee.";
+  "Seamless shaping bodysuit with built-in cups, light tummy and waist control and mid-thigh legs that stop chafing. Wear it all day under dresses and jeans. Cocoa, Black and Nude, XS to 3XL. Delivered in 5–8 days, with a 28-day money-back guarantee.";
 
 export function meta({ data }: Route.MetaArgs) {
   if (!data?.product) return [{ title: BRAND.name }, { name: "robots", content: "noindex" }];
-  const { product, reviews } = data;
+  const { product } = data;
   const path = `/products/${product.handle}`;
   const images = product.images.nodes;
   return [
@@ -198,14 +199,13 @@ export function meta({ data }: Route.MetaArgs) {
       image: images[0],
       type: "product",
     }),
-    jsonLd(productLd(product, reviews, path)),
+    jsonLd(productLd(product, path)),
   ];
 }
 
 /** Product, price and breadcrumb for Google (schema.org). */
 function productLd(
   product: NonNullable<Route.ComponentProps["loaderData"]>["product"],
-  reviews: Review[],
   path: string,
 ) {
   const variants = product.variants.nodes;
@@ -232,18 +232,7 @@ function productLd(
       seller: { "@type": "Organization", name: BRAND.name },
     },
   };
-  // Star ratings in search results come only from the real reviews on the page,
-  // and never while the pre-launch TEST_RATING is switched on.
-  if (!TEST_RATING && reviews.length) {
-    const average = reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
-    productData.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: average.toFixed(1),
-      reviewCount: reviews.length,
-      bestRating: 5,
-      worstRating: 1,
-    };
-  }
+  // No aggregateRating or review data: there are no customer reviews to report yet.
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -365,13 +354,15 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
     ? model.shades.find((candidate) => candidate.name.toLowerCase() === requestedShade.trim().toLowerCase())
     : undefined;
   const firstShade = linkedShade?.name ?? model.shades[0]?.name ?? null;
-  /** Every bodysuit starts on the first size option (customers change it per bodysuit). */
+  /**
+   * Every bodysuit starts with no size ("Select size"): the shopper must choose each
+   * one. Sizes already chosen are kept when the bundle changes.
+   */
   const choices = useMemo(() => sizeChoices(model), [model]);
-  const firstSize = choices.find((choice) => choice.variantSize)?.label ?? "";
   const [shade, setShade] = useState<string | null>(firstShade);
   const [quantity, setQuantity] = useState(DEFAULT_BUNDLE_QUANTITY);
   const [picks, setPicks] = useState<Pick[]>(() =>
-    Array.from({ length: MAX_PICKS }, () => ({ shade: firstShade, size: firstSize })),
+    Array.from({ length: MAX_PICKS }, () => ({ shade: firstShade, size: "" })),
   );
   const [invalidPick, setInvalidPick] = useState<number | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
@@ -389,45 +380,59 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
     setPicks((current) => current.map((pick) => ({ ...pick, shade: name })));
   }, []);
 
+  const chosenPicks = selected ? picks.slice(0, selected.quantity) : [];
+  const missingSize = firstMissingSize(model, chosenPicks);
+
+  /** Scrolls to the first bodysuit without a size and marks its menu. */
+  const showMissingSize = (index: number) => {
+    setInvalidPick(index);
+    setFormError(selected && selected.quantity > 1 ? `Choose a size for bodysuit ${index + 1}.` : "Choose your size.");
+    const field = document.getElementById(`size${index}`);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    field?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    field?.focus({ preventScroll: true });
+  };
+
   const buy = () => {
     if (!selected) return;
-    const chosen = picks.slice(0, selected.quantity);
-    if (model.sizes.length) {
-      const missing = chosen.findIndex((pick) => !pick.size);
-      if (missing > -1) {
-        setInvalidPick(missing);
-        setFormError(selected.quantity > 1 ? `Choose a size for bodysuit ${missing + 1}.` : "Choose your size.");
-        document.getElementById(`size${missing}`)?.focus();
-        return;
-      }
-    }
-    // One line per variant and picked size, so "XL" and "2XL" (both shipped as
-    // "XL/XXL") each show the size the shopper chose in checkout.
-    const lines = new Map<string, LpCartLine>();
-    for (const [index, pick] of chosen.entries()) {
-      const variantSize = variantSizeFor(choices, pick.size);
-      const variant = model.variants.length === 1 ? model.variants[0] : findVariant(model, pick.shade, variantSize);
-      if (!variant || !variant.availableForSale) {
-        setInvalidPick(index);
-        setFormError(`Bodysuit ${index + 1} is sold out in that shade and size. Please choose another.`);
-        return;
-      }
-      const showSize = pick.size && variantSize && pick.size !== variantSize;
-      const key = `${variant.id}|${showSize ? pick.size : ""}`;
-      const line = lines.get(key);
-      if (line) line.quantity += 1;
-      else
-        lines.set(key, {
-          merchandiseId: variant.id,
-          quantity: 1,
-          attributes: showSize ? [{ key: SIZE_ATTRIBUTE, value: pick.size }] : [],
-        });
+    const result = buildCheckoutLines(model, choices, chosenPicks);
+    if (!result.ok) {
+      if (result.reason === "missing-size") return showMissingSize(result.index);
+      setInvalidPick(result.index);
+      setFormError(`Bodysuit ${result.index + 1} is sold out in that shade and size. Please choose another.`);
+      return;
     }
     clearError();
-    checkout([...lines.values()]);
+    trackCheckoutStart({
+      value: selected.total,
+      currency: selected.currencyCode,
+      numItems: selected.quantity,
+      contentIds: result.lines.map((line) => line.merchandiseId),
+    });
+    checkout(result.lines);
   };
 
   const shadeModel = model.shades.find((option) => option.name === shade);
+
+  // Product view for Shopify analytics (and, through it, the Meta Pixel's ViewContent).
+  useEffect(() => {
+    if (!baseVariant) return;
+    getAnalytics()?.publish(AnalyticsEvent.PRODUCT_VIEWED, {
+      products: [
+        {
+          id: product.id,
+          title: product.title,
+          // Storefront API money; the bus types the currency as Shopify's currency-code enum.
+          price: baseVariant.price as PayloadFor<"product_viewed">["products"][number]["price"],
+          vendor: product.vendor,
+          variantId: baseVariant.id,
+          variantTitle: baseVariant.title,
+          quantity: 1,
+          sku: baseVariant.sku ?? null,
+        },
+      ],
+    });
+  }, [product.id]);
 
   return (
     <SaleContext.Provider value={saleActive}>
@@ -436,7 +441,7 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
           Skip to the bundle picker
         </a>
         <Announcement maxSavePercent={maxSavePercent} />
-        <Header hasReviews={reviews.length > 0} />
+        <Header hasReviews={Boolean(reviewSummary(reviews))} />
         <main id="main-content">
           <section className="wrap grid hero" id="buy" aria-labelledby="pname">
             <HeroGallery images={product.images.nodes} shade={shadeModel} title={product.title} showShadeFirst={Boolean(linkedShade)} />
@@ -469,14 +474,11 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
               invalidPick={invalidPick}
               error={formError ?? checkoutError ?? null}
               onBuy={buy}
+              sizesComplete={missingSize === -1}
               pending={pending}
             />
           </section>
           <Bento images={withDefaults(metafieldImages(product.lpBentoImages), LP_DEFAULT_IMAGES.bento)} />
-          <BeforeAfter
-            before={metafieldImage(product.lpBeforeImage?.reference) ?? LP_DEFAULT_IMAGES.before}
-            after={metafieldImage(product.lpAfterImage?.reference) ?? LP_DEFAULT_IMAGES.after}
-          />
           <Compression image={metafieldImage(product.lpCompressionImage?.reference) ?? LP_DEFAULT_IMAGES.compression} />
           <ShadeFinder
             shades={model.shades}

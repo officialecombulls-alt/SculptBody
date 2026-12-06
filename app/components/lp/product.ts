@@ -1,4 +1,4 @@
-import { type BundleTier, DEFAULT_SHADE_STYLE, SHADE_STYLES, SIZE_CHART } from "~/lib/lp-config";
+import { type BundleTier, DEFAULT_SHADE_STYLE, SHADE_STYLES, SIZE_ATTRIBUTE, SIZE_CHART } from "~/lib/lp-config";
 
 export type Money = { amount: string; currencyCode: string };
 
@@ -28,7 +28,7 @@ export type LpOption = {
 export type Shade = {
   /** Shopify's option value, used to find variants. */
   name: string;
-  /** The name as the page shows it ("Carbon Black" for "carbon black"). */
+  /** The name as the page shows it ("Cocoa" for "cocoa"). */
   label: string;
   hex: string;
   stage: string;
@@ -51,7 +51,7 @@ const SIZE_OPTION = /^sizes?$/i;
 
 const titleCase = (text: string) => text.trim().replace(/\b\p{L}/gu, (letter) => letter.toUpperCase());
 
-/** The display name of a shade value ("carbon black" → "Carbon Black"). */
+/** The display name of a shade value ("cocoa" → "Cocoa"). */
 export function shadeLabel(model: ProductModel, name: string | null) {
   return model.shades.find((shade) => shade.name === name)?.label ?? name ?? "";
 }
@@ -93,11 +93,14 @@ export function findVariant(model: ProductModel, shade: string | null, size: str
 export type BundleOffer = BundleTier & {
   /** Price per bodysuit after the bundle discount. */
   each: number;
-  /** Regular price per bodysuit (compare-at, else the variant price). */
-  regular: number;
+  /** What one bodysuit costs on its own at checkout ($35). Savings are measured only against this. */
+  single: number;
   total: number;
-  regularTotal: number;
-  /** Whole-percent saving against the regular price; null when there is none. */
+  /** The same number of bodysuits bought one at a time (single × quantity). */
+  singleTotal: number;
+  /** Money saved against buying singly (2 for $60 vs 2 × $35 → $10); null when there is none. */
+  saving: number | null;
+  /** Whole-percent saving against the single price; null when there is none. */
   savePercent: number | null;
   currencyCode: string;
 };
@@ -106,7 +109,8 @@ export type BundleOffer = BundleTier & {
  * Per-tier prices. `shopifyPrices` holds what Shopify charges for each bundle size
  * after its automatic discounts (from a test cart on the server). A size missing
  * from it is shown at the full price, so the page never claims a discount Shopify
- * hasn't confirmed.
+ * hasn't confirmed. The variant's compare-at price is deliberately ignored: checkout
+ * shows savings against the single price, so the page does too.
  */
 export function bundleOffers(
   tiers: BundleTier[],
@@ -114,19 +118,19 @@ export function bundleOffers(
   shopifyPrices: ReadonlyArray<{ quantity: number; total: number }>,
 ): BundleOffer[] {
   const price = Number.parseFloat(variant.price.amount);
-  const compareAt = variant.compareAtPrice ? Number.parseFloat(variant.compareAtPrice.amount) : null;
-  const regular = compareAt && compareAt > price ? compareAt : price;
+  const single = shopifyPrices.find((entry) => entry.quantity === 1)?.total ?? price;
   return tiers.map((tier) => {
-    const total = shopifyPrices.find((entry) => entry.quantity === tier.quantity)?.total ?? price * tier.quantity;
-    const each = total / tier.quantity;
-    const saving = regular - each;
+    const total = shopifyPrices.find((entry) => entry.quantity === tier.quantity)?.total ?? single * tier.quantity;
+    const singleTotal = Math.round(single * tier.quantity * 100) / 100;
+    const saved = Math.round((singleTotal - total) * 100) / 100;
     return {
       ...tier,
-      each,
-      regular,
+      each: total / tier.quantity,
+      single,
       total,
-      regularTotal: regular * tier.quantity,
-      savePercent: saving > 0.004 ? Math.round((saving / regular) * 100) : null,
+      singleTotal,
+      saving: saved > 0.004 ? saved : null,
+      savePercent: saved > 0.004 ? Math.round((saved / singleTotal) * 100) : null,
       currencyCode: variant.price.currencyCode,
     };
   });
@@ -167,4 +171,53 @@ export function sizeChoices(model: ProductModel): SizeChoice[] {
 /** The variant size value for a picked chart size ("L" → "M/L"). */
 export function variantSizeFor(choices: SizeChoice[], label: string): string | null {
   return choices.find((choice) => choice.label === label)?.variantSize ?? null;
+}
+
+/** One bodysuit in the bundle: the shade and chart size the shopper picked ("" = no size yet). */
+export type BundlePick = { shade: string | null; size: string };
+
+/** A checkout line in Storefront API `CartLineInput` shape. */
+export type CheckoutLine = {
+  merchandiseId: string;
+  quantity: number;
+  attributes: Array<{ key: string; value: string }>;
+};
+
+/** Index of the first bodysuit with no size yet, or -1 when every one has a size (or the product has no sizes). */
+export function firstMissingSize(model: ProductModel, picks: BundlePick[]): number {
+  if (!model.sizes.length) return -1;
+  return picks.findIndex((pick) => !pick.size);
+}
+
+/**
+ * Checkout lines for the bodysuits in the bundle, each with exactly the shade and
+ * size the shopper picked. One line per variant and picked size, so "XL" and "2XL"
+ * (if both shipped as one combined variant) each show the chosen size at checkout.
+ */
+export function buildCheckoutLines(
+  model: ProductModel,
+  choices: SizeChoice[],
+  picks: BundlePick[],
+):
+  | { ok: true; lines: CheckoutLine[] }
+  | { ok: false; index: number; reason: "missing-size" | "unavailable" } {
+  const missing = firstMissingSize(model, picks);
+  if (missing > -1) return { ok: false, index: missing, reason: "missing-size" };
+  const lines = new Map<string, CheckoutLine>();
+  for (const [index, pick] of picks.entries()) {
+    const variantSize = variantSizeFor(choices, pick.size);
+    const variant = model.variants.length === 1 ? model.variants[0] : findVariant(model, pick.shade, variantSize);
+    if (!variant || !variant.availableForSale) return { ok: false, index, reason: "unavailable" };
+    const showSize = pick.size && variantSize && pick.size !== variantSize;
+    const key = `${variant.id}|${showSize ? pick.size : ""}`;
+    const line = lines.get(key);
+    if (line) line.quantity += 1;
+    else
+      lines.set(key, {
+        merchandiseId: variant.id,
+        quantity: 1,
+        attributes: showSize ? [{ key: SIZE_ATTRIBUTE, value: pick.size }] : [],
+      });
+  }
+  return { ok: true, lines: [...lines.values()] };
 }
