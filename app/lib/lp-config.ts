@@ -82,13 +82,15 @@ export const REVIEW_COUNT_TOTAL: number | null = null;
  * shows this placeholder instead of the real rating from the review entries.
  * Keep it null: a made-up review count must never be shown to shoppers.
  */
-export const TEST_RATING: { average: 4.8; count: 2371 } | null = { average: 4.8, count: 2371 };
+export const TEST_RATING: { average: number; count: number } | null = null;
+
 /**
  * Master switch for everything review-related: star ratings, "Rated … from N
- * Reviews" lines, the reviews sections, the "Reviews" nav links and review
- * structured data. Off until real customer reviews exist; turn it on then.
+ * Reviews" lines, the reviews sections and the "Reviews" nav links. On: the
+ * merchant confirmed (2026-12-06) that the "Reviews" entries in Shopify are from
+ * real customers of this bodysuit. The rating shown is their own average and count.
  */
-export const SHOW_REVIEWS = false;
+export const SHOW_REVIEWS = true;
 
 /** Delivery time confirmed by the merchant: 5 to 8 days after the order. */
 export const DELIVERY_DAYS = { min: 5, max: 8 } as const;
