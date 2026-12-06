@@ -798,3 +798,6 @@ body{margin:0}
   .lp .header .menu-btn{grid-column:1;grid-row:1;justify-self:start;margin:0 0 0 -10px}
   .lp .header .logo{grid-column:2;grid-row:1;justify-self:center}
 }
+
+/* Announcement bar: brand Ink background with white text */
+.lp .announce{background:#1F1A17;color:#FFFFFF}
