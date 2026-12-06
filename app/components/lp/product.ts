@@ -102,20 +102,29 @@ export type BundleOffer = BundleTier & {
   currencyCode: string;
 };
 
-/** Per-tier prices from the variant's Storefront API price and compare-at price. */
-export function bundleOffers(tiers: BundleTier[], variant: LpVariant): BundleOffer[] {
+/**
+ * Per-tier prices. `shopifyPrices` holds what Shopify charges for each bundle size
+ * after its automatic discounts (from a test cart on the server). A size missing
+ * from it is shown at the full price, so the page never claims a discount Shopify
+ * hasn't confirmed.
+ */
+export function bundleOffers(
+  tiers: BundleTier[],
+  variant: LpVariant,
+  shopifyPrices: ReadonlyArray<{ quantity: number; total: number }>,
+): BundleOffer[] {
   const price = Number.parseFloat(variant.price.amount);
   const compareAt = variant.compareAtPrice ? Number.parseFloat(variant.compareAtPrice.amount) : null;
   const regular = compareAt && compareAt > price ? compareAt : price;
   return tiers.map((tier) => {
-    const each = Math.max(0, price - tier.discountPerUnit);
+    const total = shopifyPrices.find((entry) => entry.quantity === tier.quantity)?.total ?? price * tier.quantity;
+    const each = total / tier.quantity;
     const saving = regular - each;
     return {
       ...tier,
       each,
       regular,
-      // Rounded to cents, as Shopify charges it ($10 off 3 is $3.33 + $3.33 + $3.34).
-      total: Math.round(each * tier.quantity * 100) / 100,
+      total,
       regularTotal: regular * tier.quantity,
       savePercent: saving > 0.004 ? Math.round((saving / regular) * 100) : null,
       currencyCode: variant.price.currencyCode,

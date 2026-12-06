@@ -29,7 +29,7 @@ The store has two automatic discounts (**Discounts**). Each takes a fixed amount
 | Mid-Thigh Bodysuit Buy 2 | **$10.00** off the order | **2** bodysuits | $5.00 off each |
 | Mid-Thigh Bodysuit Buy 3 | **$27.00** off the order | **3** bodysuits | $9.00 off each |
 
-- The page shows these as `BUNDLE_TIERS[].discountPerUnit` in `app/lib/lp-config.ts` (`10 / 2` and `27 / 3`). The page only displays them; Shopify charges them. Change a discount in Shopify and the code has to change too, or the page and checkout will disagree.
+- **The page reads its bundle prices from Shopify.** For each bundle size the server puts that many bodysuits in a test cart and shows what Shopify charges after these discounts (`app/lib/bundle-prices.server.ts`). Change a discount here and the page follows within about 5 minutes; no code change is needed. If Shopify can't be reached, the page shows the full price rather than a discount.
 - **Checked with test carts on 2026-12-06** (at $35.00 each, mixed shades and sizes): 1 bodysuit = **$35.00**, 2 = **$60.00**, 3 = **$78.00**.
 - **Combinations:** keep the two discounts from stacking, so a 3-bodysuit order gets only the $27.
 
