@@ -78,11 +78,13 @@ export const REVIEW_METAOBJECT_TYPE = "reviews";
 export const REVIEW_COUNT_TOTAL: number | null = null;
 
 /**
- * PRE-LAUNCH TEST ONLY. While set, every rating line on the home and landing pages
- * shows this placeholder instead of the real rating from the review entries.
- * Keep it null: a made-up review count must never be shown to shoppers.
+ * Fixed rating shown on every rating line (home and product pages) instead of the
+ * live calculation from the review entries. Set to the real figures on 2026-12-06:
+ * 10 Review entries from real customers, average 4.85 → 4.9. It does NOT update by
+ * itself: when reviews are added or removed in Shopify, update it, or set it to
+ * null to calculate from the entries again. Only ever real figures.
  */
-export const TEST_RATING: { average: 4.8; count: 2371 } | null = null;
+export const TEST_RATING: { average: number; count: number } | null = { average: 4.9, count: 10 };
 
 /**
  * Master switch for everything review-related: star ratings, "Rated … from N
