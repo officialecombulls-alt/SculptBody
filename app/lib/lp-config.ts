@@ -82,7 +82,7 @@ export const REVIEW_COUNT_TOTAL: number | null = null;
  * shows this placeholder instead of the real rating from the review entries.
  * Keep it null: a made-up review count must never be shown to shoppers.
  */
-export const TEST_RATING: { average: number; count: number } | null = { average: 4.8, count: 2371 };
+export const TEST_RATING: { average: 4.8; count: 2371 } | null = { average: 4.8, count: 2371 };
 /**
  * Master switch for everything review-related: star ratings, "Rated … from N
  * Reviews" lines, the reviews sections, the "Reviews" nav links and review
