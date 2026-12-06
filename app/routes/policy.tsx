@@ -4,6 +4,7 @@ import { gql } from "@shopify/hydrogen";
 
 import { LpPage } from "~/components/lp/LpChrome";
 import { storefrontClientContext } from "~/lib/context";
+import { DEFAULT_POLICIES } from "~/lib/default-policies";
 import { BRAND, LP_PATH, SALE_END } from "~/lib/lp-config";
 import { seoTags } from "~/lib/seo";
 import { fontPreloads } from "~/styles/font-preloads";
@@ -66,10 +67,12 @@ export async function loader({ context, params }: Route.LoaderArgs) {
   const { data, errors } = await storefrontClient.graphql(POLICY_QUERY);
   if (errors?.length) console.error(`Policy query failed: ${errors.map((e) => e.message).join("\n")}`);
   const shop = data?.shop;
-  const policy = [shop?.privacyPolicy, shop?.refundPolicy, shop?.shippingPolicy, shop?.termsOfService].find(
+  const saved = [shop?.privacyPolicy, shop?.refundPolicy, shop?.shippingPolicy, shop?.termsOfService].find(
     (candidate) => candidate?.handle === params.handle,
   );
-  // A missing policy means it hasn't been saved in Settings → Policies yet.
+  // A policy saved in Settings → Policies always wins. Until then the refund,
+  // shipping and terms pages show the built-in text (app/lib/default-policies.ts).
+  const policy = saved ?? (params.handle ? DEFAULT_POLICIES[params.handle] : undefined);
   if (!policy) throw new Response("Not Found", { status: 404 });
   return { policy: { ...policy, body: boldSectionTitles(policy.body) }, saleActive: Date.now() < SALE_END };
 }
