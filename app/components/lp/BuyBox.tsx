@@ -30,6 +30,8 @@ type BuyBoxProps = {
   invalidPick: number | null;
   error: string | null;
   onBuy: () => void;
+  /** False while any bodysuit in the bundle has no size: the button then reads "Choose your size". */
+  sizesComplete: boolean;
   pending: boolean;
 };
 
@@ -64,20 +66,16 @@ export function BuyBox(props: BuyBoxProps) {
 
       {selected ? (
         <div className="price" aria-live="polite">
-          <span className="price-now">
-            {formatMoney(selected.each, selected.currencyCode)}
-            {selected.quantity > 1 ? " each" : ""}
-          </span>
-          {selected.savePercent ? (
-            <>
-              <span className="price-was">
-                <span className="sr-only">Regular price </span>
-                {formatMoney(selected.regular, selected.currencyCode)}
-              </span>
-              <span className="price-save">
-                You save {formatMoney(selected.regularTotal - selected.total, selected.currencyCode)}
-              </span>
-            </>
+          <span className="price-now">{formatMoney(selected.total, selected.currencyCode)}</span>
+          {selected.quantity > 1 ? (
+            <span className="price-each">
+              {selected.name}, {formatMoney(selected.each, selected.currencyCode)} each
+            </span>
+          ) : null}
+          {selected.saving ? (
+            <span className="price-save">
+              Save {formatMoney(selected.saving, selected.currencyCode)} vs. buying singly
+            </span>
           ) : null}
         </div>
       ) : null}
@@ -153,17 +151,13 @@ export function BuyBox(props: BuyBoxProps) {
                     <span className="tier-sub">
                       {formatMoney(offer.each, offer.currencyCode)}
                       {offer.quantity > 1 ? " each" : ""}
-                      {offer.savePercent ? <span className="tier-off">{offer.savePercent}% OFF</span> : null}
+                      {offer.saving ? (
+                        <span className="tier-off">Save {formatMoney(offer.saving, offer.currencyCode)}</span>
+                      ) : null}
                     </span>
                   </span>
                   <span className="tier-price">
                     <span className="tier-total">{formatMoney(offer.total, offer.currencyCode)}</span>
-                    {offer.savePercent ? (
-                      <span className="tier-was">
-                        <span className="sr-only">Regular price </span>
-                        {formatMoney(offer.regularTotal, offer.currencyCode)}
-                      </span>
-                    ) : null}
                   </span>
                 </label>
                 {on && (hasShades || hasSizes) ? (
@@ -244,10 +238,21 @@ export function BuyBox(props: BuyBoxProps) {
         </p>
       ) : null}
 
-      <button className="btn btn--block" type="button" id="atc" onClick={props.onBuy} disabled={pending || !selected}>
+      {/* Stays clickable while sizes are missing (aria-disabled, not disabled), so a tap
+          scrolls to the first empty size menu instead of doing nothing. */}
+      <button
+        className={`btn btn--block${props.sizesComplete ? "" : " is-incomplete"}`}
+        type="button"
+        id="atc"
+        onClick={props.onBuy}
+        disabled={pending || !selected}
+        aria-disabled={!props.sizesComplete || undefined}
+      >
         {pending
           ? "Going to checkout…"
-          : `Buy now${selected ? ` · ${formatMoney(selected.total, selected.currencyCode)}` : ""}`}
+          : !props.sizesComplete
+            ? "Choose your size"
+            : `Buy now${selected ? ` · ${formatMoney(selected.total, selected.currencyCode)}` : ""}`}
       </button>
 
       <div className="ship-box">

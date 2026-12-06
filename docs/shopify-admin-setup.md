@@ -12,7 +12,7 @@ The site itself is the Hydrogen storefront (sculptbody.shop once the domain is c
 
 - **Handle** (Search engine listing → URL handle): `sculptbodysuit`. The landing page is `/products/sculptbodysuit` (the old `/lp/sculptbodysuit` address redirects there), and the page finds the product by this handle. If the handle is different, the page shows "Page not found": tell me and I'll change `LP_PRODUCT_HANDLE` in `app/lib/lp-config.ts`.
 - **Options**
-  - First option named **Color**, with values **cocoa**, **carbon black**, **blush pink**. These names pick the gallery tint, the shade descriptions and how the page writes the name (`SHADE_STYLES`: "Cocoa", "Carbon Black", "Blush Pink"). Renaming a colour in Shopify needs the same change there. The swatch colours come from Shopify.
+  - First option named **Color**, with values **cocoa**, **Black**, **Nude**. These names pick the gallery tint, the shade descriptions and how the page writes the name (`SHADE_STYLES`: "Cocoa", "Carbon Black", "Blush Pink"). Renaming a colour in Shopify needs the same change there. The swatch colours come from Shopify.
   - Second option named **Size**, with values **XS**, **S**, **M**, **L**, **XL**, **2XL**, **3XL**, one variant per colour and size. They must match the size chart (`SIZE_CHART[].orderAs`).
 - **Variant images:** give every variant the photo of its shade. Picking a shade on the page jumps to that photo, and the shade cards use it.
 - **Media order:** the first image is the first thing people see. The page shows up to 20 images.

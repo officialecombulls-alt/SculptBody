@@ -326,7 +326,9 @@ export function BundleBand({ offers }: { offers: BundleOffer[] }) {
                 {offer.tag ? <span className={`tier-tag${best ? "" : " tier-tag--ghost"}`}>{offer.tag}</span> : null}
                 <span className="tier-qty">
                   {offer.name}
-                  {offer.savePercent ? <span className="tier-off">{offer.savePercent}% OFF</span> : null}
+                  {offer.saving ? (
+                    <span className="tier-off">Save {formatMoney(offer.saving, offer.currencyCode)}</span>
+                  ) : null}
                 </span>
                 <span className="tier-price">{formatMoney(offer.each, offer.currencyCode)}</span>
                 <span className="tier-each">
@@ -546,10 +548,7 @@ export function ReviewsSummary({ rating, reviews }: { rating: Rating; reviews: R
                     </span>
                     {review.title ? <strong className="ugc-title">{review.title}</strong> : null}
                     <q className="ugc-text">{review.body}</q>
-                    <span className="ugc-name">
-                      {review.name}
-                      {review.verified ? <span className="ugc-verified">Verified</span> : null}
-                    </span>
+                    <span className="ugc-name">{review.name}</span>
                   </span>
                 </li>
               ))}
@@ -632,7 +631,7 @@ export function Closing({ best, image }: { best: BundleOffer | undefined; image:
               {heading}
             </h2>
             <p className="lede">
-              One to wear, one to spare, one in the wash. Mix Cocoa, Carbon Black and Blush Pink in any
+              One to wear, one to spare, one in the wash. Mix Cocoa, Black and Nude in any
               sizes.
             </p>
             <a className="btn" href={`${LP_PATH}#buy`} style={{ justifySelf: "start" }}>
@@ -649,7 +648,7 @@ export function Closing({ best, image }: { best: BundleOffer | undefined; image:
                 className="slot-img"
               />
             ) : (
-              <PromptBox text="Flat lay of three Mid-Thigh Bodysuits folded side by side, Cocoa, Carbon Black and Blush Pink, on a soft linen surface, top-down, soft daylight, generous empty space. No text." />
+              <PromptBox text="Flat lay of three Mid-Thigh Bodysuits folded side by side, Cocoa, Black and Nude, on a soft linen surface, top-down, soft daylight, generous empty space. No text." />
             )}
           </div>
         </div>

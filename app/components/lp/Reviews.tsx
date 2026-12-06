@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { shopifyImageUrl } from "~/lib/image";
-import { REVIEW_COUNT_TOTAL, TEST_RATING } from "~/lib/lp-config";
+import { REVIEW_COUNT_TOTAL, SHOW_REVIEWS, TEST_RATING } from "~/lib/lp-config";
 
 import { Stars } from "./BuyBox";
 import type { LpImage } from "./product";
@@ -20,6 +20,7 @@ export type Review = {
 
 /** TEST_RATING (pre-launch only) replaces the real rating while it is set. */
 export function reviewSummary(reviews: Review[]) {
+  if (!SHOW_REVIEWS) return null;
   if (TEST_RATING) return TEST_RATING;
   if (!reviews.length) return null;
   const average = reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
@@ -45,8 +46,7 @@ const PAGE = 5;
 export function Reviews({ reviews }: { reviews: Review[] }) {
   const [shown, setShown] = useState(PAGE);
   const summary = reviewSummary(reviews);
-  const anyVerified = reviews.some((review) => review.verified);
-  if (!summary) return null;
+  if (!SHOW_REVIEWS || !summary) return null;
 
   return (
     <section className="section revs" id="reviews" aria-labelledby="h-reviews">
@@ -61,15 +61,6 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
               <span>
                 from {summary.count.toLocaleString("en-US")} Review{summary.count === 1 ? "" : "s"}
               </span>
-              {anyVerified ? (
-                <span className="revs-verified">
-                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="1" y="1" width="22" height="22" rx="3" fill="#111" />
-                    <path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  Verified
-                </span>
-              ) : null}
             </p>
           ) : (
             <p className="revs-empty">No reviews yet. Reviews from customers will appear here.</p>

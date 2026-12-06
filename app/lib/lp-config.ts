@@ -80,10 +80,16 @@ export const REVIEW_COUNT_TOTAL: number | null = null;
 /**
  * PRE-LAUNCH TEST ONLY. While set, every rating line on the home and landing pages
  * shows this placeholder instead of the real rating from the review entries.
- * Set it to null before the store takes orders (when the review app is connected):
- * a made-up review count must never be shown to paying shoppers.
+ * Keep it null: a made-up review count must never be shown to shoppers.
  */
-export const TEST_RATING: { average: number; count: number } | null = { average: 4.8, count: 2371 };
+export const TEST_RATING: { average: number; count: number } | null = null;
+
+/**
+ * Master switch for everything review-related: star ratings, "Rated … from N
+ * Reviews" lines, the reviews sections, the "Reviews" nav links and review
+ * structured data. Off until real customer reviews exist; turn it on then.
+ */
+export const SHOW_REVIEWS = false;
 
 /** Delivery time confirmed by the merchant: 5 to 8 days after the order. */
 export const DELIVERY_DAYS = { min: 5, max: 8 } as const;
@@ -114,7 +120,7 @@ export const DEFAULT_BUNDLE_QUANTITY = 2;
 
 /**
  * Shade look, matched to the product's Color option values by name (lower case, as
- * in Shopify: "cocoa", "carbon black", "blush pink"). `label` is how the page writes
+ * in Shopify: "cocoa", "Black", "Nude"; matched without regard to case). `label` is how the page writes
  * the name; checkout still uses Shopify's own value. Swatch colours set on the option
  * in Shopify win over `hex`. `stage` tints the gallery background.
  */
@@ -127,14 +133,14 @@ export const SHADE_STYLES: Record<string, ShadeStyle> = {
     stage: "#F7F7F7",
     description: "Made for deeper skin tones, and for wearing under brown, black and dark prints.",
   },
-  "carbon black": {
-    label: "Carbon Black",
+  black: {
+    label: "Black",
     hex: "#1B1B1B",
     stage: "#F7F7F7",
     description: "The easy pick under black and dark clothes, whatever your skin tone.",
   },
-  "blush pink": {
-    label: "Blush Pink",
+  nude: {
+    label: "Nude",
     hex: "#E3C29E",
     stage: "#F7F7F7",
     description: "Made for lighter skin tones, and the one to wear under white and pastels.",
@@ -203,7 +209,7 @@ const STORE_CDN = "https://cdn.shopify.com/s/files/1/0810/8182/7506/files";
 export const HOME_DEFAULT_IMAGES = {
   hero: {
     url: `${STORE_CDN}/1_85d32f5e-ce30-4d85-ad9d-6eccc36c8cf2.webp?v=1796394867`,
-    altText: "Three women in the Mid-Thigh Bodysuit in Cocoa, Blush Pink and Carbon Black",
+    altText: "Three women in the Mid-Thigh Bodysuit in Cocoa, Nude and Black",
     width: 1122,
     height: 1402,
   },

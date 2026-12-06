@@ -801,3 +801,8 @@ body{margin:0}
 
 /* Announcement bar: brand Ink background with white text */
 .lp .announce{background:#1F1A17;color:#FFFFFF}
+
+/* Buy button before every bodysuit has a size: looks inactive, still tappable (scrolls to the empty size) */
+.lp .btn.is-incomplete{background:#8C8580;border-color:#8C8580;cursor:pointer}
+.lp .size-select[aria-invalid="true"]{border-color:#A3233A;outline:2px solid #A3233A;outline-offset:2px}
+.lp .price-each{font-size:15px;color:var(--muted)}
