@@ -93,11 +93,11 @@ export function parseReviews(nodes: ReviewNode[]): Review[] {
       compression: scale("compression"),
       age: text("age"),
       sizePurchased: referenceLabel(field("size_purchased")?.reference) ?? plainText(text("size_purchased")),
-      sortKey: text("date") ?? node.updatedAt,
+      sortKey: text("date") ? `1|${text("date")}` : `0|${node.updatedAt}`,
     });
   }
-  // Highest rated first; reviews with the same rating oldest first.
+  // Latest first by the Date field; reviews without a date go last, newest edit first.
   return reviews
-    .sort((a, b) => b.rating - a.rating || a.sortKey.localeCompare(b.sortKey))
+    .sort((a, b) => b.sortKey.localeCompare(a.sortKey))
     .map(({ sortKey: _sortKey, ...review }) => review);
 }
