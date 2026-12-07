@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { shopifyImageUrl } from "~/lib/image";
-import { BRAND, DELIVERY_RANGE, ORDERABLE_SIZES, orderableSizeRange } from "~/lib/lp-config";
+import { BRAND, DELIVERY_RANGE, GUARANTEE_NAME, ORDERABLE_SIZES, orderableSizeRange } from "~/lib/lp-config";
 
 import { SizeTable } from "./SizeTable";
 import { CountdownText, useDeliveryDate, useSaleActive } from "./Countdown";
@@ -265,9 +265,6 @@ export function SizeGuide() {
         </div>
         <div className="fit-table">
           <SizeTable />
-          <p className="tip">
-            <strong>Between two sizes?</strong> Go with the larger one.
-          </p>
         </div>
         <div className="label-col">
           <div className="care">
@@ -328,15 +325,15 @@ export function Faq({ offers }: { offers: BundleOffer[] }) {
   const items: Array<[string, string]> = [
     [
       "How strong is the compression?",
-      "Light. It smooths and evens out lines rather than squeezing you in, so it stays comfortable from morning to night. If you want a waist-trainer squeeze, this isn’t it.",
+      "Medium, about 3 on a scale of 5. It smooths and evens out lines rather than squeezing you in, so it stays comfortable from morning to night. If you want a waist-trainer squeeze, this isn’t it.",
     ],
     [
       "Is there an opening for the bathroom?",
-      "No. It’s one seamless piece with no crotch opening, which keeps the front smooth under clothes. Slip the straps down when you need the restroom.",
+      "Yes. A rear closure lets you use the bathroom without taking the bodysuit off, so it works for long days at the office, weddings and travel.",
     ],
     [
       "Which size should I order?",
-      `Measure your bust, waist and hips and match them to a size from ${orderableSizeRange()} in the size guide above. If your waist and hips fall in different sizes, choose the size for your larger measurement. For extra comfort in everyday wear, go one size up.`,
+      `Use the fit finder in the size guide, or measure your bust, waist and hips and match them to a size from ${orderableSizeRange()}. Between two sizes? Choose the larger one. And if it doesn’t fit, the ${GUARANTEE_NAME} lets you swap it free.`,
     ],
     [
       "Will it show under tight or white clothes?",

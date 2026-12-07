@@ -64,7 +64,7 @@ export function BuyBox(props: BuyBoxProps) {
           <a className="rating" href="#reviews">
             <Stars value={rating.average} />
             <span className="rating-text">
-              Rated {rating.average.toFixed(1)} from {rating.count.toLocaleString("en-US")} Review
+              Rated {rating.average.toFixed(1)} from {rating.count.toLocaleString("en-US")} review
               {rating.count === 1 ? "" : "s"}
             </span>
           </a>
@@ -304,7 +304,7 @@ export function BuyBox(props: BuyBoxProps) {
               <li>Smooths your waist, tummy and thighs under fitted clothes</li>
               <li>Built-in molded cups and wide straps, so no bra is needed</li>
               <li>Mid-thigh legs that stop your thighs rubbing</li>
-              <li>Light compression you can wear all day</li>
+              <li>Medium compression you can wear all day</li>
             </ul>
           </div>
         </details>
@@ -340,10 +340,10 @@ export function BuyBox(props: BuyBoxProps) {
           <div className="info-body">
             <ul>
               <li>Soft, breathable seamless stretch knit</li>
-              <li>Light compression through the waist and tummy</li>
+              <li>Medium compression (3 of 5) through the waist and tummy</li>
               <li>Molded cups without wires, wide straps</li>
               <li>Mid-thigh legs knit to lie flat</li>
-              <li>One piece with no crotch opening</li>
+              <li>Rear closure for easy bathroom breaks</li>
               <li>Shades: {model.shades.map((option) => option.label).join(", ") || "see above"}</li>
             </ul>
           </div>

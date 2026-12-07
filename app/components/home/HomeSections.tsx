@@ -147,7 +147,7 @@ export function HomeHero({
           <a className="hero-rating" href="#reviews">
             <Stars value={rating.average} />
             <span>
-              Rated <strong>{rating.average.toFixed(1)}</strong> from {rating.count.toLocaleString("en-US")} Review
+              Rated <strong>{rating.average.toFixed(1)}</strong> from {rating.count.toLocaleString("en-US")} review
               {rating.count === 1 ? "" : "s"}
             </span>
           </a>
@@ -156,7 +156,7 @@ export function HomeHero({
           Smooth from bust to thigh, in one seamless layer.
         </h1>
         <p className="lede">
-          The Mid-Thigh Bodysuit does the job of three: molded cups instead of a bra, light compression instead of
+          The Mid-Thigh Bodysuit does the job of three: molded cups instead of a bra, medium compression instead of
           shaping shorts, and mid-thigh legs instead of anti-chafe shorts. Comfortable enough to wear from morning
           to night.
         </p>
@@ -354,7 +354,7 @@ const BENEFITS = [
   },
   {
     title: "Smooths without squeezing",
-    text: "Light compression evens out your waist, tummy and hips under fitted clothes, and you can still sit, eat and breathe.",
+    text: "Medium compression evens out your waist, tummy and hips under fitted clothes, and you can still sit, eat and breathe.",
     prompt:
       "Side-profile close-up from under the bust to the upper thigh in the Cocoa bodysuit, hand resting on the waist. One smooth line over waist and hip, no rolls at any edge. Light-grey wall, soft daylight, 1:1.",
   },
@@ -521,7 +521,7 @@ export function ReviewsSummary({ rating, reviews }: { rating: Rating; reviews: R
             </span>
             <Stars value={rating.average} />
             <p className="lede muted">
-              Rated {rating.average.toFixed(1)} from {rating.count.toLocaleString("en-US")} Review{rating.count === 1 ? "" : "s"}
+              Rated {rating.average.toFixed(1)} from {rating.count.toLocaleString("en-US")} review{rating.count === 1 ? "" : "s"}
             </p>
             <a className="btn btn--ghost" href={`${LP_PATH}#reviews`} style={{ justifySelf: "start" }}>
               Read the reviews
@@ -566,11 +566,11 @@ export function HomeFaq() {
   const items = [
     {
       q: "How strong is the compression?",
-      a: "Light. It smooths and evens out lines rather than squeezing you in, so you can wear it comfortably all day.",
+      a: "Medium, about 3 on a scale of 5. It smooths and evens out lines rather than squeezing you in, so you can wear it comfortably all day.",
     },
     {
       q: "Is there an opening for the bathroom?",
-      a: "No. It's one seamless piece with no crotch opening, which keeps the front smooth under clothes. Slip the straps down when you need the restroom.",
+      a: "Yes. A rear closure lets you use the bathroom without taking the bodysuit off, so it works for long days at the office, weddings and travel.",
     },
     {
       q: "How long does delivery take?",

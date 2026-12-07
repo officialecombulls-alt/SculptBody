@@ -172,7 +172,8 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
   return (
     <section className="section revs" id="reviews" aria-labelledby="h-reviews">
       <div className="wrap">
-        <h2 id="h-reviews">Customer reviews</h2>
+        <p className="eyebrow revs-eyebrow">Reviews</p>
+        <h2 id="h-reviews">What customers say</h2>
         <div className="revs-top">
           <div className="revs-score">
             <strong>{summary.average.toFixed(1)}</strong>
