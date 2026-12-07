@@ -1,97 +1,127 @@
-import { ON_BODY_GALLERY, PRODUCT_VIDEO, SHOW_PLACEHOLDERS, WEAR_UNDER_GALLERY } from "~/lib/lp-config";
+import { useEffect, useRef, useState } from "react";
 
-type Photo = { src: string; alt: string; caption: string };
+import { REVIEW_VIDEOS } from "~/lib/lp-config";
 
-/** Dashed box standing in for missing media, saying what goes there and its size. */
-function Placeholder({ ratio, title, spec }: { ratio: string; title: string; spec: string }) {
+/**
+ * Video reviews: a swipeable row of 9:16 videos. Each loops muted while on
+ * screen; clicking one plays it with sound and pauses the others; clicking the
+ * playing one pauses it. Before loading, each shows its first frame (`#t=0.1`).
+ */
+export function VideoReviews() {
+  const rail = useRef<HTMLUListElement>(null);
+  const videos = useRef<Array<HTMLVideoElement | null>>([]);
+  const [active, setActive] = useState<number | null>(null);
+  const activeRef = useRef<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [edges, setEdges] = useState({ start: true, end: false });
+
+  // Muted previews play only while visible, until the shopper picks a video.
+  useEffect(() => {
+    if (active !== null) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) void video.play().catch(() => {});
+          else video.pause();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    videos.current.forEach((video) => video && observer.observe(video));
+    return () => observer.disconnect();
+  }, [active]);
+
+  const choose = (index: number) => {
+    const video = videos.current[index];
+    if (!video) return;
+    if (active === index && !video.paused) {
+      video.pause();
+      setPaused(true);
+      return;
+    }
+    videos.current.forEach((other, i) => {
+      if (other && i !== index) {
+        other.pause();
+        other.muted = true;
+      }
+    });
+    video.muted = false;
+    void video.play().catch(() => {});
+    activeRef.current = index;
+    setActive(index);
+    setPaused(false);
+  };
+
+  const updateEdges = () => {
+    const el = rail.current;
+    if (!el) return;
+    setEdges({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+  };
+
+  const scrollBy = (direction: 1 | -1) => {
+    const el = rail.current;
+    if (!el) return;
+    const card = el.querySelector("li");
+    el.scrollBy({ left: direction * ((card?.clientWidth ?? 260) + 16) * 2, behavior: "smooth" });
+  };
+
+  if (!REVIEW_VIDEOS.length) return null;
   return (
-    <div className="media-placeholder" style={{ aspectRatio: ratio }}>
-      <p>
-        <strong>{title}</strong>
-        <br />
-        {spec}
-      </p>
-    </div>
-  );
-}
-
-function PhotoGrid({ photos, slots }: { photos: Photo[]; slots: string[] }) {
-  return (
-    <ul className="wear-grid">
-      {photos.length
-        ? photos.map((item) => (
-            <li key={item.src}>
-              <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
-              <p>{item.caption}</p>
-            </li>
-          ))
-        : slots.map((slot) => (
-            <li key={slot}>
-              <Placeholder ratio="4 / 5" title={slot} spec="Photo, 4:5 portrait, 1200 × 1500 px, JPG or WebP" />
-              <p>{slot}</p>
-            </li>
-          ))}
-    </ul>
-  );
-}
-
-/** Product video; shows a sized placeholder in preview while PRODUCT_VIDEO is unset. */
-export function ProductVideo() {
-  if (!PRODUCT_VIDEO && !SHOW_PLACEHOLDERS) return null;
-  return (
-    <section className="section media-section" aria-labelledby="h-video">
+    <section className="section vreviews" aria-labelledby="h-vreviews">
       <div className="wrap">
-        <p className="eyebrow">See it on</p>
-        <h2 className="display h-l" id="h-video">
-          See how it moves with you
-        </h2>
-        {PRODUCT_VIDEO ? (
-          <video className="product-video" src={PRODUCT_VIDEO.src} poster={PRODUCT_VIDEO.poster} controls playsInline muted preload="metadata" />
-        ) : (
-          <div className="product-video">
-            <Placeholder
-              ratio="16 / 9"
-              title="Product video"
-              spec="16:9 landscape, 1920 × 1080 px, MP4, 15–30 seconds, under 20 MB, plus a 1920 × 1080 cover image"
-            />
+        <div className="vreviews-head">
+          <div>
+            <p className="eyebrow">See it on</p>
+            <h2 className="display h-l" id="h-vreviews">
+              See how it moves with you
+            </h2>
           </div>
-        )}
+          <div className="vreviews-arrows">
+            <button type="button" aria-label="Previous videos" disabled={edges.start} onClick={() => scrollBy(-1)}>
+              ‹
+            </button>
+            <button type="button" aria-label="Next videos" disabled={edges.end} onClick={() => scrollBy(1)}>
+              ›
+            </button>
+          </div>
+        </div>
       </div>
-    </section>
-  );
-}
-
-/** On-body photos in every shade on different body sizes. */
-export function OnBody() {
-  if (!ON_BODY_GALLERY.length && !SHOW_PLACEHOLDERS) return null;
-  const slots = ["Cocoa", "Black", "Nude"].flatMap((shade) =>
-    ["size S model", "size L model", "size 2XL model"].map((body) => `${shade} on a ${body}`),
-  );
-  return (
-    <section className="section media-section" aria-labelledby="h-onbody">
-      <div className="wrap">
-        <p className="eyebrow">Real bodies, every shade</p>
-        <h2 className="display h-l" id="h-onbody">
-          See it on different body sizes
-        </h2>
-        <PhotoGrid photos={ON_BODY_GALLERY} slots={slots} />
-      </div>
-    </section>
-  );
-}
-
-/** "Wear it under" gallery. */
-export function WearItUnder() {
-  if (!WEAR_UNDER_GALLERY.length && !SHOW_PLACEHOLDERS) return null;
-  return (
-    <section className="section media-section" aria-labelledby="h-wear">
-      <div className="wrap">
-        <p className="eyebrow">Wear it under</p>
-        <h2 className="display h-l" id="h-wear">
-          Invisible under everything you wear
-        </h2>
-        <PhotoGrid photos={WEAR_UNDER_GALLERY} slots={["Under a wedding dress", "Under office trousers", "Under gym leggings"]} />
-      </div>
+      <ul className="vreviews-rail" ref={rail} onScroll={updateEdges}>
+        {REVIEW_VIDEOS.map((src, index) => {
+          const playing = active === index && !paused;
+          return (
+            <li key={src}>
+              <button
+                type="button"
+                className={`vreview${playing ? " is-playing" : ""}`}
+                aria-label={playing ? `Pause video ${index + 1}` : `Play video ${index + 1} with sound`}
+                onClick={() => choose(index)}
+              >
+                <video
+                  ref={(el) => {
+                    videos.current[index] = el;
+                  }}
+                  src={`${src}#t=0.1`}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  width={1080}
+                  height={1920}
+                  onPause={() => activeRef.current === index && setPaused(true)}
+                  onPlay={() => activeRef.current === index && setPaused(false)}
+                />
+                <span className="vreview-icon" aria-hidden="true">
+                  {playing ? "❚❚" : active === index ? "▶" : "🔇"}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

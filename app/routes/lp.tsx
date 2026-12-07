@@ -7,7 +7,7 @@ import { data as dataResponse, redirect } from "react-router";
 import { BuyBox, type Pick } from "~/components/lp/BuyBox";
 import { SaleContext } from "~/components/lp/Countdown";
 import { HeroGallery } from "~/components/lp/HeroGallery";
-import { OnBody, ProductVideo, WearItUnder } from "~/components/lp/MediaSections";
+import { VideoReviews } from "~/components/lp/MediaSections";
 import { Announcement, Footer, Header, StickyBar } from "~/components/lp/LpChrome";
 import {
   type LpImage,
@@ -19,7 +19,7 @@ import {
   formatMoney,
   sizeChoices,
 } from "~/components/lp/product";
-import { Compression, TrustStrip } from "~/components/lp/PearSections";
+import { TrustStrip } from "~/components/lp/PearSections";
 import { type Review, Reviews, reviewSummary } from "~/components/lp/Reviews";
 import { Bento, Faq, FinalCta, ShadeFinder, SizeGuide } from "~/components/lp/Sections";
 import { type LpCartLine, useLpCheckout } from "~/components/lp/useLpCheckout";
@@ -27,7 +27,7 @@ import { AnalyticsEvent, getAnalytics } from "~/lib/analytics";
 import { bundlePricesForPage } from "~/lib/bundle-prices.server";
 import { storefrontClientContext } from "~/lib/context";
 import { trackCheckoutStart } from "~/lib/meta-pixel";
-import { type ReviewNode, metafieldImage, metafieldImages, parseReviews, withDefaults } from "~/lib/shopify-data";
+import { type ReviewNode, parseReviews } from "~/lib/shopify-data";
 import {
   BRAND,
   BUNDLE_TIERS,
@@ -486,8 +486,8 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
               pending={pending}
             />
           </section>
-          <Bento images={withDefaults(metafieldImages(product.lpBentoImages), LP_DEFAULT_IMAGES.bento)} />
-          <Compression image={metafieldImage(product.lpCompressionImage?.reference) ?? LP_DEFAULT_IMAGES.compression} />
+          <VideoReviews />
+          <Bento images={[...LP_DEFAULT_IMAGES.bento]} />
           <ShadeFinder
             shades={model.shades}
             fromPrice={fromPrice}
@@ -502,9 +502,6 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
               }, 400);
             }}
           />
-          <ProductVideo />
-          <OnBody />
-          <WearItUnder />
           <SizeGuide />
           <Reviews reviews={reviews} />
           <Faq offers={offers} />

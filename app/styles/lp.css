@@ -880,3 +880,21 @@ body{margin:0}
 .lp .rev-helpful button{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:4px;font:inherit;color:var(--muted);cursor:pointer}
 .lp .rev-helpful button[aria-pressed="true"]{color:var(--plum);font-weight:700}
 .lp .rev-helpful button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* "Why it works": three cards */
+@media (min-width:961px){.lp .bento{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Video reviews slider */
+.lp .vreviews{padding-block:clamp(48px,6vw,88px)}
+.lp .vreviews-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.lp .vreviews-head .display{margin:8px 0 0}
+.lp .vreviews-arrows{display:flex;gap:8px}
+.lp .vreviews-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.lp .vreviews-arrows button:disabled{opacity:.3;cursor:default}
+.lp .vreviews-rail{list-style:none;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,22vw,280px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(var(--margin),calc((100vw - var(--maxw)) / 2 + var(--margin)));scroll-padding-inline:max(var(--margin),calc((100vw - var(--maxw)) / 2 + var(--margin)));scrollbar-width:none}
+.lp .vreviews-rail::-webkit-scrollbar{display:none}
+.lp .vreviews-rail li{scroll-snap-align:start}
+.lp .vreview{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--stage, #eee);cursor:pointer}
+.lp .vreview video{display:block;width:100%;height:100%;object-fit:cover}
+.lp .vreview:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.lp .vreview-icon{position:absolute;right:10px;bottom:10px;min-width:34px;height:34px;padding:0 8px;border-radius:999px;display:grid;place-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:13px}
+.lp .vreview.is-playing{box-shadow:0 0 0 3px var(--plum)}
+@media (max-width:600px){.lp .vreviews-rail{grid-auto-columns:62%}.lp .vreviews-arrows{display:none}}

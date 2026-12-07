@@ -49,23 +49,7 @@ const BENTO = [
   {
     className: "tile",
     ratio: 4 / 5,
-    sizes: "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 320px",
-    prompt: "Waist-up side profile of a model in the Cocoa bodysuit, one hand on her waist, showing one smooth line from bust to hip. Warm beige backdrop, soft daylight, body unretouched.",
-    title: "Smooths without squeezing",
-    text: "Light compression through the waist and tummy evens out lines under fitted outfits, and you can still sit, eat and breathe normally.",
-  },
-  {
-    className: "tile",
-    ratio: 4 / 5,
-    sizes: "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 320px",
-    prompt: "Close crop of bust and shoulders in the Black bodysuit: molded cups and wide straps lying flat, model in a low-back top with no bra straps showing.",
-    title: "Your bra is built in",
-    text: "Molded cups lift and shape without wires. Wide straps spread the weight, so nothing slips or digs in.",
-  },
-  {
-    className: "tile",
-    ratio: 4 / 5,
-    sizes: "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 320px",
+    sizes: "(max-width: 600px) 80vw, (max-width: 960px) 50vw, 420px",
     prompt: "Model mid-stride in a short summer dress, hem lifted by movement to show the Nude legs ending flat at mid-thigh.",
     title: "No more thigh chafe",
     text: "The legs end right where thighs rub, so dresses work even on hot days.",
@@ -73,10 +57,18 @@ const BENTO = [
   {
     className: "tile",
     ratio: 4 / 5,
-    sizes: "(max-width: 600px) 100vw, (max-width: 960px) 50vw, 320px",
-    prompt: "Back view of a model in a tight white ribbed dress, bodysuit underneath: no seams, hooks or panty lines.",
-    title: "Nothing to show through",
-    text: "No side seams, hooks or panty lines under fitted clothes.",
+    sizes: "(max-width: 600px) 80vw, (max-width: 960px) 50vw, 420px",
+    prompt: "Close crop of bust and shoulders in the Black bodysuit: molded cups and wide straps lying flat, model in a low-back top with no bra straps showing.",
+    title: "Your bra is built in",
+    text: "Molded cups lift and shape without wires. Wide straps spread the weight, so nothing slips or digs in.",
+  },
+  {
+    className: "tile",
+    ratio: 4 / 5,
+    sizes: "(max-width: 600px) 80vw, (max-width: 960px) 50vw, 420px",
+    prompt: "Waist-up side profile of a model in the Cocoa bodysuit, one hand on her waist, showing one smooth line from bust to hip. Warm beige backdrop, soft daylight, body unretouched.",
+    title: "Smooths without squeezing",
+    text: "Medium compression through the waist and tummy evens out lines under fitted outfits, and you can still sit, eat and breathe normally.",
   },
 ];
 

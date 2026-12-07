@@ -250,17 +250,19 @@ export const COMPRESSION_LEVEL: { level: number; of: number; label: string } | n
  */
 export const SHIP_CUTOFF: { time: string; zone: string; days: string } | null = null;
 
-/** Product video (an .mp4 on the Shopify CDN: Content → Files) and its poster image. */
-export const PRODUCT_VIDEO: { src: string; poster?: string } | null = null;
-
 /**
- * "Wear it under" photos (wedding dress, office trousers, gym leggings…). Use real
- * photos of the bodysuit being worn; the section hides while this list is empty.
+ * Video reviews slider under the hero, in order. Shopify's 720p renditions of the
+ * uploaded videos (Content → Files); the originals are up to 194 MB, too heavy
+ * to autoplay.
  */
-export const WEAR_UNDER_GALLERY: { src: string; alt: string; caption: string }[] = [];
-
-/** On-body photos: each shade on different body sizes. Same 4:5 photo size as the gallery. */
-export const ON_BODY_GALLERY: { src: string; alt: string; caption: string }[] = [];
+export const REVIEW_VIDEOS: string[] = [
+  "https://cdn.shopify.com/videos/c/vp/7c9cc5f5c0164763a1a0d4a9447f753b/7c9cc5f5c0164763a1a0d4a9447f753b.HD-720p-1.6Mbps-104222557.mp4",
+  "https://cdn.shopify.com/videos/c/vp/f92ccb3ced364212a49edfd5b6d8aa7c/f92ccb3ced364212a49edfd5b6d8aa7c.HD-720p-3.0Mbps-104222558.mp4",
+  "https://cdn.shopify.com/videos/c/vp/b763213d3cd641c98728705bdcf33fb8/b763213d3cd641c98728705bdcf33fb8.HD-720p-1.6Mbps-104222559.mp4",
+  "https://cdn.shopify.com/videos/c/vp/37083e6011a740cebb02628794e7720a/37083e6011a740cebb02628794e7720a.HD-720p-1.6Mbps-104222560.mp4",
+  "https://cdn.shopify.com/videos/c/vp/5774f0ee76db4f3ea1ca820fdb59e67b/5774f0ee76db4f3ea1ca820fdb59e67b.HD-720p-1.6Mbps-104222561.mp4",
+  "https://cdn.shopify.com/videos/c/vp/27b169372ccb43b998c34d2ae88a941a/27b169372ccb43b998c34d2ae88a941a.HD-720p-1.6Mbps-104222562.mp4",
+];
 
 /** Chart sizes that can be ordered (have a matching variant), and those that can't yet. */
 export const ORDERABLE_SIZES = SIZE_CHART.filter((row) => row.orderAs);
@@ -351,30 +353,25 @@ export const HOME_DEFAULT_IMAGES = {
  * matching custom.lp_* product metafield when it is set (slot by slot), otherwise these.
  */
 export const LP_DEFAULT_IMAGES = {
+  // "Why it works" cards, in order: thigh chafe, built-in bra, smoothing.
   bento: [
     {
-      url: `${STORE_CDN}/1_9480e15f-f71d-488b-a101-d9d6bb8b98b1.webp?v=1796393992`,
-      altText: "Side view of a woman in the Cocoa Mid-Thigh Bodysuit, smooth from waist to thigh",
-      width: 1254,
-      height: 1254,
+      url: `${STORE_CDN}/1_93506d17-66a8-4bf2-ab53-338a7d9d8735.webp?v=1796647826`,
+      altText: "Back view of the Cocoa bodysuit's mid-thigh legs",
+      width: 5760,
+      height: 3240,
     },
     {
-      url: `${STORE_CDN}/2_0790b90f-bf33-43af-a4bc-df3d7ab04eab.webp?v=1796393992`,
-      altText: "Close-up of the built-in cups and wide straps in Cocoa",
-      width: 1254,
-      height: 1254,
+      url: `${STORE_CDN}/2_0b23d5d1-11ab-45ac-84c0-5aba3fad0322.webp?v=1796647827`,
+      altText: "The built-in cups and wide straps of the bodysuit",
+      width: 5760,
+      height: 3240,
     },
     {
-      url: `${STORE_CDN}/3_db296fd8-f0b9-43c0-ab4d-ce7bd4641b04.webp?v=1796393992`,
-      altText: "Back view of the Cocoa Mid-Thigh Bodysuit with its mid-thigh legs",
-      width: 1254,
-      height: 1254,
-    },
-    {
-      url: `${STORE_CDN}/4_b81a368b-6b71-4b81-83bd-3613d6681f20.webp?v=1796393992`,
-      altText: "Linen dress lifted to show the Cocoa bodysuit's smooth mid-thigh leg",
-      width: 1254,
-      height: 1254,
+      url: `${STORE_CDN}/3_61e8ce1d-d0e3-475c-aded-1dd4153f9e8f.webp?v=1796647827`,
+      altText: "The bodysuit smoothing the waist and tummy",
+      width: 5760,
+      height: 3240,
     },
   ],
   compression: {
