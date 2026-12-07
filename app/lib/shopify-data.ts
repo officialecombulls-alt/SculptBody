@@ -25,7 +25,11 @@ export function withDefaults(uploaded: LpImage[], defaults: readonly LpImage[]):
 export type ReviewNode = {
   id: string;
   updatedAt: string;
-  fields: Array<{ key: string; value?: string | null; reference?: MetafieldFile }>;
+  fields: Array<{
+    key: string;
+    value?: string | null;
+    reference?: MetafieldFile | { handle?: string; fields?: Array<{ key: string; value?: string | null }> } | null;
+  }>;
 };
 
 /**
@@ -33,6 +37,18 @@ export type ReviewNode = {
  * (or body), and optional title, location, date, photo and verified. Entries missing
  * a name, text or a 1–5 rating are skipped. Newest first by `date`, then by last edit.
  */
+/** Display name of a referenced metaobject (e.g. a Size entry): its label/name field, else its handle. */
+function referenceLabel(reference: unknown): string | null {
+  if (!reference || typeof reference !== "object") return null;
+  const ref = reference as { handle?: string; fields?: Array<{ key: string; value?: string | null }> };
+  const named = ref.fields?.find((f) => ["label", "name", "title", "value", "size"].includes(f.key) && f.value?.trim());
+  if (named?.value) return named.value.trim();
+  return ref.handle ? ref.handle.replace(/-/g, " ").toUpperCase() : null;
+}
+
+/** A text value, unless it is a bare Shopify ID (an unresolved reference). */
+const plainText = (value: string | null) => (value && !value.startsWith("gid://") ? value : null);
+
 export function parseReviews(nodes: ReviewNode[]): Review[] {
   const reviews: Array<Review & { sortKey: string }> = [];
   for (const node of nodes) {
@@ -71,15 +87,12 @@ export function parseReviews(nodes: ReviewNode[]): Review[] {
       body,
       location: text("location"),
       date: text("date"),
-      photo: metafieldImage(field("photo")?.reference),
+      photo: metafieldImage(field("photo")?.reference as MetafieldFile),
       verified: text("verified") === "true",
       sizeFit: scale("size_fit"),
       compression: scale("compression"),
-      dressSize: text("dress_size"),
       age: text("age"),
-      bodyType: text("body_type"),
-      height: text("height"),
-      sizePurchased: text("size_purchased"),
+      sizePurchased: referenceLabel(field("size_purchased")?.reference) ?? plainText(text("size_purchased")),
       sortKey: text("date") ?? node.updatedAt,
     });
   }

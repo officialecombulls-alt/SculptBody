@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { shopifyImageUrl } from "~/lib/image";
 import { REVIEW_COUNT_TOTAL, SHOW_REVIEWS, TEST_RATING } from "~/lib/lp-config";
@@ -20,10 +20,8 @@ export type Review = {
   sizeFit: number | null;
   /** 1 light … 5 high (review field `compression`). */
   compression: number | null;
-  dressSize: string | null;
   age: string | null;
-  bodyType: string | null;
-  height: string | null;
+  /** Label of the referenced Size entry (review field `size_purchased`). */
   sizePurchased: string | null;
 };
 
@@ -98,6 +96,65 @@ function initials(name: string) {
 
 const PAGE = 5;
 
+type Vote = "up" | "down";
+const VOTES_KEY = "sculptbody:review-votes";
+
+/**
+ * "Was this helpful?" votes, kept in this browser's localStorage (one vote per
+ * review; clicking the same button again takes it back). Counts are this
+ * visitor's own, as there is no shared store behind them.
+ */
+function useHelpfulVotes() {
+  const [votes, setVotes] = useState<Record<string, Vote>>({});
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(VOTES_KEY) ?? "{}");
+      if (saved && typeof saved === "object") setVotes(saved as Record<string, Vote>);
+    } catch {
+      // Storage unavailable or corrupt: start empty.
+    }
+  }, []);
+  const vote = (id: string, choice: Vote) =>
+    setVotes((current) => {
+      const next = { ...current };
+      if (next[id] === choice) delete next[id];
+      else next[id] = choice;
+      try {
+        window.localStorage.setItem(VOTES_KEY, JSON.stringify(next));
+      } catch {
+        // Private mode or full storage: the vote still shows for this visit.
+      }
+      return next;
+    });
+  return [votes, vote] as const;
+}
+
+function Thumb({ down }: { down?: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style={down ? { transform: "scaleY(-1)" } : undefined}>
+      <path
+        fill="currentColor"
+        d="M2 21h3V10H2v11zm20-9.5c0-1.1-.9-2-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 2 7.6 7.6c-.4.4-.6.9-.6 1.4V19c0 1.1.9 2 2 2h8.3c.8 0 1.5-.5 1.8-1.2l2.8-6.6c.1-.2.1-.5.1-.7v-1z"
+      />
+    </svg>
+  );
+}
+
+function Helpful({ id, votes, onVote }: { id: string; votes: Record<string, Vote>; onVote: (id: string, choice: Vote) => void }) {
+  const mine = votes[id];
+  return (
+    <div className="rev-helpful">
+      <span>Was this helpful?</span>
+      <button type="button" aria-pressed={mine === "up"} aria-label="Yes, helpful" onClick={() => onVote(id, "up")}>
+        <Thumb /> {mine === "up" ? 1 : 0}
+      </button>
+      <button type="button" aria-pressed={mine === "down"} aria-label="No, not helpful" onClick={() => onVote(id, "down")}>
+        <Thumb down /> {mine === "down" ? 1 : 0}
+      </button>
+    </div>
+  );
+}
+
 /**
  * Reviews: summary (rating, average Size & Fit and Compression, review photos)
  * and a list with each reviewer's details. Real reviews only: "Reviews"
@@ -105,6 +162,7 @@ const PAGE = 5;
  */
 export function Reviews({ reviews }: { reviews: Review[] }) {
   const [shown, setShown] = useState(PAGE);
+  const [votes, vote] = useHelpfulVotes();
   const summary = reviewSummary(reviews);
   if (!SHOW_REVIEWS || !summary) return null;
   const fit = average(reviews.map((review) => review.sizeFit));
@@ -148,10 +206,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
           {reviews.slice(0, shown).map((review) => {
             const when = timeAgo(review.date);
             const details = [
-              ["Dress size", review.dressSize],
               ["Age", review.age],
-              ["Body type", review.bodyType],
-              ["Height", review.height],
               ["Size purchased", review.sizePurchased],
             ].filter((pair): pair is [string, string] => Boolean(pair[1]));
             return (
@@ -161,7 +216,18 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
                     <span className="rev-avatar" aria-hidden="true">
                       {initials(review.name)}
                     </span>
-                    <strong>{review.name}</strong>
+                    <span className="rev-name">
+                      <strong>{review.name}</strong>
+                      {review.verified ? (
+                        <span className="rev-verified">
+                          Verified Buyer
+                          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="11" fill="currentColor" />
+                            <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                      ) : null}
+                    </span>
                   </div>
                   {details.length ? (
                     <dl className="rev-details">
@@ -199,6 +265,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
                       loading="lazy"
                     />
                   ) : null}
+                  <Helpful id={review.id} votes={votes} onVote={vote} />
                 </div>
               </li>
             );

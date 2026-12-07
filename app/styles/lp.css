@@ -874,3 +874,9 @@ body{margin:0}
   .lp .rev-details{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lp .rev-scales{grid-template-columns:1fr}
 }
+.lp .rev-name{display:grid;gap:2px}
+.lp .rev-verified{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--plum)}
+.lp .rev-helpful{display:flex;align-items:center;gap:14px;justify-self:end;font-size:13px;margin-top:6px}
+.lp .rev-helpful button{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:4px;font:inherit;color:var(--muted);cursor:pointer}
+.lp .rev-helpful button[aria-pressed="true"]{color:var(--plum);font-weight:700}
+.lp .rev-helpful button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}

@@ -165,6 +165,13 @@ const LP_PRODUCT_QUERY = gql(`
           key
           value
           reference {
+            ... on Metaobject {
+              handle
+              fields {
+                key
+                value
+              }
+            }
             ... on MediaImage {
               image {
                 url
