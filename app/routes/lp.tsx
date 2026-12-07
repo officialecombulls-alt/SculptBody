@@ -7,7 +7,7 @@ import { data as dataResponse, redirect } from "react-router";
 import { BuyBox, type Pick } from "~/components/lp/BuyBox";
 import { SaleContext } from "~/components/lp/Countdown";
 import { HeroGallery } from "~/components/lp/HeroGallery";
-import { ProductVideo, WearItUnder } from "~/components/lp/MediaSections";
+import { OnBody, ProductVideo, WearItUnder } from "~/components/lp/MediaSections";
 import { Announcement, Footer, Header, StickyBar } from "~/components/lp/LpChrome";
 import {
   type LpImage,
@@ -496,6 +496,7 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
             }}
           />
           <ProductVideo />
+          <OnBody />
           <WearItUnder />
           <SizeGuide />
           <Reviews reviews={reviews} />

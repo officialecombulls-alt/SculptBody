@@ -8,6 +8,7 @@ import {
   ORDERABLE_SIZES,
   SALE_NAME,
   SHIP_CUTOFF,
+  SHOW_PLACEHOLDERS,
   UNAVAILABLE_SIZES,
 } from "~/lib/lp-config";
 
@@ -235,7 +236,7 @@ export function BuyBox(props: BuyBoxProps) {
                         Not sure of your size? Try the fit finder
                       </a>
                     ) : null}
-                    {hasSizes && (FABRIC_COMPOSITION || COMPRESSION_LEVEL) ? <FitFacts /> : null}
+                    {hasSizes && (FABRIC_COMPOSITION || COMPRESSION_LEVEL || SHOW_PLACEHOLDERS) ? <FitFacts /> : null}
                   </div>
                 ) : null}
               </div>
@@ -278,6 +279,11 @@ export function BuyBox(props: BuyBoxProps) {
             <>
               <br />
               Order by {SHIP_CUTOFF.time} {SHIP_CUTOFF.zone}, {SHIP_CUTOFF.days}, and it ships the same day.
+            </>
+          ) : SHOW_PLACEHOLDERS ? (
+            <>
+              <br />
+              <span className="fact-placeholder">[Order by (cutoff time + timezone) and it ships the same day]</span>
             </>
           ) : null}
         </p>
@@ -418,6 +424,11 @@ function FitFacts() {
           <dt>Fabric</dt>
           <dd>{FABRIC_COMPOSITION}</dd>
         </div>
+      ) : SHOW_PLACEHOLDERS ? (
+        <div>
+          <dt>Fabric</dt>
+          <dd className="fact-placeholder">[e.g. 78% nylon, 22% spandex]</dd>
+        </div>
       ) : null}
       {compression ? (
         <div>
@@ -430,6 +441,11 @@ function FitFacts() {
             </span>
             {compression.level} of {compression.of}, {compression.label}
           </dd>
+        </div>
+      ) : SHOW_PLACEHOLDERS ? (
+        <div>
+          <dt>Compression</dt>
+          <dd className="fact-placeholder">[level out of 5, e.g. 2 of 5, Light]</dd>
         </div>
       ) : null}
     </dl>

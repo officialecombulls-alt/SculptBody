@@ -223,6 +223,13 @@ export function recommendSize(weightLbs: number | null, usualUs: string | null) 
   return { row: rows[Math.max(...picks)], byWeight: byWeight != null ? rows[byWeight] : null, byUs: byUs != null ? rows[byUs] : null, aboveChart: false };
 }
 
+/**
+ * Preview only: while true, every slot below that is still empty shows a dashed
+ * box saying what goes there and at what size. Set to false before going live
+ * (empty slots then hide again).
+ */
+export const SHOW_PLACEHOLDERS = true;
+
 /*
  * Product facts and media waiting for the merchant. Each one stays hidden on the
  * page until it is filled in here, so nothing unconfirmed is ever shown.
@@ -249,6 +256,9 @@ export const PRODUCT_VIDEO: { src: string; poster?: string } | null = null;
  * photos of the bodysuit being worn; the section hides while this list is empty.
  */
 export const WEAR_UNDER_GALLERY: { src: string; alt: string; caption: string }[] = [];
+
+/** On-body photos: each shade on different body sizes. Same 4:5 photo size as the gallery. */
+export const ON_BODY_GALLERY: { src: string; alt: string; caption: string }[] = [];
 
 /** Chart sizes that can be ordered (have a matching variant), and those that can't yet. */
 export const ORDERABLE_SIZES = SIZE_CHART.filter((row) => row.orderAs);
