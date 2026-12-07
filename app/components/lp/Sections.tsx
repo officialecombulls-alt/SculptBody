@@ -48,7 +48,7 @@ export function SlotImage({
 const BENTO = [
   {
     className: "tile",
-    ratio: 4 / 5,
+    ratio: 16 / 9,
     sizes: "(max-width: 600px) 80vw, (max-width: 960px) 50vw, 420px",
     prompt: "Model mid-stride in a short summer dress, hem lifted by movement to show the Nude legs ending flat at mid-thigh.",
     title: "No more thigh chafe",
@@ -56,7 +56,7 @@ const BENTO = [
   },
   {
     className: "tile",
-    ratio: 4 / 5,
+    ratio: 16 / 9,
     sizes: "(max-width: 600px) 80vw, (max-width: 960px) 50vw, 420px",
     prompt: "Close crop of bust and shoulders in the Black bodysuit: molded cups and wide straps lying flat, model in a low-back top with no bra straps showing.",
     title: "Your bra is built in",
@@ -64,7 +64,7 @@ const BENTO = [
   },
   {
     className: "tile",
-    ratio: 4 / 5,
+    ratio: 16 / 9,
     sizes: "(max-width: 600px) 80vw, (max-width: 960px) 50vw, 420px",
     prompt: "Waist-up side profile of a model in the Cocoa bodysuit, one hand on her waist, showing one smooth line from bust to hip. Warm beige backdrop, soft daylight, body unretouched.",
     title: "Smooths without squeezing",
