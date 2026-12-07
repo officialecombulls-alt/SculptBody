@@ -283,11 +283,11 @@ export function SizeGuide() {
             <dl>
               <div>
                 <dt>Feel</dt>
-                <dd>Soft, breathable stretch knit</dd>
+                <dd>Soft stretch knit: 88.9% polyamide, 11.1% spandex</dd>
               </div>
               <div>
                 <dt>Compression</dt>
-                <dd>Light, for all-day smoothing</dd>
+                <dd>Medium (3 of 5): smooths without squeezing</dd>
               </div>
               <div>
                 <dt>Sizes</dt>

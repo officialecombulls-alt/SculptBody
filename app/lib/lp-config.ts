@@ -236,10 +236,12 @@ export const SHOW_PLACEHOLDERS = true;
  */
 
 /** Fabric composition shown under the size menus, e.g. "78% nylon, 22% spandex". */
-export const FABRIC_COMPOSITION: string | null = null;
+export const FABRIC_COMPOSITION: string | null = "88.9% polyamide, 11.1% spandex";
 
 /** Compression on a 1–N scale shown under the size menus, e.g. { level: 2, of: 5, label: "Light" }. */
-export const COMPRESSION_LEVEL: { level: number; of: number; label: string } | null = null;
+// The maker gives no number ("targeted compression… without feeling overly
+// restrictive"); 3 of 5 is our reading of that, not a published figure.
+export const COMPRESSION_LEVEL: { level: number; of: number; label: string } | null = { level: 3, of: 5, label: "Medium" };
 
 /**
  * Same-day dispatch cutoff, shown in the delivery box as a plain statement (no

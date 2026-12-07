@@ -47,6 +47,19 @@ export function parseReviews(nodes: ReviewNode[]): Review[] {
       }
     }
     const rating = Number(ratingValue);
+    // 1–5 scale fields: a plain number, or a rating field's {"value": "3", …} JSON.
+    const scale = (key: string) => {
+      let raw = text(key);
+      if (raw?.startsWith("{")) {
+        try {
+          raw = String((JSON.parse(raw) as { value?: unknown }).value ?? "");
+        } catch {
+          raw = null;
+        }
+      }
+      const value = Number(raw);
+      return raw && Number.isFinite(value) && value >= 1 && value <= 5 ? value : null;
+    };
     const name = text("name");
     const body = text("review") ?? text("body");
     if (!name || !body || !Number.isFinite(rating) || rating < 1 || rating > 5) continue;
@@ -60,6 +73,13 @@ export function parseReviews(nodes: ReviewNode[]): Review[] {
       date: text("date"),
       photo: metafieldImage(field("photo")?.reference),
       verified: text("verified") === "true",
+      sizeFit: scale("size_fit"),
+      compression: scale("compression"),
+      dressSize: text("dress_size"),
+      age: text("age"),
+      bodyType: text("body_type"),
+      height: text("height"),
+      sizePurchased: text("size_purchased"),
       sortKey: text("date") ?? node.updatedAt,
     });
   }

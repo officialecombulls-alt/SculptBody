@@ -57,7 +57,6 @@ export function BuyBox(props: BuyBoxProps) {
   return (
     <div className="buy">
       <div className="buy-head">
-        <p className="eyebrow">Seamless shapewear · Bra built in</p>
         <h1 className="display h-xl" id="pname">
           {title}
         </h1>
@@ -70,10 +69,6 @@ export function BuyBox(props: BuyBoxProps) {
             </span>
           </a>
         ) : null}
-        <p className="lede">
-          One seamless layer that smooths your waist, tummy and thighs, lifts with built-in cups and stops thigh
-          chafe. Light enough to wear from morning to night.
-        </p>
       </div>
 
       {selected ? (
@@ -104,15 +99,15 @@ export function BuyBox(props: BuyBoxProps) {
       <ul className="checks">
         <li>
           <Check />
-          <span>Seamless knit that lies flat under bodycon, knits and jeans</span>
+          <span>Seamless under bodycon and jeans</span>
         </li>
         <li>
           <Check />
-          <span>Molded cups and wide straps, so you can skip the bra</span>
+          <span>Built-in cups, no bra needed</span>
         </li>
         <li>
           <Check />
-          <span>Mid-thigh legs that stop your thighs rubbing</span>
+          <span>No thigh chafe</span>
         </li>
       </ul>
 
@@ -280,42 +275,20 @@ export function BuyBox(props: BuyBoxProps) {
               <br />
               Order by {SHIP_CUTOFF.time} {SHIP_CUTOFF.zone}, {SHIP_CUTOFF.days}, and it ships the same day.
             </>
-          ) : SHOW_PLACEHOLDERS ? (
-            <>
-              <br />
-              <span className="fact-placeholder">[Order by (cutoff time + timezone) and it ships the same day]</span>
-            </>
           ) : null}
         </p>
       </div>
 
-      <ul className="perks">
-        {rating ? (
-          <li>
-            <Icon name="star" />
-            <span>
-              Rated {rating.average.toFixed(1)} from {rating.count.toLocaleString("en-US")} Review
-              {rating.count === 1 ? "" : "s"}
-            </span>
-          </li>
-        ) : null}
-        <li>
-          <Icon name="card" />
-          <span>Secure, encrypted checkout</span>
-        </li>
-        <li>
-          <Icon name="chat" />
-          <span>Fit and sizing help from a real person</span>
-        </li>
-        <li>
-          <Icon name="return" />
-          <span>{GUARANTEE_NAME}: free size exchange, even if you've tried it on</span>
-        </li>
-        <li>
-          <Icon name="tag" />
-          <span>Bundle discount applied at checkout, no code needed</span>
-        </li>
-      </ul>
+      <div className="fit-promise">
+        <GuaranteeBadge />
+        <div>
+          <p className="fit-promise__title">The Fit Guarantee</p>
+          <p>
+            Buying shapewear online shouldn't be a gamble. If your size isn't right, we'll exchange it for free within{" "}
+            {GUARANTEE_DAYS} days of delivery, even if you've tried it on.
+          </p>
+        </div>
+      </div>
 
       <div className="info-acc">
         <details>
@@ -414,6 +387,37 @@ export function BuyBox(props: BuyBoxProps) {
 }
 
 /** Green stars filled to a 0–5 rating (Pear / Judge.me style). */
+/** Round "free swap / 30 days / guarantee" seal for the Fit Guarantee box. */
+function GuaranteeBadge() {
+  const points = Array.from({ length: 48 }, (_, i) => {
+    const angle = (i / 48) * Math.PI * 2;
+    const radius = i % 2 ? 44 : 48;
+    return `${(50 + radius * Math.cos(angle)).toFixed(2)},${(50 + radius * Math.sin(angle)).toFixed(2)}`;
+  }).join(" ");
+  return (
+    <svg className="fit-promise__badge" viewBox="0 0 100 100" width="88" height="88" aria-hidden="true">
+      <defs>
+        <path id="badge-top" d="M 18 50 A 32 32 0 0 1 82 50" />
+        <path id="badge-bottom" d="M 14 50 A 36 36 0 0 0 86 50" />
+      </defs>
+      <polygon points={points} fill="currentColor" />
+      <circle cx="50" cy="50" r="22" fill="none" stroke="#fff" strokeWidth="1.2" />
+      <text fill="#fff" fontSize="8" fontWeight="600" letterSpacing="1.4" textAnchor="middle">
+        <textPath href="#badge-top" startOffset="50%">FREE SWAP</textPath>
+      </text>
+      <text fill="#fff" fontSize="8" fontWeight="600" letterSpacing="1.4" textAnchor="middle">
+        <textPath href="#badge-bottom" startOffset="50%">GUARANTEE</textPath>
+      </text>
+      <text x="50" y="54" fill="#fff" fontSize="17" fontWeight="600" textAnchor="middle">
+        {GUARANTEE_DAYS}
+      </text>
+      <text x="50" y="63" fill="#fff" fontSize="5.5" letterSpacing="1" textAnchor="middle">
+        DAYS
+      </text>
+    </svg>
+  );
+}
+
 /** Fabric and compression, shown under the size menus once set in lp-config. */
 function FitFacts() {
   const compression = COMPRESSION_LEVEL;
