@@ -1,4 +1,15 @@
-import { BRAND, DELIVERY_RANGE, ORDERABLE_SIZES, SALE_NAME, UNAVAILABLE_SIZES } from "~/lib/lp-config";
+import {
+  BRAND,
+  COMPRESSION_LEVEL,
+  DELIVERY_RANGE,
+  FABRIC_COMPOSITION,
+  GUARANTEE_DAYS,
+  GUARANTEE_NAME,
+  ORDERABLE_SIZES,
+  SALE_NAME,
+  SHIP_CUTOFF,
+  UNAVAILABLE_SIZES,
+} from "~/lib/lp-config";
 
 import { CountdownText, useDeliveryDate, useSaleActive } from "./Countdown";
 import { type BundleOffer, type ProductModel, type SizeChoice, findVariant, formatMoney, shadeLabel } from "./product";
@@ -221,9 +232,10 @@ export function BuyBox(props: BuyBoxProps) {
                     ))}
                     {hasSizes ? (
                       <a className="size-help" href="#size">
-                        Not sure of your size? See the size guide
+                        Not sure of your size? Try the fit finder
                       </a>
                     ) : null}
+                    {hasSizes && (FABRIC_COMPOSITION || COMPRESSION_LEVEL) ? <FitFacts /> : null}
                   </div>
                 ) : null}
               </div>
@@ -260,8 +272,14 @@ export function BuyBox(props: BuyBoxProps) {
         <p>
           <b>Delivered in {DELIVERY_RANGE}, with tracking</b>
           <br />
-          Order today and it should arrive <u>{deliveryDate ?? "…"}</u>. We email your tracking link as soon as it
+          Order today and it should arrive <u>{deliveryDate ?? `in ${DELIVERY_RANGE}`}</u>. We email your tracking link as soon as it
           ships.
+          {SHIP_CUTOFF ? (
+            <>
+              <br />
+              Order by {SHIP_CUTOFF.time} {SHIP_CUTOFF.zone}, {SHIP_CUTOFF.days}, and it ships the same day.
+            </>
+          ) : null}
         </p>
       </div>
 
@@ -285,7 +303,7 @@ export function BuyBox(props: BuyBoxProps) {
         </li>
         <li>
           <Icon name="return" />
-          <span>28-day money-back guarantee and size exchanges</span>
+          <span>{GUARANTEE_NAME}: free size exchange, even if you've tried it on</span>
         </li>
         <li>
           <Icon name="tag" />
@@ -373,9 +391,9 @@ export function BuyBox(props: BuyBoxProps) {
             <ul>
               <li>Shipping cost shown at checkout, with tracking by email</li>
               <li>Estimated delivery in {DELIVERY_RANGE}</li>
-              <li>Money back or an exchange within 28 days of delivery</li>
-              <li>Items must be unworn, unwashed, in original packaging with tags</li>
-              <li>Size exchanges are subject to stock</li>
+              <li>{GUARANTEE_NAME}: {GUARANTEE_DAYS} days from delivery</li>
+              <li>Wrong size? Free size exchange, even if you've tried it on (subject to stock)</li>
+              <li>Money back on items returned unworn and unwashed, in original packaging with tags</li>
               <li>Damaged or wrong item? Email us within 24–48 hours of delivery with photos</li>
             </ul>
             <p>
@@ -390,6 +408,34 @@ export function BuyBox(props: BuyBoxProps) {
 }
 
 /** Green stars filled to a 0–5 rating (Pear / Judge.me style). */
+/** Fabric and compression, shown under the size menus once set in lp-config. */
+function FitFacts() {
+  const compression = COMPRESSION_LEVEL;
+  return (
+    <dl className="fit-facts">
+      {FABRIC_COMPOSITION ? (
+        <div>
+          <dt>Fabric</dt>
+          <dd>{FABRIC_COMPOSITION}</dd>
+        </div>
+      ) : null}
+      {compression ? (
+        <div>
+          <dt>Compression</dt>
+          <dd>
+            <span className="comp-scale" role="img" aria-label={`${compression.level} of ${compression.of}`}>
+              {Array.from({ length: compression.of }, (_, i) => (
+                <i key={i} className={i < compression.level ? "on" : undefined} />
+              ))}
+            </span>
+            {compression.level} of {compression.of}, {compression.label}
+          </dd>
+        </div>
+      ) : null}
+    </dl>
+  );
+}
+
 export function Stars({ value, size = 15 }: { value: number; size?: number }) {
   return (
     <span className="stars" style={{ fontSize: size }} role="img" aria-label={`${value.toFixed(1)} out of 5 stars`}>

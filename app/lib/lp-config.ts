@@ -6,7 +6,7 @@
 /** Brand details used across the page, footer, policies and contact page. Rebrand here. */
 export const BRAND = {
   name: "Sculptbody",
-  email: "support@sculptbody.com",
+  email: "support@sculptbody.shop",
   hours: "Monday to Friday, 9 AM to 5 PM EST",
   /** Short line under the logo in the home page footer. */
   tagline: "Seamless shapewear with the bra built in.",
@@ -99,6 +99,14 @@ export const DELIVERY_DAYS = { min: 5, max: 8 } as const;
 /** The same range as text, e.g. "5–8 days". */
 export const DELIVERY_RANGE = `${DELIVERY_DAYS.min}–${DELIVERY_DAYS.max} days`;
 
+/**
+ * The Fit Guarantee, decided by the merchant on 2026-12-07: 30 days from delivery
+ * for money back, and a free size exchange even if the bodysuit has been tried on.
+ * The refund policy in Shopify (Settings → Policies) must say the same.
+ */
+export const GUARANTEE_DAYS = 30;
+export const GUARANTEE_NAME = `${GUARANTEE_DAYS}-day Fit Guarantee`;
+
 export type BundleTier = {
   quantity: number;
   /** "2 bodysuits" */
@@ -184,8 +192,63 @@ export const SIZE_ATTRIBUTE = "Size";
 /** Fitting advice printed under the chart. */
 export const SIZE_ADVICE = [
   "This size chart shows your body measurements, not the shapewear dimensions.",
+  "Between two sizes? Choose the larger one.",
   "If you prefer extra comfort for everyday wear, we recommend selecting one size up.",
 ];
+
+/**
+ * Size the fit finder suggests from a weight (lbs) and a usual US size label
+ * (a SIZE_CHART `us` value). Weight ranges that overlap, or a weight that falls
+ * between two rows, give the larger size; when the two answers disagree the
+ * larger one wins. Returns null when there is nothing to go on or the weight is
+ * above the chart.
+ */
+export function recommendSize(weightLbs: number | null, usualUs: string | null) {
+  const rows = SIZE_CHART;
+  let byWeight: number | null = null;
+  if (weightLbs != null && weightLbs > 0) {
+    const fits = rows.map((row, i) => (weightLbs >= row.weight[0] && weightLbs <= row.weight[1] ? i : -1)).filter((i) => i >= 0);
+    if (fits.length) byWeight = fits[fits.length - 1];
+    else if (weightLbs < rows[0].weight[0]) byWeight = 0;
+    else {
+      const next = rows.findIndex((row) => row.weight[0] > weightLbs);
+      byWeight = next >= 0 ? next : null;
+      if (next < 0) return { row: null, byWeight: null, byUs: null, aboveChart: true };
+    }
+  }
+  const usIndex = usualUs ? rows.findIndex((row) => row.us === usualUs) : -1;
+  const byUs = usIndex >= 0 ? usIndex : null;
+  const picks = [byWeight, byUs].filter((i): i is number => i != null);
+  if (!picks.length) return null;
+  return { row: rows[Math.max(...picks)], byWeight: byWeight != null ? rows[byWeight] : null, byUs: byUs != null ? rows[byUs] : null, aboveChart: false };
+}
+
+/*
+ * Product facts and media waiting for the merchant. Each one stays hidden on the
+ * page until it is filled in here, so nothing unconfirmed is ever shown.
+ */
+
+/** Fabric composition shown under the size menus, e.g. "78% nylon, 22% spandex". */
+export const FABRIC_COMPOSITION: string | null = null;
+
+/** Compression on a 1–N scale shown under the size menus, e.g. { level: 2, of: 5, label: "Light" }. */
+export const COMPRESSION_LEVEL: { level: number; of: number; label: string } | null = null;
+
+/**
+ * Same-day dispatch cutoff, shown in the delivery box as a plain statement (no
+ * countdown). Only set it if orders placed before this time really ship that day,
+ * e.g. { time: "2 PM", zone: "ET", days: "Monday to Friday" }.
+ */
+export const SHIP_CUTOFF: { time: string; zone: string; days: string } | null = null;
+
+/** Product video (an .mp4 on the Shopify CDN: Content → Files) and its poster image. */
+export const PRODUCT_VIDEO: { src: string; poster?: string } | null = null;
+
+/**
+ * "Wear it under" photos (wedding dress, office trousers, gym leggings…). Use real
+ * photos of the bodysuit being worn; the section hides while this list is empty.
+ */
+export const WEAR_UNDER_GALLERY: { src: string; alt: string; caption: string }[] = [];
 
 /** Chart sizes that can be ordered (have a matching variant), and those that can't yet. */
 export const ORDERABLE_SIZES = SIZE_CHART.filter((row) => row.orderAs);

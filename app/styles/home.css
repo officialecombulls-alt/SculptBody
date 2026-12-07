@@ -491,3 +491,15 @@ body{margin:0}
 
 /* Announcement bar: brand Ink background with white text */
 .home .announce{background:#1F1A17;color:#FFFFFF}
+
+/* Before the browser adds the scrolling copies: messages once, centred, not moving */
+.home .ticker.is-static .ticker-track{animation:none;width:auto;justify-content:center}
+.home .ticker.is-static .ticker-group li:last-child::after{display:none}
+
+/* Fit finder, fabric/compression facts, product video and "wear it under" gallery */
+.home .fit-finder{margin:0 0 20px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.home .fit-finder__title{margin:0 0 10px;font-weight:600}
+.home .fit-finder__fields{display:flex;flex-wrap:wrap;gap:12px}
+.home .fit-finder__fields label{display:grid;gap:4px;font-size:14px;flex:1 1 160px}
+.home .fit-finder__fields input,.home .fit-finder__fields select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.home .fit-finder__result{margin:12px 0 0;font-size:15px;line-height:1.5}

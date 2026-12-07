@@ -1,4 +1,4 @@
-import { BRAND, DELIVERY_RANGE } from "~/lib/lp-config";
+import { BRAND, DELIVERY_RANGE, GUARANTEE_DAYS, GUARANTEE_NAME } from "~/lib/lp-config";
 
 /**
  * Built-in policy pages, shown only while the matching policy is empty in Shopify
@@ -6,7 +6,7 @@ import { BRAND, DELIVERY_RANGE } from "~/lib/lp-config";
  * replaces the one here, so this is a safety net, not the source of truth.
  *
  * Everything below repeats promises the store already makes on its pages:
- * 28-day money back or size exchange, delivery in DELIVERY_RANGE, shipping cost
+ * the 30-day Fit Guarantee (money back, free size exchange even if tried on), delivery in DELIVERY_RANGE, shipping cost
  * shown at checkout, tracking by email, damaged items reported within 48 hours.
  * Nothing here adds a promise the store hasn't made. Review it with the merchant.
  */
@@ -18,14 +18,17 @@ const REFUND: DefaultPolicy = {
   handle: "refund-policy",
   title: "Refund policy",
   body: `
-<p>We want you to love your bodysuit. If it isn't right, you have <strong>28 days from the day your order is delivered</strong> to ask for your money back or to swap for another size.</p>
+<p>We want you to love your bodysuit. Our <strong>${GUARANTEE_NAME}</strong> gives you <strong>${GUARANTEE_DAYS} days from the day your order is delivered</strong> to get the right fit or your money back.</p>
 
-<h2>What we accept</h2>
+<h2>Free size exchange, even if you've tried it on</h2>
+<p>Ordered the wrong size? Exchange it for another size for free within ${GUARANTEE_DAYS} days of delivery, even if you've tried it on. Please keep the tags on and don't wash it. Exchanges are subject to stock; if the size you want is sold out, we'll refund you instead.</p>
+
+<h2>Money back</h2>
 <ul>
-  <li>Items that are unworn, unwashed and in their original packaging with the tags on.</li>
-  <li>Requests made within 28 days of delivery.</li>
+  <li>Changed your mind? Return it within ${GUARANTEE_DAYS} days of delivery for your money back.</li>
+  <li>For a refund, items must be unworn and unwashed, in their original packaging with the tags on.</li>
 </ul>
-<p>Shapewear is worn next to the skin, so for hygiene reasons we can't accept items that have been worn, washed or had their tags removed.</p>
+<p>Shapewear is worn next to the skin, so for hygiene reasons we can't refund items that have been worn beyond trying on, washed or had their tags removed.</p>
 
 <h2>How to return or exchange</h2>
 <ol>
@@ -33,9 +36,6 @@ const REFUND: DefaultPolicy = {
   <li>We'll reply with the return address and instructions. Please don't send anything back before you hear from us, as returns sent without instructions can't be matched to your order.</li>
   <li>Pack the item in its original packaging and send it back.</li>
 </ol>
-
-<h2>Exchanges</h2>
-<p>Need a different size? We'll swap it, subject to stock. If the size you want is sold out, we'll refund you instead.</p>
 
 <h2>Refunds</h2>
 <p>Once your return arrives and we've checked it, we'll email you and refund the payment method you used at checkout. Your bank or card provider may take a few business days to show the refund.</p>

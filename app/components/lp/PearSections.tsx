@@ -1,5 +1,5 @@
 import { shopifyImageUrl } from "~/lib/image";
-import { BRAND, DELIVERY_RANGE } from "~/lib/lp-config";
+import { BRAND, DELIVERY_RANGE, GUARANTEE_DAYS, GUARANTEE_NAME } from "~/lib/lp-config";
 
 import { Icon } from "./BuyBox";
 import type { LpImage } from "./product";
@@ -11,7 +11,7 @@ const ZONES = [
   { swatch: "#5B3B31", name: "Back & sides", text: "Seamless knit with no side seams" },
 ];
 
-const CALLOUTS = ["Seamless fit", "Breathable fabric", "All-day comfort", "28-day money back"];
+const CALLOUTS = ["Seamless fit", "Breathable fabric", "All-day comfort", GUARANTEE_NAME];
 
 const Check = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
@@ -88,7 +88,7 @@ export function Compression({ image }: { image: LpImage | null }) {
 }
 
 const TRUST = [
-  { icon: "return", title: "28-day money-back guarantee", text: "Changed your mind or need another size? You have 28 days to get your money back or swap." },
+  { icon: "return", title: GUARANTEE_NAME, text: `Wrong size? Swap it free, even if you've tried it on. Changed your mind? Money back within ${GUARANTEE_DAYS} days.` },
   {
     icon: "clock",
     title: "Fast delivery",

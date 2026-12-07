@@ -806,3 +806,27 @@ body{margin:0}
 .lp .btn.is-incomplete{background:#8C8580;border-color:#8C8580;cursor:pointer}
 .lp .size-select[aria-invalid="true"]{border-color:#A3233A;outline:2px solid #A3233A;outline-offset:2px}
 .lp .price-each{font-size:15px;color:var(--muted)}
+
+/* Before the browser adds the scrolling copies: messages once, centred, not moving */
+.lp .ticker.is-static .ticker-track{animation:none;width:auto;justify-content:center}
+.lp .ticker.is-static .ticker-group li:last-child::after{display:none}
+
+/* Fit finder, fabric/compression facts, product video and "wear it under" gallery */
+.lp .fit-finder{margin:0 0 20px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.lp .fit-finder__title{margin:0 0 10px;font-weight:600}
+.lp .fit-finder__fields{display:flex;flex-wrap:wrap;gap:12px}
+.lp .fit-finder__fields label{display:grid;gap:4px;font-size:14px;flex:1 1 160px}
+.lp .fit-finder__fields input,.lp .fit-finder__fields select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.lp .fit-finder__result{margin:12px 0 0;font-size:15px;line-height:1.5}
+.lp .fit-facts{margin:4px 0 0;display:grid;gap:4px;font-size:13px}
+.lp .fit-facts div{display:flex;gap:8px;align-items:center}
+.lp .fit-facts dt{font-weight:600}
+.lp .fit-facts dd{margin:0;display:flex;align-items:center;gap:6px}
+.lp .comp-scale{display:inline-flex;gap:3px}
+.lp .comp-scale i{width:14px;height:6px;border-radius:3px;background:var(--line)}
+.lp .comp-scale i.on{background:var(--plum)}
+.lp .media-section .display{margin:8px 0 32px}
+.lp .product-video{display:block;width:100%;max-width:720px;border-radius:16px;background:#000}
+.lp .wear-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--gutter)}
+.lp .wear-grid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.lp .wear-grid p{margin:10px 0 0;font-weight:500}

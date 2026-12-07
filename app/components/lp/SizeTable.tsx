@@ -2,6 +2,8 @@ import { useState } from "react";
 
 import { SIZE_ADVICE, SIZE_CHART, toCm, toKg } from "~/lib/lp-config";
 
+import { FitFinder } from "./FitFinder";
+
 /**
  * The supplier size chart (inches and lbs, with a cm/kg switch), plus the size to
  * order for each row when a size ships as a combined variant. Shared by the home page and the landing page.
@@ -26,6 +28,7 @@ export function SizeTable() {
           </label>
         ))}
       </div>
+      <FitFinder metric={metric} />
       <div className="table-box">
         <table className="size-table">
           <caption className="sr-only">Body measurements for each size, and the size to order</caption>

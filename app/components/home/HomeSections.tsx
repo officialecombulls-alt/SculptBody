@@ -6,7 +6,7 @@ import { type BundleOffer, type LpImage, type Shade, formatMoney } from "~/compo
 import type { Review } from "~/components/lp/Reviews";
 import { SlotImage } from "~/components/lp/Sections";
 import { SizeTable } from "~/components/lp/SizeTable";
-import { BRAND, DELIVERY_RANGE, LP_PATH, SALE_NAME } from "~/lib/lp-config";
+import { BRAND, DELIVERY_RANGE, GUARANTEE_DAYS, GUARANTEE_NAME, LP_PATH, SALE_NAME } from "~/lib/lp-config";
 
 /* Home page sections, ported 1:1 from the original home page design file. Prices, shades,
    ratings and photos come from Shopify; empty photo slots show their image prompt. */
@@ -176,7 +176,7 @@ export function HomeHero({
           </span>
           <span>
             <Returns />
-            28-day money-back guarantee
+            {GUARANTEE_NAME}
           </span>
         </div>
       </div>
@@ -215,7 +215,7 @@ export function Promises() {
       text: "Shown at checkout before you pay",
     },
     { icon: <Truck size={26} stroke="var(--plum)" />, title: `Delivered in ${DELIVERY_RANGE}`, text: "Tracking link sent by email" },
-    { icon: <Returns size={26} stroke="var(--plum)" />, title: "28-day money-back guarantee", text: "Or swap for another size, subject to stock" },
+    { icon: <Returns size={26} stroke="var(--plum)" />, title: GUARANTEE_NAME, text: "Money back, or a free size exchange even if you've tried it on" },
     {
       icon: (
         <Svg size={26} stroke="var(--plum)">
@@ -578,7 +578,7 @@ export function HomeFaq() {
     },
     {
       q: "What if it doesn't fit?",
-      a: `You have 28 days to return unworn items for your money back, or to swap for another size, subject to stock. Email ${BRAND.email} and we'll take it from there.`,
+      a: `Our ${GUARANTEE_NAME} has you covered. Wrong size? Swap it for free within ${GUARANTEE_DAYS} days of delivery, even if you've tried it on (subject to stock). Changed your mind? Send it back unworn and unwashed within ${GUARANTEE_DAYS} days for your money back. Email ${BRAND.email} and we'll take it from there.`,
     },
     {
       q: "How do I wash it?",

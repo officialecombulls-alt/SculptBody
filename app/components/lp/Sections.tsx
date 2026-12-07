@@ -274,8 +274,7 @@ export function SizeGuide() {
         <div className="fit-table">
           <SizeTable />
           <p className="tip">
-            <strong>Between two sizes?</strong> Go with your larger measurement. The last column tells you exactly
-            which size to order.
+            <strong>Between two sizes?</strong> Go with the larger one.
           </p>
         </div>
         <div className="label-col">

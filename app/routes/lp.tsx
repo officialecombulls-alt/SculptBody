@@ -7,6 +7,7 @@ import { data as dataResponse, redirect } from "react-router";
 import { BuyBox, type Pick } from "~/components/lp/BuyBox";
 import { SaleContext } from "~/components/lp/Countdown";
 import { HeroGallery } from "~/components/lp/HeroGallery";
+import { ProductVideo, WearItUnder } from "~/components/lp/MediaSections";
 import { Announcement, Footer, Header, StickyBar } from "~/components/lp/LpChrome";
 import {
   type LpImage,
@@ -184,7 +185,7 @@ export const handle = { storeChrome: false };
 export const links: Route.LinksFunction = () => fontPreloads;
 
 const LP_DESCRIPTION =
-  "Seamless shaping bodysuit with built-in cups, light tummy and waist control and mid-thigh legs that stop chafing. Wear it all day under dresses and jeans. Cocoa, Black and Nude, XS to 3XL. Delivered in 5–8 days, with a 28-day money-back guarantee.";
+  "Seamless shaping bodysuit with built-in cups, light tummy and waist control and mid-thigh legs that stop chafing. Wear it all day under dresses and jeans. Cocoa, Black and Nude, XS to 3XL. Delivered in 5–8 days, with a 30-day Fit Guarantee.";
 
 export function meta({ data }: Route.MetaArgs) {
   if (!data?.product) return [{ title: BRAND.name }, { name: "robots", content: "noindex" }];
@@ -494,6 +495,8 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
               }, 400);
             }}
           />
+          <ProductVideo />
+          <WearItUnder />
           <SizeGuide />
           <Reviews reviews={reviews} />
           <Faq offers={offers} />

@@ -1,14 +1,15 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { BrandLogo } from "~/components/BrandLogo";
-import { BRAND, DELIVERY_RANGE, SALE_NAME } from "~/lib/lp-config";
+import { BRAND, DELIVERY_RANGE, GUARANTEE_NAME, SALE_NAME } from "~/lib/lp-config";
 
 import { SaleContext, useDeliveryDate, useSaleActive } from "./Countdown";
 
 /** The offer bar's messages. Sale wording disappears by itself at SALE_END. */
 function announcementItems(saleActive: boolean, maxSavePercent: number | null) {
   const always = [
-    "28-day money-back guarantee",
+    GUARANTEE_NAME,
+    "Free size exchange, even if tried on",
     `Delivered in ${DELIVERY_RANGE}`,
     "Bundle discount applied at checkout",
   ];
@@ -23,16 +24,22 @@ const TICKER_REPEATS = 3;
  * halves and slides left by exactly one half, so the loop is seamless. Screen
  * readers get the messages once, as plain text; the moving copy is hidden from them.
  * Hovering pauses it; with "reduce motion" switched on it stands still.
+ *
+ * The page's HTML holds each message once, standing still. The repeated copies
+ * that make the scrolling loop are added in the browser, so search engines, link
+ * previews and visitors whose scripts haven't loaded never see the text repeated.
  */
 export function AnnouncementTicker({ maxSavePercent }: { maxSavePercent: number | null }) {
   const saleActive = useSaleActive();
   const items = announcementItems(saleActive, maxSavePercent);
-  const row = Array.from({ length: TICKER_REPEATS }, () => items).flat();
+  const [moving, setMoving] = useState(false);
+  useEffect(() => setMoving(true), []);
+  const row = moving ? Array.from({ length: TICKER_REPEATS }, () => items).flat() : items;
   return (
-    <div className="announce ticker" role="region" aria-label="Offer">
+    <div className={`announce ticker${moving ? "" : " is-static"}`} role="region" aria-label="Offer">
       <p className="sr-only">{items.join(". ")}.</p>
       <div className="ticker-track" aria-hidden="true">
-        {[0, 1].map((half) => (
+        {(moving ? [0, 1] : [0]).map((half) => (
           <ul className="ticker-group" key={half}>
             {row.map((text, index) => (
               <li key={index} className={index >= items.length ? "ticker-rep" : undefined}>
