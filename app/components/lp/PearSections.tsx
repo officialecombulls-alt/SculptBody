@@ -1,5 +1,6 @@
 import { shopifyImageUrl } from "~/lib/image";
-import { BRAND, DELIVERY_RANGE, GUARANTEE_DAYS, GUARANTEE_NAME } from "~/lib/lp-config";
+import { GUARANTEE_NAME } from "~/lib/lp-config";
+import { useCopy } from "~/lib/lp-copy";
 
 import { Icon } from "./BuyBox";
 import type { LpImage } from "./product";
@@ -87,25 +88,14 @@ export function Compression({ image }: { image: LpImage | null }) {
   );
 }
 
-const TRUST = [
-  { icon: "return", title: GUARANTEE_NAME, text: `Wrong size? Swap it free, even if you've tried it on. Changed your mind? Money back within ${GUARANTEE_DAYS} days.` },
-  {
-    icon: "clock",
-    title: "Fast delivery",
-    text: `Arrives in ${DELIVERY_RANGE}, with a tracking link emailed the moment it ships.`,
-  },
-  { icon: "truck", title: "Clear shipping costs", text: "The shipping cost is shown at checkout before you pay." },
-  { icon: "card", title: "Secure checkout", text: "Pay safely through our encrypted checkout." },
-  { icon: "chat", title: "Real help", text: `Questions about fit? Email ${BRAND.email} and a real person will reply.` },
-];
-
 /** Five promises with icons, as in Pear's footer strip, using Sculptbody's own terms. */
 export function TrustStrip() {
+  const { trust } = useCopy();
   return (
-    <section className="trust" aria-label="Why shop with us">
+    <section className="trust" aria-label={trust.label}>
       <div className="wrap">
         <ul className="trust-list">
-          {TRUST.map((item) => (
+          {trust.items.map((item) => (
             <li key={item.title}>
               <Icon name={item.icon} size={30} />
               <strong>{item.title}</strong>

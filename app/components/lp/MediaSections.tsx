@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { REVIEW_VIDEOS } from "~/lib/lp-config";
+import { useCopy } from "~/lib/lp-copy";
 
 /** Speaker with a slash (muted). */
 function MuteIcon() {
@@ -39,6 +40,7 @@ export function VideoReviews() {
   const held = useRef({ active: null as number | null, stopped: [] as number[] });
   held.current = { active, stopped };
   const [edges, setEdges] = useState({ start: true, end: false });
+  const { videos: t } = useCopy();
 
   // Muted previews play while visible; videos the shopper chose are left alone.
   useEffect(() => {
@@ -105,17 +107,17 @@ export function VideoReviews() {
       <div className="wrap">
         <div className="vreviews-head">
           <div>
-            <p className="eyebrow">Video reviews</p>
+            <p className="eyebrow">{t.eyebrow}</p>
             <h2 className="display h-l" id="h-vreviews">
-              See it on real customers
+              {t.title}
             </h2>
-            <p className="vreviews-sub">Unfiltered try-ons from women who wear it. Tap a video to hear what they think.</p>
+            <p className="vreviews-sub">{t.sub}</p>
           </div>
           <div className="vreviews-arrows">
-            <button type="button" aria-label="Previous videos" disabled={edges.start} onClick={() => scrollBy(-1)}>
+            <button type="button" aria-label={t.prev} disabled={edges.start} onClick={() => scrollBy(-1)}>
               ‹
             </button>
-            <button type="button" aria-label="Next videos" disabled={edges.end} onClick={() => scrollBy(1)}>
+            <button type="button" aria-label={t.next} disabled={edges.end} onClick={() => scrollBy(1)}>
               ›
             </button>
           </div>
@@ -130,7 +132,7 @@ export function VideoReviews() {
               <button
                 type="button"
                 className="vreview"
-                aria-label={withSound ? `Pause video review ${index + 1}` : `Play video review ${index + 1} with sound`}
+                aria-label={withSound ? t.pause(index + 1) : t.play(index + 1)}
                 onClick={() => choose(index)}
               >
                 <video

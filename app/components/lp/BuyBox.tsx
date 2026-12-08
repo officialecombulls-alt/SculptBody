@@ -1,16 +1,13 @@
 import {
   BRAND,
   COMPRESSION_LEVEL,
-  DELIVERY_RANGE,
-  FABRIC_COMPOSITION,
   GUARANTEE_DAYS,
-  GUARANTEE_NAME,
   ORDERABLE_SIZES,
-  SALE_NAME,
   SHIP_CUTOFF,
   SHOW_PLACEHOLDERS,
   UNAVAILABLE_SIZES,
 } from "~/lib/lp-config";
+import { useCopy } from "~/lib/lp-copy";
 
 import { CountdownText, useDeliveryDate, useSaleActive } from "./Countdown";
 import { type BundleOffer, type ProductModel, type SizeChoice, findVariant, formatMoney, shadeLabel } from "./product";
@@ -51,6 +48,8 @@ export function BuyBox(props: BuyBoxProps) {
   const { title, rating, model, shade, offers, selected, picks, invalidPick, error, pending } = props;
   const saleActive = useSaleActive();
   const deliveryDate = useDeliveryDate();
+  const copy = useCopy();
+  const { buy: t, info } = copy;
   const hasShades = model.shades.length > 0;
   const hasSizes = model.sizes.length > 0;
 
@@ -64,8 +63,7 @@ export function BuyBox(props: BuyBoxProps) {
           <a className="rating" href="#reviews">
             <Stars value={rating.average} />
             <span className="rating-text">
-              Rated {rating.average.toFixed(1)} from {rating.count.toLocaleString("en-US")} review
-              {rating.count === 1 ? "" : "s"}
+              {t.rated(rating.average.toFixed(1), rating.count.toLocaleString(copy.locale), rating.count)}
             </span>
           </a>
         ) : null}
@@ -76,12 +74,12 @@ export function BuyBox(props: BuyBoxProps) {
           <span className="price-now">{formatMoney(selected.total, selected.currencyCode)}</span>
           {selected.quantity > 1 ? (
             <span className="price-each">
-              {selected.name}, {formatMoney(selected.each, selected.currencyCode)} each
+              {t.priceEach(selected.name, formatMoney(selected.each, selected.currencyCode))}
             </span>
           ) : null}
           {selected.saving ? (
             <span className="price-save">
-              Save {formatMoney(selected.saving, selected.currencyCode)} vs. buying singly
+              {t.saveVsSingle(formatMoney(selected.saving, selected.currencyCode))}
             </span>
           ) : null}
         </div>
@@ -89,7 +87,7 @@ export function BuyBox(props: BuyBoxProps) {
 
       {saleActive ? (
         <div className="timer">
-          <span>{SALE_NAME} price ends in</span>
+          <span>{t.saleEnds(copy.saleName)}</span>
           <span className="timer-digits">
             <CountdownText />
           </span>
@@ -97,24 +95,18 @@ export function BuyBox(props: BuyBoxProps) {
       ) : null}
 
       <ul className="checks">
-        <li>
-          <Check />
-          <span>Seamless under bodycon and jeans</span>
-        </li>
-        <li>
-          <Check />
-          <span>Built-in cups, no bra needed</span>
-        </li>
-        <li>
-          <Check />
-          <span>No thigh chafe</span>
-        </li>
+        {t.checks.map((line) => (
+          <li key={line}>
+            <Check />
+            <span>{line}</span>
+          </li>
+        ))}
       </ul>
 
       {hasShades ? (
         <fieldset>
           <legend>
-            Shade: <span>{shadeLabel(model, shade)}</span>
+            {t.shade} <span>{shadeLabel(model, shade)}</span>
           </legend>
           <div className="shades">
             {model.shades.map((option) => (
@@ -136,7 +128,7 @@ export function BuyBox(props: BuyBoxProps) {
 
       <fieldset>
         <legend>
-          Choose your bundle <span>(mix any shades and sizes)</span>
+          {t.chooseBundle} <span>{t.mix}</span>
         </legend>
         <div className="tiers">
           {offers.map((offer) => {
@@ -157,9 +149,9 @@ export function BuyBox(props: BuyBoxProps) {
                     <span className="tier-name">{offer.name}</span>
                     <span className="tier-sub">
                       {formatMoney(offer.each, offer.currencyCode)}
-                      {offer.quantity > 1 ? " each" : ""}
+                      {offer.quantity > 1 ? ` ${t.each}` : ""}
                       {offer.saving ? (
-                        <span className="tier-off">Save {formatMoney(offer.saving, offer.currencyCode)}</span>
+                        <span className="tier-off">{t.save(formatMoney(offer.saving, offer.currencyCode))}</span>
                       ) : null}
                     </span>
                   </span>
@@ -171,10 +163,10 @@ export function BuyBox(props: BuyBoxProps) {
                   <div className="picks">
                     {picks.slice(0, offer.quantity).map((pick, index) => (
                       <div className="pick" key={index}>
-                        <span className="pick-label">Bodysuit {index + 1}</span>
+                        <span className="pick-label">{t.bodysuitN(index + 1)}</span>
                         {hasShades ? (
                           <fieldset className="mini-shades">
-                            <legend className="sr-only">Shade for bodysuit {index + 1}</legend>
+                            <legend className="sr-only">{t.shadeFor(index + 1)}</legend>
                             {model.shades.map((option) => (
                               <label className="mini" title={option.label} key={option.name}>
                                 <input
@@ -195,7 +187,7 @@ export function BuyBox(props: BuyBoxProps) {
                         {hasSizes ? (
                           <>
                             <label className="sr-only" htmlFor={`size${index}`}>
-                              Size for bodysuit {index + 1}
+                              {t.sizeFor(index + 1)}
                             </label>
                             <select
                               className="size-select"
@@ -204,15 +196,15 @@ export function BuyBox(props: BuyBoxProps) {
                               aria-invalid={invalidPick === index ? true : undefined}
                               onChange={(event) => props.onPickSize(index, event.target.value)}
                             >
-                              <option value="">Select size</option>
+                              <option value="">{t.selectSize}</option>
                               {props.sizeChoices.map((choice) => {
                                 const variant = choice.variantSize
                                   ? findVariant(model, pick.shade, choice.variantSize)
                                   : undefined;
                                 const note = !choice.variantSize
-                                  ? " (not available)"
+                                  ? t.notAvailable
                                   : !variant?.availableForSale
-                                    ? " (sold out)"
+                                    ? t.soldOut
                                     : "";
                                 return (
                                   <option key={choice.label} value={choice.label} disabled={Boolean(note)}>
@@ -228,10 +220,10 @@ export function BuyBox(props: BuyBoxProps) {
                     ))}
                     {hasSizes ? (
                       <a className="size-help" href="#size">
-                        Not sure of your size? Try the fit finder
+                        {t.sizeHelp}
                       </a>
                     ) : null}
-                    {hasSizes && (FABRIC_COMPOSITION || COMPRESSION_LEVEL || SHOW_PLACEHOLDERS) ? <FitFacts /> : null}
+                    {hasSizes && (copy.fabric || COMPRESSION_LEVEL || SHOW_PLACEHOLDERS) ? <FitFacts /> : null}
                   </div>
                 ) : null}
               </div>
@@ -257,23 +249,24 @@ export function BuyBox(props: BuyBoxProps) {
         aria-disabled={!props.sizesComplete || undefined}
       >
         {pending
-          ? "Going to checkout…"
+          ? t.goingToCheckout
           : !props.sizesComplete
-            ? "Choose your size"
-            : `Buy now${selected ? ` · ${formatMoney(selected.total, selected.currencyCode)}` : ""}`}
+            ? t.chooseSize
+            : `${t.buyNow}${selected ? ` · ${formatMoney(selected.total, selected.currencyCode)}` : ""}`}
       </button>
 
       <div className="ship-box">
         <Icon name="truck" size={26} />
         <p>
-          <b>Delivered in {DELIVERY_RANGE}, with tracking</b>
+          <b>{t.shipTitle}</b>
           <br />
-          Order today and it should arrive <u>{deliveryDate ?? `in ${DELIVERY_RANGE}`}</u>. We email your tracking link as soon as it
-          ships.
+          {t.shipArrive}
+          <u>{deliveryDate ?? t.shipArriveFallback}</u>
+          {t.shipTracking}
           {SHIP_CUTOFF ? (
             <>
               <br />
-              Order by {SHIP_CUTOFF.time} {SHIP_CUTOFF.zone}, {SHIP_CUTOFF.days}, and it ships the same day.
+              {t.cutoff(SHIP_CUTOFF.time, SHIP_CUTOFF.zone, SHIP_CUTOFF.days)}
             </>
           ) : null}
         </p>
@@ -282,101 +275,95 @@ export function BuyBox(props: BuyBoxProps) {
       <div className="fit-promise">
         <GuaranteeBadge />
         <div>
-          <p className="fit-promise__title">The Fit Guarantee</p>
-          <p>
-            Buying shapewear online shouldn't be a gamble. If your size isn't right, we'll exchange it for free within{" "}
-            {GUARANTEE_DAYS} days of delivery, even if you've tried it on.
-          </p>
+          <p className="fit-promise__title">{t.promiseTitle}</p>
+          <p>{t.promiseText}</p>
         </div>
       </div>
 
       <div className="info-acc">
         <details>
           <summary>
-            Description
+            {info.description}
             <span className="chev" aria-hidden="true" />
           </summary>
           <div className="info-body">
             <p>
-              <strong>Smooth lines, bra built in, no chafe.</strong>
+              <strong>{info.descriptionLead}</strong>
             </p>
             <ul>
-              <li>Smooths your waist, tummy and thighs under fitted clothes</li>
-              <li>Built-in molded cups and wide straps, so no bra is needed</li>
-              <li>Mid-thigh legs that stop your thighs rubbing</li>
-              <li>Medium compression you can wear all day</li>
+              {info.descriptionList.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
             </ul>
           </div>
         </details>
         <details>
           <summary>
-            Size &amp; Fit
+            {info.sizeFit}
             <span className="chev" aria-hidden="true" />
           </summary>
           <div className="info-body">
             <ul>
               {ORDERABLE_SIZES.map((row) => (
                 <li key={row.size}>
-                  {row.size} (US {row.us}): bust {row.bust[0]}–{row.bust[1]} in, waist {row.waist[0]}–{row.waist[1]} in, hip{" "}
-                  {row.hip[0]}–{row.hip[1]} in
+                  {info.sizeRow(
+                    row.size,
+                    row.us,
+                    `${row.bust[0]}–${row.bust[1]}`,
+                    `${row.waist[0]}–${row.waist[1]}`,
+                    `${row.hip[0]}–${row.hip[1]}`,
+                  )}
                 </li>
               ))}
             </ul>
             <p>
-              {UNAVAILABLE_SIZES.length
-                ? `${UNAVAILABLE_SIZES.map((row) => row.size).join(" and ")} ${UNAVAILABLE_SIZES.length === 1 ? "isn't" : "aren't"} available yet. `
-                : ""}
-              These are body measurements, not garment sizes. Between two sizes? Choose the size for your larger
-              measurement, or one size up for extra comfort.{" "}
-              <a href="#size">See the full size guide</a>.
+              {UNAVAILABLE_SIZES.length ? info.unavailable(UNAVAILABLE_SIZES.map((row) => row.size)) : ""}
+              {info.sizeNote} <a href="#size">{info.sizeLink}</a>.
             </p>
           </div>
         </details>
         <details>
           <summary>
-            Details
+            {info.details}
             <span className="chev" aria-hidden="true" />
           </summary>
           <div className="info-body">
             <ul>
-              <li>Soft, breathable seamless stretch knit</li>
-              <li>Medium compression (3 of 5) through the waist and tummy</li>
-              <li>Molded cups without wires, wide straps</li>
-              <li>Mid-thigh legs knit to lie flat</li>
-              <li>Rear closure for easy bathroom breaks</li>
-              <li>Shades: {model.shades.map((option) => option.label).join(", ") || "see above"}</li>
+              {info.detailsList.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+              <li>{info.shadesLine(model.shades.map((option) => option.label).join(", ") || info.seeAbove)}</li>
             </ul>
           </div>
         </details>
         <details>
           <summary>
-            Care
+            {info.care}
             <span className="chev" aria-hidden="true" />
           </summary>
           <div className="info-body">
             <ul>
-              <li>Hand wash cold</li>
-              <li>Lay flat to dry</li>
-              <li>No tumble dryer: heat wears out the stretch</li>
+              {info.careList.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
             </ul>
           </div>
         </details>
         <details>
           <summary>
-            Shipping &amp; Returns
+            {info.shipping}
             <span className="chev" aria-hidden="true" />
           </summary>
           <div className="info-body">
             <ul>
-              <li>Shipping cost shown at checkout, with tracking by email</li>
-              <li>Estimated delivery in {DELIVERY_RANGE}</li>
-              <li>{GUARANTEE_NAME}: {GUARANTEE_DAYS} days from delivery</li>
-              <li>Wrong size? Free size exchange, even if you've tried it on (subject to stock)</li>
-              <li>Money back on items returned unworn and unwashed, in original packaging with tags</li>
-              <li>Damaged or wrong item? Email us within 24–48 hours of delivery with photos</li>
+              {info.shippingList.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
             </ul>
             <p>
-              Read the full <a href="/policies/refund-policy">refund policy</a> or email{" "}
+              {info.readFull}
+              <a href="/policies/refund-policy">{info.refundPolicy}</a>
+              {info.orEmail}
               <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>.
             </p>
           </div>
@@ -389,6 +376,7 @@ export function BuyBox(props: BuyBoxProps) {
 /** Green stars filled to a 0–5 rating (Pear / Judge.me style). */
 /** Round "free swap / 30 days / guarantee" seal for the Fit Guarantee box. */
 function GuaranteeBadge() {
+  const { buy: t } = useCopy();
   const points = Array.from({ length: 48 }, (_, i) => {
     const angle = (i / 48) * Math.PI * 2;
     const radius = i % 2 ? 44 : 48;
@@ -403,16 +391,16 @@ function GuaranteeBadge() {
       <polygon points={points} fill="currentColor" />
       <circle cx="50" cy="50" r="22" fill="none" stroke="#fff" strokeWidth="1.2" />
       <text fill="#fff" fontSize="8" fontWeight="600" letterSpacing="1.4" textAnchor="middle">
-        <textPath href="#badge-top" startOffset="50%">FREE SWAP</textPath>
+        <textPath href="#badge-top" startOffset="50%">{t.badgeTop}</textPath>
       </text>
       <text fill="#fff" fontSize="8" fontWeight="600" letterSpacing="1.4" textAnchor="middle">
-        <textPath href="#badge-bottom" startOffset="50%">GUARANTEE</textPath>
+        <textPath href="#badge-bottom" startOffset="50%">{t.badgeBottom}</textPath>
       </text>
       <text x="50" y="54" fill="#fff" fontSize="17" fontWeight="600" textAnchor="middle">
         {GUARANTEE_DAYS}
       </text>
       <text x="50" y="63" fill="#fff" fontSize="5.5" letterSpacing="1" textAnchor="middle">
-        DAYS
+        {t.badgeDays}
       </text>
     </svg>
   );
@@ -420,36 +408,38 @@ function GuaranteeBadge() {
 
 /** Fabric and compression, shown under the size menus once set in lp-config. */
 function FitFacts() {
+  const copy = useCopy();
+  const t = copy.buy;
   const compression = COMPRESSION_LEVEL;
   return (
     <dl className="fit-facts">
-      {FABRIC_COMPOSITION ? (
+      {copy.fabric ? (
         <div>
-          <dt>Fabric</dt>
-          <dd>{FABRIC_COMPOSITION}</dd>
+          <dt>{t.fabric}</dt>
+          <dd>{copy.fabric}</dd>
         </div>
       ) : SHOW_PLACEHOLDERS ? (
         <div>
-          <dt>Fabric</dt>
-          <dd className="fact-placeholder">[e.g. 78% nylon, 22% spandex]</dd>
+          <dt>{t.fabric}</dt>
+          <dd className="fact-placeholder">{t.fabricPlaceholder}</dd>
         </div>
       ) : null}
       {compression ? (
         <div>
-          <dt>Compression</dt>
+          <dt>{t.compression}</dt>
           <dd>
-            <span className="comp-scale" role="img" aria-label={`${compression.level} of ${compression.of}`}>
+            <span className="comp-scale" role="img" aria-label={t.compressionAria(compression.level, compression.of)}>
               {Array.from({ length: compression.of }, (_, i) => (
                 <i key={i} className={i < compression.level ? "on" : undefined} />
               ))}
             </span>
-            {compression.level} of {compression.of}, {compression.label}
+            {t.compressionScale(compression.level, compression.of, copy.compressionLabel)}
           </dd>
         </div>
       ) : SHOW_PLACEHOLDERS ? (
         <div>
-          <dt>Compression</dt>
-          <dd className="fact-placeholder">[level out of 5, e.g. 2 of 5, Light]</dd>
+          <dt>{t.compression}</dt>
+          <dd className="fact-placeholder">{t.compressionPlaceholder}</dd>
         </div>
       ) : null}
     </dl>
@@ -457,8 +447,9 @@ function FitFacts() {
 }
 
 export function Stars({ value, size = 15 }: { value: number; size?: number }) {
+  const { buy: t } = useCopy();
   return (
-    <span className="stars" style={{ fontSize: size }} role="img" aria-label={`${value.toFixed(1)} out of 5 stars`}>
+    <span className="stars" style={{ fontSize: size }} role="img" aria-label={t.stars(value.toFixed(1))}>
       <span aria-hidden="true">★★★★★</span>
       <span className="stars-on" aria-hidden="true" style={{ width: `${(value / 5) * 100}%` }}>
         ★★★★★

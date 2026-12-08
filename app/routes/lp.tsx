@@ -38,6 +38,7 @@ import {
   SIZE_ATTRIBUTE,
   SIZE_CHART,
 } from "~/lib/lp-config";
+import { COPY, CopyContext, type LpCopy, langForHandle } from "~/lib/lp-copy";
 import { SITE_URL, absoluteUrl, jsonLd, seoTags } from "~/lib/seo";
 import { fontPreloads } from "~/styles/font-preloads";
 
@@ -191,23 +192,26 @@ export const handle = { storeChrome: false };
 
 export const links: Route.LinksFunction = () => fontPreloads;
 
-const LP_DESCRIPTION =
-  "Seamless shaping bodysuit with built-in cups, light tummy and waist control and mid-thigh legs that stop chafing. Wear it all day under dresses and jeans. Cocoa, Black and Nude, XS to 3XL. Delivered in 5–8 days, with a 30-day Fit Guarantee.";
+/** The product name the page shows: the language's own name if it has one, else Shopify's title. */
+function displayTitle(copy: LpCopy, title: string) {
+  return copy.productTitle ?? title;
+}
 
 export function meta({ data }: Route.MetaArgs) {
   if (!data?.product) return [{ title: BRAND.name }, { name: "robots", content: "noindex" }];
   const { product } = data;
+  const copy = COPY[data.lang];
   const path = `/products/${product.handle}`;
   const images = product.images.nodes;
   return [
     ...seoTags({
-      title: `${product.title}: Seamless Shapewear with Built-in Bra`,
-      description: LP_DESCRIPTION,
+      title: `${displayTitle(copy, product.title)}${copy.meta.titleSuffix}`,
+      description: copy.meta.description,
       path,
       image: images[0],
       type: "product",
     }),
-    jsonLd(productLd(product, path)),
+    jsonLd(productLd(product, path, copy)),
   ];
 }
 
@@ -215,6 +219,7 @@ export function meta({ data }: Route.MetaArgs) {
 function productLd(
   product: NonNullable<Route.ComponentProps["loaderData"]>["product"],
   path: string,
+  copy: LpCopy,
 ) {
   const variants = product.variants.nodes;
   const available = variants.filter((variant) => variant.availableForSale);
@@ -224,8 +229,8 @@ function productLd(
   const productData: Record<string, unknown> = {
     "@type": "Product",
     "@id": `${url}#product`,
-    name: product.title,
-    description: LP_DESCRIPTION,
+    name: displayTitle(copy, product.title),
+    description: copy.meta.description,
     url,
     image: product.images.nodes.slice(0, 8).map((image) => image.url),
     brand: { "@type": "Brand", name: BRAND.name },
@@ -248,8 +253,8 @@ function productLd(
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: product.title, item: url },
+          { "@type": "ListItem", position: 1, name: copy.meta.breadcrumbHome, item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: displayTitle(copy, product.title), item: url },
         ],
       },
     ],
@@ -274,6 +279,8 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
     saleActive: Date.now() < SALE_END,
     /** "?shade=cocoa" (from the home page's shade cards) preselects that shade. */
     requestedShade: new URL(request.url).searchParams.get("shade"),
+    /** Page language, from the handle (/products/esculpido is Spanish). */
+    lang: langForHandle(handle),
   };
 }
 
@@ -344,13 +351,32 @@ const MAX_PICKS = Math.max(...BUNDLE_TIERS.map((tier) => tier.quantity));
 
 export default function LandingPage({ loaderData }: Route.ComponentProps) {
   const { product, reviews, saleActive, requestedShade, bundlePrices } = loaderData;
+  const copy = COPY[loaderData.lang] ?? COPY.en;
+  const title = displayTitle(copy, product.title);
   const variants = product.variants.nodes as LpVariant[];
-  const model = useMemo(() => buildProductModel(product.options, variants), [product.options, variants]);
+  // Shade names and shade-guide lines in the page's language; checkout keeps Shopify's values.
+  const model = useMemo(() => {
+    const built = buildProductModel(product.options, variants);
+    return {
+      ...built,
+      shades: built.shades.map((shade) => ({ ...shade, ...copy.shades[shade.name.trim().toLowerCase()] })),
+    };
+  }, [product.options, variants, copy]);
 
   // Bundle prices come from the first available variant's Shopify price and
   // compare-at price; automatic discounts charge the bundle price at checkout.
   const baseVariant = variants.find((variant) => variant.availableForSale) ?? variants[0];
-  const offers = useMemo(() => (baseVariant ? bundleOffers(BUNDLE_TIERS, baseVariant, bundlePrices) : []), [baseVariant, bundlePrices]);
+  const offers = useMemo(
+    () =>
+      baseVariant
+        ? bundleOffers(
+            BUNDLE_TIERS.map((tier) => ({ ...tier, ...copy.tiers[tier.quantity] })),
+            baseVariant,
+            bundlePrices,
+          )
+        : [],
+    [baseVariant, bundlePrices, copy],
+  );
   const maxSavePercent = offers.reduce<number | null>(
     (best, offer) => (offer.savePercent && offer.savePercent > (best ?? 0) ? offer.savePercent : best),
     null,
@@ -394,7 +420,7 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
   /** Scrolls to the first bodysuit without a size and marks its menu. */
   const showMissingSize = (index: number) => {
     setInvalidPick(index);
-    setFormError(selected && selected.quantity > 1 ? `Choose a size for bodysuit ${index + 1}.` : "Choose your size.");
+    setFormError(selected && selected.quantity > 1 ? copy.errors.chooseSizeFor(index + 1) : copy.errors.chooseSize);
     const field = document.getElementById(`size${index}`);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     field?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
@@ -407,7 +433,7 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
     if (!result.ok) {
       if (result.reason === "missing-size") return showMissingSize(result.index);
       setInvalidPick(result.index);
-      setFormError(`Bodysuit ${result.index + 1} is sold out in that shade and size. Please choose another.`);
+      setFormError(copy.errors.soldOut(result.index + 1));
       return;
     }
     clearError();
@@ -443,18 +469,19 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
   }, [product.id]);
 
   return (
+    <CopyContext.Provider value={copy}>
     <SaleContext.Provider value={saleActive}>
-      <div className="lp">
+      <div className="lp" lang={copy.lang}>
         <a className="skip" href="#buy">
-          Skip to the bundle picker
+          {copy.nav.skipToBundle}
         </a>
         <Announcement maxSavePercent={maxSavePercent} />
         <Header hasReviews={Boolean(reviewSummary(reviews))} />
         <main id="main-content">
           <section className="wrap grid hero" id="buy" aria-labelledby="pname">
-            <HeroGallery images={product.images.nodes} shade={shadeModel} title={product.title} showShadeFirst={Boolean(linkedShade)} />
+            <HeroGallery images={product.images.nodes} shade={shadeModel} title={title} showShadeFirst={Boolean(linkedShade)} />
             <BuyBox
-              title={product.title}
+              title={title}
               rating={reviewSummary(reviews)}
               model={model}
               shade={shade}
@@ -509,8 +536,9 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
           <TrustStrip />
         </main>
         <Footer />
-        <StickyBar label={fromPrice ? `From ${fromPrice} each` : product.title} watchId="atc" />
+        <StickyBar label={fromPrice ? copy.sticky.from(fromPrice) : title} watchId="atc" />
       </div>
     </SaleContext.Provider>
+    </CopyContext.Provider>
   );
 }
