@@ -27,6 +27,7 @@ import { AnalyticsEvent, getAnalytics } from "~/lib/analytics";
 import { bundlePricesForPage } from "~/lib/bundle-prices.server";
 import { storefrontClientContext } from "~/lib/context";
 import { trackCheckoutStart } from "~/lib/meta-pixel";
+import { REVIEWS_ES } from "~/lib/reviews-es";
 import { type ReviewNode, parseReviews } from "~/lib/shopify-data";
 import {
   BRAND,
@@ -350,8 +351,11 @@ export async function action({ context, request }: Route.ActionArgs) {
 const MAX_PICKS = Math.max(...BUNDLE_TIERS.map((tier) => tier.quantity));
 
 export default function LandingPage({ loaderData }: Route.ComponentProps) {
-  const { product, reviews, saleActive, requestedShade, bundlePrices } = loaderData;
+  const { product, saleActive, requestedShade, bundlePrices } = loaderData;
   const copy = COPY[loaderData.lang] ?? COPY.en;
+  const spanish = loaderData.lang === "es";
+  // The Spanish page shows a fixed, translated copy of the reviews (see reviews-es.ts).
+  const reviews = spanish ? REVIEWS_ES : loaderData.reviews;
   const title = displayTitle(copy, product.title);
   const variants = product.variants.nodes as LpVariant[];
   // Shade names and shade-guide lines in the page's language; checkout keeps Shopify's values.
@@ -513,7 +517,7 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
               pending={pending}
             />
           </section>
-          <VideoReviews />
+          {spanish ? null : <VideoReviews />}
           <Bento images={[...LP_DEFAULT_IMAGES.bento]} />
           <ShadeFinder
             shades={model.shades}
