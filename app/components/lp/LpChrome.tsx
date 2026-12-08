@@ -1,19 +1,15 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { BrandLogo } from "~/components/BrandLogo";
-import { BRAND, DELIVERY_RANGE, GUARANTEE_NAME, SALE_NAME } from "~/lib/lp-config";
+import { BRAND } from "~/lib/lp-config";
+import { type LpCopy, useCopy } from "~/lib/lp-copy";
 
 import { SaleContext, useDeliveryDate, useSaleActive } from "./Countdown";
 
 /** The offer bar's messages. Sale wording disappears by itself at SALE_END. */
-function announcementItems(saleActive: boolean, maxSavePercent: number | null) {
-  const always = [
-    GUARANTEE_NAME,
-    "Free size exchange, even if tried on",
-    `Delivered in ${DELIVERY_RANGE}`,
-    "Bundle discount applied at checkout",
-  ];
-  return saleActive && maxSavePercent ? [`${SALE_NAME}: up to ${maxSavePercent}% off bundles`, ...always] : always;
+function announcementItems(copy: LpCopy, saleActive: boolean, maxSavePercent: number | null) {
+  const always = copy.announce.items;
+  return saleActive && maxSavePercent ? [copy.announce.sale(maxSavePercent), ...always] : always;
 }
 
 /** How many times the messages repeat inside each half of the ticker, so it is wider than any screen. */
@@ -31,12 +27,13 @@ const TICKER_REPEATS = 3;
  */
 export function AnnouncementTicker({ maxSavePercent }: { maxSavePercent: number | null }) {
   const saleActive = useSaleActive();
-  const items = announcementItems(saleActive, maxSavePercent);
+  const copy = useCopy();
+  const items = announcementItems(copy, saleActive, maxSavePercent);
   const [moving, setMoving] = useState(false);
   useEffect(() => setMoving(true), []);
   const row = moving ? Array.from({ length: TICKER_REPEATS }, () => items).flat() : items;
   return (
-    <div className={`announce ticker${moving ? "" : " is-static"}`} role="region" aria-label="Offer">
+    <div className={`announce ticker${moving ? "" : " is-static"}`} role="region" aria-label={copy.announce.region}>
       <p className="sr-only">{items.join(". ")}.</p>
       <div className="ticker-track" aria-hidden="true">
         {(moving ? [0, 1] : [0]).map((half) => (
@@ -64,25 +61,26 @@ export function Announcement({ maxSavePercent }: { maxSavePercent: number | null
  * Reviews link while there is no reviews section to jump to.
  */
 export function Header({ home = "", hasReviews = true }: { home?: string; hasReviews?: boolean }) {
+  const { nav } = useCopy();
   return (
     <header className="header">
       <div className="wrap">
         <MobileMenu
           links={[
-            { href: BRAND.homeUrl, label: "Home" },
-            { href: `${home}#buy`, label: "Shop now" },
-            { href: `${home}#size`, label: "Size guide" },
-            ...(hasReviews ? [{ href: `${home}#reviews`, label: "Reviews" }] : []),
-            { href: BRAND.trackOrderUrl, label: "Track my order" },
-            { href: "/contact", label: "Contact us" },
+            { href: BRAND.homeUrl, label: nav.home },
+            { href: `${home}#buy`, label: nav.shop },
+            { href: `${home}#size`, label: nav.sizeGuide },
+            ...(hasReviews ? [{ href: `${home}#reviews`, label: nav.reviews }] : []),
+            { href: BRAND.trackOrderUrl, label: nav.track },
+            { href: "/contact", label: nav.contact },
           ]}
         />
-        <nav className="nav" aria-label="Main">
-          <a href={BRAND.homeUrl}>Home</a>
-          <a href={`${home}#buy`}>Shop now</a>
-          <a href={BRAND.trackOrderUrl}>Track my order</a>
+        <nav className="nav" aria-label={nav.main}>
+          <a href={BRAND.homeUrl}>{nav.home}</a>
+          <a href={`${home}#buy`}>{nav.shop}</a>
+          <a href={BRAND.trackOrderUrl}>{nav.track}</a>
         </nav>
-        <a className="logo" href={BRAND.homeUrl} aria-label={`${BRAND.name} home`}>
+        <a className="logo" href={BRAND.homeUrl} aria-label={nav.logoHome}>
           <BrandLogo height={15} />
         </a>
       </div>
@@ -100,6 +98,7 @@ export type MenuLink = { href: string; label: string };
 export function MobileMenu({ links }: { links: MenuLink[] }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+  const { nav } = useCopy();
 
   const show = () => {
     ref.current?.showModal();
@@ -128,15 +127,15 @@ export function MobileMenu({ links }: { links: MenuLink[] }) {
   }, [open]);
 
   const small = [
-    { href: "/policies/shipping-policy", label: "Shipping" },
-    { href: "/policies/refund-policy", label: "Refunds & returns" },
-    { href: "/policies/privacy-policy", label: "Privacy policy" },
-    { href: "/policies/terms-of-service", label: "Terms of service" },
+    { href: "/policies/shipping-policy", label: nav.shipping },
+    { href: "/policies/refund-policy", label: nav.refunds },
+    { href: "/policies/privacy-policy", label: nav.privacy },
+    { href: "/policies/terms-of-service", label: nav.terms },
   ];
 
   return (
     <>
-      <button className="menu-btn" type="button" onClick={show} aria-label="Open menu" aria-expanded={open} aria-controls="lp-menu">
+      <button className="menu-btn" type="button" onClick={show} aria-label={nav.openMenu} aria-expanded={open} aria-controls="lp-menu">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
           <path d="M3 6h18M3 12h18M3 18h18" />
         </svg>
@@ -145,7 +144,7 @@ export function MobileMenu({ links }: { links: MenuLink[] }) {
         className="drawer"
         id="lp-menu"
         ref={ref}
-        aria-label="Menu"
+        aria-label={nav.menu}
         onClose={() => setOpen(false)}
         onCancel={(event) => {
           event.preventDefault();
@@ -158,13 +157,13 @@ export function MobileMenu({ links }: { links: MenuLink[] }) {
         <div className="drawer-panel">
           <div className="drawer-head">
             <BrandLogo height={14} />
-            <button className="drawer-close" type="button" onClick={close} aria-label="Close menu">
+            <button className="drawer-close" type="button" onClick={close} aria-label={nav.closeMenu}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
             </button>
           </div>
-          <nav aria-label="Menu">
+          <nav aria-label={nav.menu}>
             <ul className="drawer-links">
               {links.map((link) => (
                 <li key={link.label}>
@@ -188,7 +187,7 @@ export function MobileMenu({ links }: { links: MenuLink[] }) {
             </ul>
           </nav>
           <p className="drawer-contact">
-            Questions? <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+            {nav.questions} <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
           </p>
         </div>
       </dialog>
@@ -197,25 +196,27 @@ export function MobileMenu({ links }: { links: MenuLink[] }) {
 }
 
 export function Footer({ home = "" }: { home?: string }) {
+  const copy = useCopy();
+  const { nav } = copy;
   return (
     <footer className="footer">
       <div className="wrap grid">
         <div className="footer-brand">
           <BrandLogo height={17} lazy />
           <p>
-            Get in touch: <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+            {nav.getInTouch} <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
           </p>
-          <p>{BRAND.hours}</p>
+          <p>{copy.hours}</p>
         </div>
-        <nav aria-label="Footer">
-          <a href={BRAND.homeUrl}>Home</a>
-          <a href={`${home}#buy`}>Shop now</a>
-          <a href={BRAND.trackOrderUrl}>Track my order</a>
-          <a href="/contact">Contact us</a>
-          <a href="/policies/shipping-policy">Shipping</a>
-          <a href="/policies/refund-policy">Refunds &amp; returns</a>
-          <a href="/policies/privacy-policy">Privacy policy</a>
-          <a href="/policies/terms-of-service">Terms of service</a>
+        <nav aria-label={nav.footer}>
+          <a href={BRAND.homeUrl}>{nav.home}</a>
+          <a href={`${home}#buy`}>{nav.shop}</a>
+          <a href={BRAND.trackOrderUrl}>{nav.track}</a>
+          <a href="/contact">{nav.contact}</a>
+          <a href="/policies/shipping-policy">{nav.shipping}</a>
+          <a href="/policies/refund-policy">{nav.refunds}</a>
+          <a href="/policies/privacy-policy">{nav.privacy}</a>
+          <a href="/policies/terms-of-service">{nav.terms}</a>
         </nav>
         <p className="legal">
           © {new Date().getFullYear()} {BRAND.name}
@@ -232,6 +233,7 @@ export function Footer({ home = "" }: { home?: string }) {
 export function StickyBar({ label, watchId }: { label: string; watchId: string }) {
   const [shown, setShown] = useState(false);
   const deliveryDate = useDeliveryDate();
+  const { sticky } = useCopy();
   const linkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -248,10 +250,10 @@ export function StickyBar({ label, watchId }: { label: string; watchId: string }
     <div className={`sticky${shown ? " is-shown" : ""}`} aria-hidden={!shown}>
       <div className="sticky-text">
         <strong>{label}</strong>
-        <span className="small muted">Arrives {deliveryDate ?? `in ${DELIVERY_RANGE}`}</span>
+        <span className="small muted">{sticky.arrives(deliveryDate ?? sticky.inRange)}</span>
       </div>
       <a ref={linkRef} className="btn" href="#buy" tabIndex={shown ? 0 : -1}>
-        Choose your bundle
+        {sticky.cta}
       </a>
     </div>
   );

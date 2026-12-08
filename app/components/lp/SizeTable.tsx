@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-import { SIZE_ADVICE, SIZE_CHART, toCm, toKg } from "~/lib/lp-config";
+import { SIZE_CHART, toCm, toKg } from "~/lib/lp-config";
+import { useCopy } from "~/lib/lp-copy";
 
 import { FitFinder } from "./FitFinder";
 
@@ -10,6 +11,8 @@ import { FitFinder } from "./FitFinder";
  */
 export function SizeTable() {
   const [unit, setUnit] = useState<"in" | "cm">("in");
+  const copy = useCopy();
+  const t = copy.sizeTable;
   const metric = unit === "cm";
   const length = ([low, high]: [number, number]) => (metric ? `${toCm(low)}–${toCm(high)}` : `${low}–${high}`);
   const weight = ([low, high]: [number, number]) => (metric ? `${toKg(low)}–${toKg(high)}` : `${low}–${high}`);
@@ -20,35 +23,35 @@ export function SizeTable() {
 
   return (
     <>
-      <div className="unit-toggle" role="radiogroup" aria-label="Units">
+      <div className="unit-toggle" role="radiogroup" aria-label={t.units}>
         {(["in", "cm"] as const).map((value) => (
           <label key={value}>
             <input type="radio" name="unit" value={value} checked={unit === value} onChange={() => setUnit(value)} />
-            <span>{value === "in" ? "inches / lbs" : "cm / kg"}</span>
+            <span>{value === "in" ? t.inches : t.metric}</span>
           </label>
         ))}
       </div>
       <FitFinder metric={metric} />
       <div className="table-box">
         <table className="size-table">
-          <caption className="sr-only">Body measurements for each size, and the size to order</caption>
+          <caption className="sr-only">{t.caption}</caption>
           <thead>
             <tr>
-              <th scope="col">Size</th>
-              <th scope="col">US</th>
+              <th scope="col">{t.size}</th>
+              <th scope="col">{t.us}</th>
               <th scope="col">
-                Bust <small>({lengthUnit})</small>
+                {t.bust} <small>({lengthUnit})</small>
               </th>
               <th scope="col">
-                Waist <small>({lengthUnit})</small>
+                {t.waist} <small>({lengthUnit})</small>
               </th>
               <th scope="col">
-                Hip <small>({lengthUnit})</small>
+                {t.hip} <small>({lengthUnit})</small>
               </th>
               <th scope="col">
-                Weight <small>({metric ? "kg" : "lbs"})</small>
+                {t.weight} <small>({metric ? "kg" : copy.lang === "es" ? "lb" : "lbs"})</small>
               </th>
-              {showOrderSize ? <th scope="col">Order size</th> : null}
+              {showOrderSize ? <th scope="col">{t.orderSize}</th> : null}
             </tr>
           </thead>
           <tbody>
@@ -62,7 +65,7 @@ export function SizeTable() {
                 <td>{weight(row.weight)}</td>
                 {showOrderSize ? (
                   <td className={row.orderAs ? "order-size" : "order-size order-size--none"}>
-                    {row.orderAs ?? "Not available"}
+                    {row.orderAs ?? t.notAvailable}
                   </td>
                 ) : null}
               </tr>
@@ -71,9 +74,9 @@ export function SizeTable() {
         </table>
       </div>
       <div className="size-advice">
-        <p>Fitting advice</p>
+        <p>{t.advice}</p>
         <ol>
-          {SIZE_ADVICE.map((line) => (
+          {copy.sizeAdvice.map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ol>

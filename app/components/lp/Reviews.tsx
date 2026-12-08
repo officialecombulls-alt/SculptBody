@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { shopifyImageUrl } from "~/lib/image";
 import { REVIEW_COUNT_TOTAL, SHOW_REVIEWS, TEST_RATING } from "~/lib/lp-config";
+import { type LpCopy, useCopy } from "~/lib/lp-copy";
 
 import { Stars } from "./BuyBox";
 import type { LpImage } from "./product";
@@ -36,16 +37,15 @@ export function reviewSummary(reviews: Review[]) {
 }
 
 /** "10 months ago", "1 year ago". */
-function timeAgo(value: string | null) {
+function timeAgo(t: LpCopy["reviews"], value: string | null) {
   if (!value) return null;
   const date = new Date(value.length === 10 ? `${value}T12:00:00Z` : value);
   if (Number.isNaN(date.getTime())) return null;
   const days = Math.max(0, Math.floor((Date.now() - date.getTime()) / 86_400_000));
-  const unit = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"} ago`;
-  if (days < 1) return "Today";
-  if (days < 30) return unit(days, "day");
-  if (days < 365) return unit(Math.floor(days / 30), "month");
-  return unit(Math.floor(days / 365), "year");
+  if (days < 1) return t.today;
+  if (days < 30) return t.ago(days, "day");
+  if (days < 365) return t.ago(Math.floor(days / 30), "month");
+  return t.ago(Math.floor(days / 365), "year");
 }
 
 function average(values: Array<number | null>) {
@@ -58,18 +58,19 @@ function average(values: Array<number | null>) {
  * (true to size) towards the value; "level" fills from the left.
  */
 function Scale({ label, value, kind }: { label: string; value: number; kind: "fit" | "level" }) {
+  const { reviews: t } = useCopy();
   const at = ((value - 1) / 4) * 100;
   const from = kind === "fit" ? Math.min(50, at) : 0;
   const to = kind === "fit" ? Math.max(50, at) : at;
-  const ends = kind === "fit" ? ["Too small", "True to size", "Too large"] : ["Light", "High"];
+  const ends = kind === "fit" ? t.fitEnds : t.levelEnds;
   const text =
     kind === "fit"
       ? value < 2.5
-        ? "runs small"
+        ? t.runsSmall
         : value > 3.5
-          ? "runs large"
-          : "true to size"
-      : `${value.toFixed(1)} of 5`;
+          ? t.runsLarge
+          : t.trueToSize
+      : t.ofFive(value.toFixed(1));
   return (
     <div className="rscale" role="img" aria-label={`${label}: ${text}`}>
       <p className="rscale-label">{label}</p>
@@ -142,13 +143,14 @@ function Thumb({ down }: { down?: boolean }) {
 
 function Helpful({ id, votes, onVote }: { id: string; votes: Record<string, Vote>; onVote: (id: string, choice: Vote) => void }) {
   const mine = votes[id];
+  const { reviews: t } = useCopy();
   return (
     <div className="rev-helpful">
-      <span>Was this helpful?</span>
-      <button type="button" aria-pressed={mine === "up"} aria-label="Yes, helpful" onClick={() => onVote(id, "up")}>
+      <span>{t.helpful}</span>
+      <button type="button" aria-pressed={mine === "up"} aria-label={t.yes} onClick={() => onVote(id, "up")}>
         <Thumb /> {mine === "up" ? 1 : 0}
       </button>
-      <button type="button" aria-pressed={mine === "down"} aria-label="No, not helpful" onClick={() => onVote(id, "down")}>
+      <button type="button" aria-pressed={mine === "down"} aria-label={t.no} onClick={() => onVote(id, "down")}>
         <Thumb down /> {mine === "down" ? 1 : 0}
       </button>
     </div>
@@ -163,6 +165,8 @@ function Helpful({ id, votes, onVote }: { id: string; votes: Record<string, Vote
 export function Reviews({ reviews }: { reviews: Review[] }) {
   const [shown, setShown] = useState(PAGE);
   const [votes, vote] = useHelpfulVotes();
+  const copy = useCopy();
+  const t = copy.reviews;
   const summary = reviewSummary(reviews);
   if (!SHOW_REVIEWS || !summary) return null;
   const fit = average(reviews.map((review) => review.sizeFit));
@@ -172,20 +176,20 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
   return (
     <section className="section revs" id="reviews" aria-labelledby="h-reviews">
       <div className="wrap">
-        <p className="eyebrow revs-eyebrow">Reviews</p>
-        <h2 id="h-reviews">What customers say</h2>
+        <p className="eyebrow revs-eyebrow">{t.eyebrow}</p>
+        <h2 id="h-reviews">{t.title}</h2>
         <div className="revs-top">
           <div className="revs-score">
             <strong>{summary.average.toFixed(1)}</strong>
             <span>
               <Stars value={summary.average} size={18} />
               <span className="revs-based">
-                Based on {summary.count.toLocaleString("en-US")} review{summary.count === 1 ? "" : "s"}
+                {t.based(summary.count.toLocaleString(copy.locale), summary.count)}
               </span>
             </span>
           </div>
-          {fit != null ? <Scale label="Size & Fit" value={fit} kind="fit" /> : null}
-          {compression != null ? <Scale label="Compression" value={compression} kind="level" /> : null}
+          {fit != null ? <Scale label={t.sizeFit} value={fit} kind="fit" /> : null}
+          {compression != null ? <Scale label={t.compression} value={compression} kind="level" /> : null}
         </div>
         {photos.length ? (
           <ul className="revs-photos">
@@ -193,7 +197,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
               <li key={review.id}>
                 <img
                   src={shopifyImageUrl(review.photo!.url, { width: 200, height: 200, crop: "center" })}
-                  alt={review.photo!.altText || `Photo from ${review.name}`}
+                  alt={review.photo!.altText || t.photoFrom(review.name)}
                   width={100}
                   height={100}
                   loading="lazy"
@@ -205,10 +209,10 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
 
         <ol className="revs-list">
           {reviews.slice(0, shown).map((review) => {
-            const when = timeAgo(review.date);
+            const when = timeAgo(t, review.date);
             const details = [
-              ["Age", review.age],
-              ["Size purchased", review.sizePurchased],
+              [t.age, review.age],
+              [t.sizePurchased, review.sizePurchased],
             ].filter((pair): pair is [string, string] => Boolean(pair[1]));
             return (
               <li className="rev" key={review.id}>
@@ -221,7 +225,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
                       <strong>{review.name}</strong>
                       {review.verified ? (
                         <span className="rev-verified">
-                          Verified Buyer
+                          {t.verified}
                           <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="11" fill="currentColor" />
                             <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -250,9 +254,9 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
                   <p className="rev-body">{review.body}</p>
                   {review.sizeFit != null || review.compression != null ? (
                     <div className="rev-scales">
-                      {review.sizeFit != null ? <Scale label="Size & Fit" value={review.sizeFit} kind="fit" /> : null}
+                      {review.sizeFit != null ? <Scale label={t.sizeFit} value={review.sizeFit} kind="fit" /> : null}
                       {review.compression != null ? (
-                        <Scale label="Compression" value={review.compression} kind="level" />
+                        <Scale label={t.compression} value={review.compression} kind="level" />
                       ) : null}
                     </div>
                   ) : null}
@@ -260,7 +264,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
                     <img
                       className="rev-photo"
                       src={shopifyImageUrl(review.photo.url, { width: 240, height: 240, crop: "center" })}
-                      alt={review.photo.altText || `Photo from ${review.name}`}
+                      alt={review.photo.altText || t.photoFrom(review.name)}
                       width={120}
                       height={120}
                       loading="lazy"
@@ -275,7 +279,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
 
         {reviews.length > shown ? (
           <button className="revs-more" type="button" onClick={() => setShown((count) => count + PAGE)}>
-            Show more
+            {t.more}
           </button>
         ) : null}
       </div>

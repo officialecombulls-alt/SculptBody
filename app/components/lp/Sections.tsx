@@ -1,7 +1,8 @@
 import { useState } from "react";
 
 import { shopifyImageUrl } from "~/lib/image";
-import { BRAND, DELIVERY_RANGE, GUARANTEE_NAME, ORDERABLE_SIZES, orderableSizeRange } from "~/lib/lp-config";
+import { BRAND, ORDERABLE_SIZES } from "~/lib/lp-config";
+import { type LpCopy, useCopy } from "~/lib/lp-copy";
 
 import { SizeTable } from "./SizeTable";
 import { CountdownText, useDeliveryDate, useSaleActive } from "./Countdown";
@@ -77,22 +78,22 @@ const BENTO = [
  * (list, in order). A tile without a photo shows its image prompt, as in the design.
  */
 export function Bento({ images }: { images: LpImage[] }) {
+  const { bento } = useCopy();
   return (
     <section className="section" aria-labelledby="h-replace">
       <div className="wrap grid">
         <div className="section-head">
-          <p className="eyebrow">Why it works</p>
+          <p className="eyebrow">{bento.eyebrow}</p>
           <h2 className="display h-l" id="h-replace">
-            One layer instead of three
+            {bento.title}
           </h2>
-          <p className="lede">
-            Your bra, your shaping shorts and your anti-chafe shorts, replaced by one seamless piece you can wear
-            all day.
-          </p>
+          <p className="lede">{bento.lede}</p>
         </div>
         <div className="bento">
           {BENTO.map((tile, index) => {
-            const image = images[index];
+            const alt = bento.alts[index];
+            const image = images[index] && alt ? { ...images[index], altText: alt } : images[index];
+            const words = bento.tiles[index] ?? tile;
             return (
               <article className={tile.className} key={tile.title}>
                 <div className="media">
@@ -101,14 +102,14 @@ export function Bento({ images }: { images: LpImage[] }) {
                   ) : (
                     // Shown until the photo is uploaded to custom.lp_bento_images in Shopify.
                     <div className="prompt">
-                      <b>Image prompt</b>
+                      <b>{bento.imagePrompt}</b>
                       <p>{tile.prompt}</p>
                     </div>
                   )}
                 </div>
                 <div className="tile-body">
-                  <h3>{tile.title}</h3>
-                  <p>{tile.text}</p>
+                  <h3>{words.title}</h3>
+                  <p>{words.text}</p>
                 </div>
               </article>
             );
@@ -186,21 +187,18 @@ export function ShadeFinder({
   onChoose: (shade: string) => void;
 }) {
   const [current, setCurrent] = useState(shades[0]?.name ?? "");
+  const { shadeGuide: t } = useCopy();
   const shade = shades.find((option) => option.name === current) ?? shades[0];
   if (!shade) return null;
-  const count = ["Zero", "One", "Two", "Three", "Four", "Five", "Six"][shades.length] ?? String(shades.length);
   return (
     <section className="section section--tint" aria-labelledby="h-shades">
       <div className="wrap grid">
         <div className="section-head">
-          <p className="eyebrow">Shade guide</p>
+          <p className="eyebrow">{t.eyebrow}</p>
           <h2 className="display h-l" id="h-shades">
-            {count} shades, matched to you
+            {t.title(shades.length)}
           </h2>
-          <p className="lede">
-            Shapewear blends in best when it matches your skin, not your outfit. Pick the shade closest to
-            yours.
-          </p>
+          <p className="lede">{t.lede}</p>
         </div>
         <div className="finder">
           <div className="finder-stage" style={{ background: shade.stage }}>
@@ -212,7 +210,7 @@ export function ShadeFinder({
                   .map((width) => `${shopifyImageUrl(shade.image!.url, { width })} ${width}w`)
                   .join(", ")}
                 sizes="(max-width: 960px) 100vw, 640px"
-                alt={`Mid-Thigh Bodysuit in ${shade.label}`}
+                alt={t.alt(shade.label)}
                 width={900}
                 height={900}
                 loading="lazy"
@@ -220,7 +218,7 @@ export function ShadeFinder({
             ) : null}
           </div>
           <fieldset className="finder-side">
-            <legend className="sr-only">Compare shades</legend>
+            <legend className="sr-only">{t.compare}</legend>
             {shades.map((option) => (
               <label className="finder-opt" key={option.name}>
                 <input
@@ -238,8 +236,8 @@ export function ShadeFinder({
               </label>
             ))}
             <button className="btn btn--block" type="button" onClick={() => onChoose(shade.name)}>
-              <span>Choose {shade.label}</span>
-              {fromPrice ? <span>From {fromPrice}</span> : null}
+              <span>{t.choose(shade.label)}</span>
+              {fromPrice ? <span>{t.from(fromPrice)}</span> : null}
             </button>
           </fieldset>
         </div>
@@ -250,41 +248,39 @@ export function ShadeFinder({
 
 /** "Find your size": supplier chart (cm / inches) and the care label. */
 export function SizeGuide() {
+  const { sizeGuide: t } = useCopy();
   return (
     <section className="section" id="size" aria-labelledby="h-size">
       <div className="wrap grid">
         <div className="section-head">
-          <p className="eyebrow">Size guide</p>
+          <p className="eyebrow">{t.eyebrow}</p>
           <h2 className="display h-l" id="h-size">
-            Find your size in a minute
+            {t.title}
           </h2>
-          <p className="lede">
-            Grab a soft tape measure and check three spots: your bust, your natural waist and the widest part of
-            your hips. Then match them below.
-          </p>
+          <p className="lede">{t.lede}</p>
         </div>
         <div className="fit-table">
           <SizeTable />
         </div>
         <div className="label-col">
           <div className="care">
-            <h3>On the label</h3>
+            <h3>{t.label}</h3>
             <dl>
               <div>
-                <dt>Feel</dt>
-                <dd>Soft stretch knit: 88.9% polyamide, 11.1% spandex</dd>
+                <dt>{t.feel}</dt>
+                <dd>{t.feelText}</dd>
               </div>
               <div>
-                <dt>Compression</dt>
-                <dd>Medium (3 of 5): smooths without squeezing</dd>
+                <dt>{t.compression}</dt>
+                <dd>{t.compressionText}</dd>
               </div>
               <div>
-                <dt>Sizes</dt>
+                <dt>{t.sizes}</dt>
                 <dd>{ORDERABLE_SIZES.map((row) => row.size).join(", ")}</dd>
               </div>
               <div>
-                <dt>Care</dt>
-                <dd>Hand wash cold, lay flat to dry. No tumble dryer.</dd>
+                <dt>{t.care}</dt>
+                <dd>{t.careText}</dd>
               </div>
             </dl>
             <div className="care-icons" aria-hidden="true">
@@ -310,59 +306,34 @@ export function SizeGuide() {
   );
 }
 
-function bundleSentence(offers: BundleOffer[]) {
-  const parts = offers.map((offer, index) => {
+function bundleSentence(copy: LpCopy, offers: BundleOffer[]) {
+  const parts = offers.map((offer) => {
     const price = formatMoney(offer.each, offer.currencyCode);
-    if (offer.quantity === 1) return `1 for ${price}`;
-    const last = index === offers.length - 1;
-    return `${offer.quantity} for ${price} each`;
+    if (offer.quantity === 1) return copy.faq.bundleOne(price);
+    return copy.faq.bundleMany(offer.quantity, price);
   });
   return parts.length > 1 ? `${parts.slice(0, -1).join(", ")}, ${parts[parts.length - 1]}` : parts[0] ?? "";
 }
 
 export function Faq({ offers }: { offers: BundleOffer[] }) {
   const deliveryDate = useDeliveryDate();
-  const items: Array<[string, string]> = [
-    [
-      "How strong is the compression?",
-      "Medium, about 3 on a scale of 5. It smooths and evens out lines rather than squeezing you in, so it stays comfortable from morning to night. If you want a waist-trainer squeeze, this isn’t it.",
-    ],
-    [
-      "Is there an opening for the bathroom?",
-      "Yes. A rear closure lets you use the bathroom without taking the bodysuit off, so it works for long days at the office, weddings and travel.",
-    ],
-    [
-      "Which size should I order?",
-      `Use the fit finder in the size guide, or measure your bust, waist and hips and match them to a size from ${orderableSizeRange()}. Between two sizes? Choose the larger one. And if it doesn’t fit, the ${GUARANTEE_NAME} lets you swap it free.`,
-    ],
-    [
-      "Will it show under tight or white clothes?",
-      "There are no side seams, hooks or panty lines to show through. Under white or light fabrics, choose the shade closest to your skin tone, not the color of your clothes.",
-    ],
-    [
-      "Will the legs roll up?",
-      "The legs are knit to lie flat on the thigh. Rolling almost always means the size is too small, so size up if you’re in between.",
-    ],
-    ["How do I wash it?", "Hand wash cold and lay flat to dry. Skip the dryer: heat wears out the stretch."],
-    [
-      "When will my order arrive?",
-      `Orders arrive in ${DELIVERY_RANGE}${deliveryDate ? `, so order today for delivery around ${deliveryDate}` : ""}. The shipping cost is shown at checkout before you pay, and your tracking link is emailed when it ships.`,
-    ],
-    [
-      "How does the bundle discount work?",
-      `The more you add, the less each costs: ${bundleSentence(offers)}. Mix any shades and sizes. The discount comes off automatically at checkout, no code needed.`,
-    ],
-  ];
+  const copy = useCopy();
+  const { faq } = copy;
+  const first = ORDERABLE_SIZES[0]?.size;
+  const last = ORDERABLE_SIZES[ORDERABLE_SIZES.length - 1]?.size;
+  const sizeRange = first && last && first !== last ? faq.sizeRange(first, last) : first ?? "";
+  const items = faq.items({ sizeRange, deliveryDate, bundles: bundleSentence(copy, offers) });
   return (
     <section className="section section--tint" aria-labelledby="h-faq">
       <div className="wrap grid">
         <div className="faq-head">
-          <p className="eyebrow">Good to know</p>
+          <p className="eyebrow">{faq.eyebrow}</p>
           <h2 className="display h-l" id="h-faq">
-            Questions, answered
+            {faq.title}
           </h2>
           <p className="muted">
-            Something else? Email <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>, {BRAND.hours}.
+            {faq.somethingElse}
+            <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>, {copy.hours}.
           </p>
         </div>
         <div className="faq-list">
@@ -383,10 +354,8 @@ export function Faq({ offers }: { offers: BundleOffer[] }) {
 
 export function FinalCta({ best }: { best: BundleOffer | undefined }) {
   const saleActive = useSaleActive();
-  const words = ["", "One bodysuit", "Two bodysuits", "Three bodysuits", "Four bodysuits"];
-  const heading = best
-    ? `${words[best.quantity] ?? `${best.quantity} bodysuits`}, ${formatMoney(best.each, best.currencyCode)} each`
-    : "Choose your bundle";
+  const { final: t } = useCopy();
+  const heading = best ? t.heading(best.quantity, formatMoney(best.each, best.currencyCode)) : t.fallback;
   return (
     <section className="final" aria-labelledby="h-final">
       <div className="wrap grid">
@@ -394,19 +363,19 @@ export function FinalCta({ best }: { best: BundleOffer | undefined }) {
           <h2 className="display h-l" id="h-final">
             {heading}
           </h2>
-          <p>One to wear, one to spare, one in the wash. Mix any shades and sizes.</p>
+          <p>{t.text}</p>
         </div>
         <div className="final-act">
           {saleActive ? (
             <div className="timer">
-              <span>Price ends in</span>
+              <span>{t.priceEnds}</span>
               <span className="timer-digits">
                 <CountdownText />
               </span>
             </div>
           ) : null}
           <a className="btn btn--light" href="#buy">
-            Choose your bundle
+            {t.cta}
           </a>
         </div>
       </div>

@@ -16,6 +16,7 @@ import {
   Scripts,
   ScrollRestoration,
   useLocation,
+  useMatches,
   useRouteLoaderData,
 } from "react-router";
 
@@ -122,8 +123,13 @@ export const links: Route.LinksFunction = () => [
 export function Layout({ children }: { children: React.ReactNode }) {
   const root = useRouteLoaderData<typeof loader>("root");
   const shop = root?.shop ?? null;
+  // A page can set its own language (the Spanish product page returns lang: "es").
+  const lang =
+    useMatches()
+      .map((match) => (match.loaderData as { lang?: string } | undefined)?.lang)
+      .find(Boolean) ?? "en";
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

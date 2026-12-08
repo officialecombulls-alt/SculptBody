@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 import { DELIVERY_DAYS, SALE_END } from "~/lib/lp-config";
+import { useCopy } from "~/lib/lp-copy";
 
 type Remaining = { ms: number; d: number; h: number; m: number; s: number };
 
@@ -65,13 +66,14 @@ export function CountdownText() {
  */
 export function useDeliveryDate(): string | null {
   const [label, setLabel] = useState<string | null>(null);
+  const { locale } = useCopy();
   useEffect(() => {
     const day = (offset: number) => {
       const date = new Date();
       date.setDate(date.getDate() + offset);
-      return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      return date.toLocaleDateString(locale, { month: "short", day: "numeric" });
     };
     setLabel(`${day(DELIVERY_DAYS.min)} – ${day(DELIVERY_DAYS.max)}`);
-  }, []);
+  }, [locale]);
   return label;
 }

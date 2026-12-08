@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { shopifyImageUrl } from "~/lib/image";
+import { useCopy } from "~/lib/lp-copy";
 
 import { type LpImage, type Shade, sameImage } from "./product";
 
@@ -31,6 +32,7 @@ export function HeroGallery({
   const trackRef = useRef<HTMLDivElement>(null);
   const thumbsRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const { gallery: t } = useCopy();
 
   const goTo = useCallback((index: number, smooth = true) => {
     const track = trackRef.current;
@@ -79,14 +81,14 @@ export function HeroGallery({
 
   return (
     <div className="gallery">
-      <div className="thumbs" ref={thumbsRef} role="group" aria-label="Product images">
+      <div className="thumbs" ref={thumbsRef} role="group" aria-label={t.images}>
         {images.map((image, index) => (
           <button
             key={image.url}
             className="thumb"
             type="button"
             aria-current={index === active}
-            aria-label={`Show image ${index + 1} of ${images.length}`}
+            aria-label={t.show(index + 1, images.length)}
             style={{ background: shade?.stage }}
             onClick={() => goTo(index)}
           >
@@ -107,7 +109,7 @@ export function HeroGallery({
           onScroll={onScroll}
           role="region"
           aria-roledescription="carousel"
-          aria-label={`${title} photos`}
+          aria-label={t.photos(title)}
         >
           {images.map((image, index) => (
             <div className="g-slide" key={image.url} aria-hidden={index !== active}>
@@ -115,7 +117,7 @@ export function HeroGallery({
                 src={shopifyImageUrl(image.url, { width: 800 })}
                 srcSet={srcSet(image, STAGE_WIDTHS)}
                 sizes="(max-width: 960px) 100vw, 640px"
-                alt={image.altText || (index === 0 ? title : `${title}, photo ${index + 1}`)}
+                alt={image.altText || (index === 0 ? title : t.photo(title, index + 1))}
                 width={image.width ?? 900}
                 height={image.height ?? 900}
                 loading={index < 2 ? "eager" : "lazy"}
