@@ -846,6 +846,7 @@ body{margin:0}
 .lp .revs-score > strong{font-size:44px;line-height:1;font-weight:700}
 .lp .revs-score > span{display:grid;gap:2px}
 .lp .revs-based{font-size:13px;color:var(--muted)}
+.lp .revs-note{text-align:center;margin:-20px 0 28px;font-size:13px;color:var(--muted)}
 .lp .revs-photos{list-style:none;margin:0 0 32px;padding:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .lp .revs-photos img{display:block;width:84px;height:84px;object-fit:cover;border-radius:6px}
 .lp .rscale{min-width:0}

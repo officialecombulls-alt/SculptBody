@@ -255,6 +255,8 @@ const EN = {
     eyebrow: "Reviews",
     title: "What customers say",
     based: (count: string, n: number) => `Based on ${count} review${s(n, "", "s")}`,
+    /** Shown under the heading when the reviews are translations. */
+    translatedNote: "",
     sizeFit: "Size & Fit",
     compression: "Compression",
     fitEnds: ["Too small", "True to size", "Too large"],
@@ -585,6 +587,7 @@ const ES: LpCopy = {
     eyebrow: "Reseñas",
     title: "Lo que dicen nuestras clientas",
     based: (count: string, n: number) => `Basado en ${count} reseña${s(n, "", "s")}`,
+    translatedNote: "Reseñas traducidas del inglés.",
     sizeFit: "Talla y ajuste",
     compression: "Compresión",
     fitEnds: ["Pequeña", "Talla exacta", "Grande"],

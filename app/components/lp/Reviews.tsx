@@ -178,6 +178,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
       <div className="wrap">
         <p className="eyebrow revs-eyebrow">{t.eyebrow}</p>
         <h2 id="h-reviews">{t.title}</h2>
+        {t.translatedNote ? <p className="revs-note">{t.translatedNote}</p> : null}
         <div className="revs-top">
           <div className="revs-score">
             <strong>{summary.average.toFixed(1)}</strong>
