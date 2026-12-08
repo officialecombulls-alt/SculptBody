@@ -261,7 +261,6 @@ export const REVIEW_VIDEOS: string[] = [
   "https://cdn.shopify.com/videos/c/vp/b763213d3cd641c98728705bdcf33fb8/b763213d3cd641c98728705bdcf33fb8.HD-720p-1.6Mbps-104222559.mp4",
   "https://cdn.shopify.com/videos/c/vp/37083e6011a740cebb02628794e7720a/37083e6011a740cebb02628794e7720a.HD-720p-1.6Mbps-104222560.mp4",
   "https://cdn.shopify.com/videos/c/vp/5774f0ee76db4f3ea1ca820fdb59e67b/5774f0ee76db4f3ea1ca820fdb59e67b.HD-720p-1.6Mbps-104222561.mp4",
-  "https://cdn.shopify.com/videos/c/vp/27b169372ccb43b998c34d2ae88a941a/27b169372ccb43b998c34d2ae88a941a.HD-720p-1.6Mbps-104222562.mp4",
 ];
 
 /** Chart sizes that can be ordered (have a matching variant), and those that can't yet. */
