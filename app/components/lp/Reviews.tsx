@@ -58,7 +58,7 @@ function average(values: Array<number | null>) {
  * (true to size) towards the value; "level" fills from the left.
  */
 function Scale({ label, value, kind }: { label: string; value: number; kind: "fit" | "level" }) {
-  const { reviews: t } = useCopy();
+  const { reviews: t, decimal } = useCopy();
   const at = ((value - 1) / 4) * 100;
   const from = kind === "fit" ? Math.min(50, at) : 0;
   const to = kind === "fit" ? Math.max(50, at) : at;
@@ -70,7 +70,7 @@ function Scale({ label, value, kind }: { label: string; value: number; kind: "fi
         : value > 3.5
           ? t.runsLarge
           : t.trueToSize
-      : t.ofFive(value.toFixed(1));
+      : t.ofFive(decimal(value));
   return (
     <div className="rscale" role="img" aria-label={`${label}: ${text}`}>
       <p className="rscale-label">{label}</p>
@@ -181,7 +181,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
         {t.translatedNote ? <p className="revs-note">{t.translatedNote}</p> : null}
         <div className="revs-top">
           <div className="revs-score">
-            <strong>{summary.average.toFixed(1)}</strong>
+            <strong>{copy.decimal(summary.average)}</strong>
             <span>
               <Stars value={summary.average} size={18} />
               <span className="revs-based">

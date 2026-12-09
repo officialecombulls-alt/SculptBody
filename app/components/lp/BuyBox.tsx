@@ -63,7 +63,7 @@ export function BuyBox(props: BuyBoxProps) {
           <a className="rating" href="#reviews">
             <Stars value={rating.average} />
             <span className="rating-text">
-              {t.rated(rating.average.toFixed(1), rating.count.toLocaleString(copy.locale), rating.count)}
+              {t.rated(copy.decimal(rating.average), rating.count.toLocaleString(copy.locale), rating.count)}
             </span>
           </a>
         ) : null}
@@ -447,9 +447,9 @@ function FitFacts() {
 }
 
 export function Stars({ value, size = 15 }: { value: number; size?: number }) {
-  const { buy: t } = useCopy();
+  const { buy: t, decimal } = useCopy();
   return (
-    <span className="stars" style={{ fontSize: size }} role="img" aria-label={t.stars(value.toFixed(1))}>
+    <span className="stars" style={{ fontSize: size }} role="img" aria-label={t.stars(decimal(value))}>
       <span aria-hidden="true">★★★★★</span>
       <span className="stars-on" aria-hidden="true" style={{ width: `${(value / 5) * 100}%` }}>
         ★★★★★
