@@ -17,16 +17,20 @@ import {
  * in. The page layout is shared; only the words change. English is the default,
  * so pages that don't set a language (home, policies, contact) stay English.
  */
-export type Lang = "en" | "es";
+export type Lang = "en" | "es" | "pl";
 
 /**
- * Product handles shown in Spanish. /products/esculpido is the Spanish copy of the
- * product page; every other handle is English.
+ * Product handles shown in another language: /products/esculpido is the Spanish copy
+ * of the product page and /products/rzezbiace the Polish one. Every other handle is English.
  */
 export const SPANISH_HANDLES = ["esculpido"];
+export const POLISH_HANDLES = ["rzezbiace"];
 
 export function langForHandle(handle: string | undefined): Lang {
-  return handle && SPANISH_HANDLES.includes(handle.toLowerCase()) ? "es" : "en";
+  const key = handle?.toLowerCase() ?? "";
+  if (SPANISH_HANDLES.includes(key)) return "es";
+  if (POLISH_HANDLES.includes(key)) return "pl";
+  return "en";
 }
 
 const s = (count: number, one: string, many: string) => (count === 1 ? one : many);
@@ -35,6 +39,8 @@ const EN = {
   lang: "en" as Lang,
   /** Locale for dates ("Dec 12") and numbers ("2,371"). */
   locale: "en-US",
+  /** A rating with one decimal ("4.8"). */
+  decimal: (value: number) => value.toFixed(1),
   /** Product name shown on the page; null uses the product's title from Shopify. */
   productTitle: null as string | null,
   meta: {
@@ -353,6 +359,7 @@ const ES_GUARANTEE = `Garantía de Talla de ${GUARANTEE_DAYS} días`;
 const ES: LpCopy = {
   lang: "es",
   locale: "es-US",
+  decimal: (value: number) => value.toFixed(1),
   productTitle: "Body Moldeador SculptBody a Medio Muslo",
   meta: {
     titleSuffix: ": Faja sin costuras con brasier integrado",
@@ -677,7 +684,354 @@ const ES: LpCopy = {
   },
 };
 
-export const COPY: Record<Lang, LpCopy> = { en: EN, es: ES };
+const PL_RANGE = `${DELIVERY_DAYS.min}–${DELIVERY_DAYS.max} dni`;
+const PL_GUARANTEE = `${GUARANTEE_DAYS}-dniowa Gwarancja Rozmiaru`;
+
+/** Polish plural: 1 opinia, 2–4 opinie, 5+ opinii (12–14 take the last form). */
+const plural = (count: number, one: string, few: string, many: string) => {
+  if (count === 1) return one;
+  const tens = count % 100;
+  const units = count % 10;
+  return units >= 2 && units <= 4 && (tens < 12 || tens > 14) ? few : many;
+};
+
+const PL: LpCopy = {
+  lang: "pl",
+  locale: "pl-PL",
+  decimal: (value: number) => value.toFixed(1).replace(".", ","),
+  productTitle: "Body modelujące SculptBody do połowy uda",
+  meta: {
+    titleSuffix: ": bezszwowa bielizna modelująca z wbudowanym biustonoszem",
+    description:
+      "Bezszwowe body modelujące z wbudowanymi miseczkami, delikatną kontrolą brzucha i talii oraz nogawkami do połowy uda, które chronią przed obcieraniem. Noś je cały dzień pod sukienki i jeansy. Kakao, Czarny i Nude, od XS do 3XL. Dostawa w 5–8 dni, z 30-dniową Gwarancją Rozmiaru.",
+    breadcrumbHome: "Strona główna",
+  },
+  deliveryRange: PL_RANGE,
+  guaranteeName: PL_GUARANTEE,
+  saleName: "Wyprzedaż",
+  hours: "Od poniedziałku do piątku, 9:00–17:00 (czas wschodni USA)",
+  fabric: "88,9% poliamid, 11,1% elastan",
+  compressionLabel: "Średnia",
+  sizeAdvice: [
+    "Tabela pokazuje wymiary ciała, a nie wymiary produktu.",
+    "Jesteś pomiędzy rozmiarami? Wybierz większy.",
+    "Jeśli na co dzień wolisz większą wygodę, polecamy wybrać rozmiar większy.",
+  ],
+  shades: {
+    cocoa: { label: "Kakao", description: "Dla ciemniejszej karnacji, a także pod brązowe, czarne i ciemne wzorzyste ubrania." },
+    black: { label: "Czarny", description: "Najprostszy wybór pod czarne i ciemne ubrania, przy każdym odcieniu skóry." },
+    nude: { label: "Nude", description: "Dla jasnej karnacji i najlepszy wybór pod białe oraz pastelowe ubrania." },
+  },
+  tiers: {
+    1: { name: "1 body" },
+    2: { name: "2 body", tag: "Najpopularniejsze" },
+    3: { name: "3 body", tag: "Najlepsza cena" },
+  },
+
+  announce: {
+    items: [PL_GUARANTEE, "Darmowa wymiana rozmiaru, nawet po przymierzeniu", `Dostawa w ${PL_RANGE}`, "Rabat za zestaw naliczany przy kasie"],
+    sale: (percent: number) => `Wyprzedaż: do ${percent}% taniej w zestawach`,
+    region: "Oferta",
+  },
+  nav: {
+    home: "Strona główna",
+    shop: "Kup teraz",
+    sizeGuide: "Tabela rozmiarów",
+    reviews: "Opinie",
+    track: "Śledź zamówienie",
+    contact: "Kontakt",
+    shipping: "Wysyłka",
+    refunds: "Zwroty i reklamacje",
+    privacy: "Polityka prywatności",
+    terms: "Regulamin",
+    main: "Główne",
+    footer: "Stopka",
+    menu: "Menu",
+    openMenu: "Otwórz menu",
+    closeMenu: "Zamknij menu",
+    logoHome: `Strona główna ${BRAND.name}`,
+    questions: "Pytania?",
+    getInTouch: "Napisz do nas:",
+    skipToBundle: "Przejdź do wyboru zestawu",
+  },
+  sticky: {
+    from: (price: string) => `Od ${price} za szt.`,
+    arrives: (when: string) => `Dostawa ${when}`,
+    inRange: `w ${PL_RANGE}`,
+    cta: "Wybierz zestaw",
+  },
+  gallery: {
+    images: "Zdjęcia produktu",
+    show: (index: number, total: number) => `Pokaż zdjęcie ${index} z ${total}`,
+    photos: (title: string) => `Zdjęcia: ${title}`,
+    photo: (title: string, index: number) => `${title}, zdjęcie ${index}`,
+  },
+  buy: {
+    rated: (average: string, count: string) => `Ocena ${average} na podstawie ${count} opinii`,
+    each: "za szt.",
+    priceEach: (name: string, price: string) => `${name}, ${price} za szt.`,
+    saveVsSingle: (amount: string) => `Oszczędzasz ${amount} w porównaniu z zakupem pojedynczo`,
+    saleEnds: (sale: string) => `${sale}: cena kończy się za`,
+    checks: ["Bez szwów pod obcisłą sukienką i jeansami", "Wbudowane miseczki, bez stanika", "Uda nie obcierają się"],
+    shade: "Odcień:",
+    chooseBundle: "Wybierz zestaw",
+    mix: "(łącz dowolne odcienie i rozmiary)",
+    save: (amount: string) => `Oszczędzasz ${amount}`,
+    bodysuitN: (n: number) => `Body ${n}`,
+    shadeFor: (n: number) => `Odcień body ${n}`,
+    sizeFor: (n: number) => `Rozmiar body ${n}`,
+    selectSize: "Wybierz rozmiar",
+    notAvailable: " (niedostępny)",
+    soldOut: " (wyprzedany)",
+    sizeHelp: "Nie znasz swojego rozmiaru? Skorzystaj z doboru rozmiaru",
+    goingToCheckout: "Przechodzimy do kasy…",
+    chooseSize: "Wybierz rozmiar",
+    buyNow: "Kup teraz",
+    shipTitle: `Dostawa w ${PL_RANGE}, z numerem śledzenia`,
+    shipArrive: "Zamów dziś, a paczka powinna dotrzeć ",
+    shipArriveFallback: `w ${PL_RANGE}`,
+    shipTracking: ". Link do śledzenia wyślemy e-mailem, gdy tylko paczka zostanie nadana.",
+    cutoff: (time: string, zone: string, days: string) => `Zamów do ${time} ${zone}, ${days}, a wyślemy tego samego dnia.`,
+    promiseTitle: "Gwarancja Rozmiaru",
+    promiseText: `Kupowanie bielizny modelującej online nie powinno być loterią. Jeśli rozmiar nie pasuje, wymienimy go za darmo w ciągu ${GUARANTEE_DAYS} dni od dostawy, nawet jeśli już je przymierzyłaś.`,
+    badgeTop: "DARMOWA WYMIANA",
+    badgeBottom: "GWARANCJA",
+    badgeDays: "DNI",
+    fabric: "Materiał",
+    compression: "Kompresja",
+    compressionScale: (level: number, of: number, label: string) => `${level} z ${of}, ${label}`,
+    compressionAria: (level: number, of: number) => `${level} z ${of}`,
+    fabricPlaceholder: "[np. 78% nylon, 22% elastan]",
+    compressionPlaceholder: "[poziom w skali do 5, np. 2 z 5, Lekka]",
+    stars: (value: string) => `${value} na 5 gwiazdek`,
+  },
+  info: {
+    description: "Opis",
+    descriptionLead: "Gładka sylwetka, wbudowany biustonosz, zero obcierania.",
+    descriptionList: [
+      "Modeluje talię, brzuch i uda pod dopasowanymi ubraniami",
+      "Wbudowane formowane miseczki i szerokie ramiączka, stanik nie jest potrzebny",
+      "Nogawki do połowy uda chronią przed obcieraniem ud",
+      "Średnia kompresja, którą możesz nosić cały dzień",
+    ],
+    sizeFit: "Rozmiar i dopasowanie",
+    sizeRow: (size: string, us: string, bust: string, waist: string, hip: string) =>
+      `${size} (US ${us}): biust ${bust} in, talia ${waist} in, biodra ${hip} in`,
+    unavailable: (sizes: string[]) =>
+      sizes.length === 1
+        ? `Rozmiar ${sizes[0]} jest jeszcze niedostępny. `
+        : `Rozmiary ${sizes.join(" i ")} są jeszcze niedostępne. `,
+    sizeNote:
+      "To wymiary ciała, a nie produktu. Jesteś pomiędzy rozmiarami? Wybierz rozmiar według największego wymiaru albo rozmiar większy dla większej wygody.",
+    sizeLink: "Zobacz pełną tabelę rozmiarów",
+    details: "Szczegóły",
+    detailsList: [
+      "Bezszwowa, miękka i oddychająca dzianina",
+      "Średnia kompresja (3 z 5) w talii i na brzuchu",
+      "Formowane miseczki bez fiszbinów, szerokie ramiączka",
+      "Nogawki do połowy uda, dziane tak, by leżały płasko",
+      "Zapięcie z tyłu ułatwiające wizytę w toalecie",
+    ],
+    shadesLine: (names: string) => `Odcienie: ${names}`,
+    seeAbove: "zobacz wyżej",
+    care: "Pielęgnacja",
+    careList: ["Prać ręcznie w zimnej wodzie", "Suszyć na płasko", "Nie suszyć w suszarce: ciepło osłabia elastyczność"],
+    shipping: "Wysyłka i zwroty",
+    shippingList: [
+      "Koszt wysyłki widzisz przy kasie, a numer śledzenia dostajesz e-mailem",
+      `Przewidywana dostawa w ${PL_RANGE}`,
+      `${PL_GUARANTEE}: ${GUARANTEE_DAYS} dni od dostawy`,
+      "Zły rozmiar? Darmowa wymiana, nawet po przymierzeniu (w miarę dostępności)",
+      "Zwrot pieniędzy za nienoszone, nieprane produkty w oryginalnym opakowaniu, z metkami",
+      "Uszkodzony lub niewłaściwy produkt? Napisz do nas w ciągu 24–48 godzin od dostawy i dołącz zdjęcia",
+    ],
+    readFull: "Przeczytaj pełną ",
+    refundPolicy: "politykę zwrotów",
+    orEmail: " lub napisz na ",
+  },
+  videos: {
+    eyebrow: "Opinie wideo",
+    title: "Zobacz na prawdziwych klientkach",
+    sub: "Prawdziwe przymiarki kobiet, które je noszą. Dotknij filmu, aby usłyszeć ich opinię.",
+    prev: "Poprzednie filmy",
+    next: "Następne filmy",
+    pause: (n: number) => `Wstrzymaj opinię wideo ${n}`,
+    play: (n: number) => `Odtwórz opinię wideo ${n} z dźwiękiem`,
+  },
+  bento: {
+    eyebrow: "Dlaczego to działa",
+    title: "Jedna warstwa zamiast trzech",
+    lede: "Biustonosz, szorty modelujące i szorty przeciw obcieraniu zastąpione jednym bezszwowym body, które możesz nosić cały dzień.",
+    tiles: [
+      {
+        title: "Koniec z obcieraniem ud",
+        text: "Nogawki kończą się dokładnie tam, gdzie uda się ocierają, więc sukienki sprawdzą się nawet w upalne dni.",
+      },
+      {
+        title: "Biustonosz jest wbudowany",
+        text: "Formowane miseczki unoszą i modelują bez fiszbinów. Szerokie ramiączka rozkładają ciężar, więc nic się nie zsuwa ani nie wrzyna.",
+      },
+      {
+        title: "Modeluje, nie ściska",
+        text: "Średnia kompresja w talii i na brzuchu wygładza linie pod dopasowanymi ubraniami, a mimo to możesz normalnie siedzieć, jeść i oddychać.",
+      },
+    ],
+    alts: [
+      "Widok z tyłu na nogawki do połowy uda w odcieniu Kakao",
+      "Wbudowane miseczki i szerokie ramiączka body",
+      "Body wygładzające talię i brzuch",
+    ],
+    imagePrompt: "Opis zdjęcia",
+  },
+  shadeGuide: {
+    eyebrow: "Przewodnik po odcieniach",
+    title: (count: number) =>
+      `${["Zero", "Jeden", "Dwa", "Trzy", "Cztery", "Pięć", "Sześć"][count] ?? String(count)} ${plural(count, "odcień", "odcienie", "odcieni")} dla Ciebie`,
+    lede: "Bielizna modelująca jest najmniej widoczna, gdy pasuje do skóry, a nie do ubrania. Wybierz odcień najbliższy Twojej karnacji.",
+    compare: "Porównaj odcienie",
+    alt: (shade: string) => `Body do połowy uda w odcieniu ${shade}`,
+    choose: (shade: string) => `Wybierz ${shade}`,
+    from: (price: string) => `Od ${price}`,
+  },
+  sizeGuide: {
+    eyebrow: "Tabela rozmiarów",
+    title: "Znajdź swój rozmiar w minutę",
+    lede: "Weź miękką miarkę i zmierz trzy miejsca: biust, naturalną talię i najszerszą część bioder. Potem porównaj wyniki poniżej.",
+    label: "Na metce",
+    feel: "W dotyku",
+    feelText: "Miękka, elastyczna dzianina: 88,9% poliamid, 11,1% elastan",
+    compression: "Kompresja",
+    compressionText: "Średnia (3 z 5): modeluje, nie ściska",
+    sizes: "Rozmiary",
+    care: "Pielęgnacja",
+    careText: "Prać ręcznie w zimnej wodzie i suszyć na płasko. Nie suszyć w suszarce.",
+  },
+  sizeTable: {
+    units: "Jednostki",
+    inches: "cale / lb",
+    metric: "cm / kg",
+    caption: "Wymiary ciała dla każdego rozmiaru i rozmiar do zamówienia",
+    size: "Rozmiar",
+    us: "US",
+    bust: "Biust",
+    waist: "Talia",
+    hip: "Biodra",
+    weight: "Waga",
+    orderSize: "Zamów rozmiar",
+    notAvailable: "Niedostępny",
+    advice: "Wskazówki dotyczące dopasowania",
+  },
+  fitFinder: {
+    title: "Dobór rozmiaru",
+    weight: (unit: string) => `Twoja waga (${unit === "lbs" ? "lb" : unit})`,
+    usual: "Twój zwykły rozmiar US",
+    select: "Wybierz",
+    empty: "Wpisz swoją wagę, zwykły rozmiar albo oba.",
+    above: "Nasze rozmiary kończą się na 3XL. Napisz do nas, a pomożemy dobrać najlepsze dopasowanie.",
+    suggest: "Proponujemy ",
+    disagree: (byWeight: string, byUs: string) =>
+      ` Według wagi wychodzi ${byWeight}, a według zwykłego rozmiaru ${byUs}, więc wybraliśmy większy.`,
+    tail: "Wolisz luźniejsze dopasowanie? Wybierz rozmiar większy. W razie wątpliwości najlepszą wskazówką są wymiary biustu, talii i bioder poniżej.",
+  },
+  reviews: {
+    eyebrow: "Opinie",
+    title: "Co mówią nasze klientki",
+    based: (count: string) => `Na podstawie ${count} opinii`,
+    translatedNote: "Opinie przetłumaczone z języka angielskiego.",
+    sizeFit: "Rozmiar i dopasowanie",
+    compression: "Kompresja",
+    fitEnds: ["Za mały", "Zgodny z rozmiarem", "Za duży"],
+    levelEnds: ["Lekka", "Mocna"],
+    runsSmall: "rozmiar zaniżony",
+    runsLarge: "rozmiar zawyżony",
+    trueToSize: "zgodny z rozmiarem",
+    ofFive: (value: string) => `${value} z 5`,
+    age: "Wiek",
+    sizePurchased: "Kupiony rozmiar",
+    verified: "Zweryfikowany zakup",
+    photoFrom: (name: string) => `Zdjęcie od ${name}`,
+    helpful: "Czy to było pomocne?",
+    yes: "Tak, pomocne",
+    no: "Nie, niepomocne",
+    more: "Pokaż więcej",
+    today: "Dzisiaj",
+    ago: (n: number, unit: "day" | "month" | "year") =>
+      `${n} ${{
+        day: n === 1 ? "dzień" : "dni",
+        month: plural(n, "miesiąc", "miesiące", "miesięcy"),
+        year: plural(n, "rok", "lata", "lat"),
+      }[unit]} temu`,
+  },
+  faq: {
+    eyebrow: "Warto wiedzieć",
+    title: "Najczęściej zadawane pytania",
+    somethingElse: "Coś jeszcze? Napisz na ",
+    items: (p: { sizeRange: string; deliveryDate: string | null; bundles: string }) =>
+      [
+        [
+          "Jak mocna jest kompresja?",
+          "Średnia, około 3 w skali do 5. Wygładza i wyrównuje sylwetkę zamiast ją ściskać, więc jest wygodna od rana do wieczora. Jeśli szukasz ucisku gorsetu wyszczuplającego, to nie jest ten produkt.",
+        ],
+        [
+          "Czy ma otwór ułatwiający wizytę w toalecie?",
+          "Tak. Zapięcie z tyłu pozwala skorzystać z toalety bez zdejmowania body, więc sprawdzi się w długie dni w biurze, na weselach i w podróży.",
+        ],
+        [
+          "Jaki rozmiar zamówić?",
+          `Skorzystaj z doboru rozmiaru w tabeli rozmiarów albo zmierz biust, talię i biodra i porównaj z rozmiarami ${p.sizeRange}. Jesteś pomiędzy rozmiarami? Wybierz większy. A jeśli nie będzie pasować, ${PL_GUARANTEE} pozwala wymienić go za darmo.`,
+        ],
+        [
+          "Czy widać je pod obcisłymi lub białymi ubraniami?",
+          "Nie ma bocznych szwów, haftek ani odznaczających się krawędzi. Pod białe i jasne tkaniny wybierz odcień najbliższy Twojej skórze, a nie kolorowi ubrania.",
+        ],
+        [
+          "Czy nogawki się podwijają?",
+          "Nogawki są dziane tak, by leżały płasko na udzie. Jeśli się podwijają, zwykle oznacza to za mały rozmiar, więc wybierz większy, jeśli jesteś pomiędzy rozmiarami.",
+        ],
+        ["Jak je prać?", "Pierz ręcznie w zimnej wodzie i susz na płasko. Unikaj suszarki: ciepło osłabia elastyczność."],
+        [
+          "Kiedy dotrze moje zamówienie?",
+          `Zamówienia docierają w ${PL_RANGE}${p.deliveryDate ? `, więc jeśli zamówisz dziś, paczka powinna dotrzeć około ${p.deliveryDate}` : ""}. Koszt wysyłki widzisz przy kasie, zanim zapłacisz, a link do śledzenia wyślemy e-mailem po nadaniu paczki.`,
+        ],
+        [
+          "Jak działa rabat za zestaw?",
+          `Im więcej dodasz, tym mniej płacisz za sztukę: ${p.bundles}. Łącz dowolne odcienie i rozmiary. Rabat naliczy się automatycznie przy kasie, bez kodu.`,
+        ],
+      ] as Array<[string, string]>,
+    bundleOne: (price: string) => `1 za ${price}`,
+    bundleMany: (quantity: number, price: string) => `${quantity} po ${price} za sztukę`,
+    sizeRange: (first: string, last: string) => `od ${first} do ${last}`,
+  },
+  final: {
+    heading: (quantity: number, price: string) =>
+      `${["", "Jedno body", "Dwa body", "Trzy body", "Cztery body"][quantity] ?? `${quantity} body`}, ${price} za szt.`,
+    fallback: "Wybierz zestaw",
+    text: "Jedno do noszenia, jedno na zmianę i jedno w praniu. Łącz dowolne odcienie i rozmiary.",
+    priceEnds: "Cena kończy się za",
+    cta: "Wybierz zestaw",
+  },
+  trust: {
+    label: "Dlaczego warto u nas kupić",
+    items: [
+      {
+        icon: "return",
+        title: PL_GUARANTEE,
+        text: `Zły rozmiar? Wymień go za darmo, nawet po przymierzeniu. Zmiana zdania? Zwrot pieniędzy w ciągu ${GUARANTEE_DAYS} dni.`,
+      },
+      { icon: "clock", title: "Szybka dostawa", text: `Dostawa w ${PL_RANGE}, z linkiem do śledzenia wysłanym e-mailem po nadaniu.` },
+      { icon: "truck", title: "Jasne koszty wysyłki", text: "Koszt wysyłki widzisz przy kasie, zanim zapłacisz." },
+      { icon: "card", title: "Bezpieczne płatności", text: "Płać spokojnie w naszej szyfrowanej kasie." },
+      { icon: "chat", title: "Prawdziwa pomoc", text: `Pytania o rozmiar? Napisz na ${BRAND.email}, a odpowie Ci prawdziwa osoba.` },
+    ],
+  },
+  errors: {
+    chooseSizeFor: (n: number) => `Wybierz rozmiar dla body ${n}.`,
+    chooseSize: "Wybierz rozmiar.",
+    soldOut: (n: number) => `Body ${n} w tym odcieniu i rozmiarze jest wyprzedane. Wybierz inne.`,
+  },
+};
+
+export const COPY: Record<Lang, LpCopy> = { en: EN, es: ES, pl: PL };
 
 /** The product page's language; English unless a page sets it. */
 export const CopyContext = createContext<LpCopy>(EN);

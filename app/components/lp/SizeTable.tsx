@@ -49,7 +49,7 @@ export function SizeTable() {
                 {t.hip} <small>({lengthUnit})</small>
               </th>
               <th scope="col">
-                {t.weight} <small>({metric ? "kg" : copy.lang === "es" ? "lb" : "lbs"})</small>
+                {t.weight} <small>({metric ? "kg" : copy.lang === "en" ? "lbs" : "lb"})</small>
               </th>
               {showOrderSize ? <th scope="col">{t.orderSize}</th> : null}
             </tr>
