@@ -3,13 +3,22 @@ import { AnalyticsEvent, getAnalytics } from "~/lib/analytics";
 /**
  * Meta (Facebook) Pixel, fed by Hydrogen's analytics bus.
  *
- * - The pixel ID comes from the PUBLIC_META_PIXEL_ID environment variable (root loader).
+ * - The pixel ID is META_PIXEL_ID below; the PUBLIC_META_PIXEL_ID environment variable
+ *   overrides it (root loader).
  * - Nothing loads from Meta until Shopify's Customer Privacy API says the visitor allows
  *   marketing. The bus itself only delivers events once analytics consent is given.
  * - page_viewed → PageView, product_viewed → ViewContent.
- * - The Buy now click sends AddToCart, then InitiateCheckout (trackCheckoutStart), before
- *   the browser leaves for Shopify checkout.
+ * - The Buy now click sends AddToCart (trackAddToCart) before the browser leaves for
+ *   Shopify checkout.
+ * - InitiateCheckout and Purchase are never sent from here: the Facebook & Instagram
+ *   sales channel sends them from Shopify's checkout, so they would count twice.
  */
+
+/**
+ * Sculptbody's pixel: the one the Facebook & Instagram sales channel uses at checkout.
+ * The two must match. Public: it appears in every page's tracking requests.
+ */
+export const META_PIXEL_ID = "1182703721294130";
 
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
@@ -69,6 +78,11 @@ function track(event: string, data?: Record<string, unknown>) {
   else window.fbq?.("track", event);
 }
 
+/** "gid://shopify/ProductVariant/123" → "123" (the ID the Facebook & Instagram channel uses). */
+function legacyId(gid: string): string {
+  return gid.split("/").pop() ?? gid;
+}
+
 let removeDestination: (() => void) | null = null;
 
 /** Registers the pixel as an analytics destination. Call once in the browser. */
@@ -84,7 +98,7 @@ export function startMetaPixel(id: string | null | undefined) {
         const products = payload.products ?? [];
         const first = products[0];
         track("ViewContent", {
-          content_ids: products.map((product) => product.variantId || product.id),
+          content_ids: products.map((product) => legacyId(product.variantId || product.id)),
           content_type: "product",
           content_name: first?.title,
           value: first ? Number(first.price.amount) : undefined,
@@ -100,10 +114,10 @@ export function startMetaPixel(id: string | null | undefined) {
 }
 
 /**
- * The Buy now click: AddToCart, then InitiateCheckout, for the bundle being bought.
+ * The Buy now click: AddToCart for the bundle being bought.
  * Sent only when the pixel is running (marketing consent given).
  */
-export function trackCheckoutStart({
+export function trackAddToCart({
   value,
   currency,
   numItems,
@@ -115,7 +129,11 @@ export function trackCheckoutStart({
   contentIds: string[];
 }) {
   if (typeof window === "undefined") return;
-  const data = { value: Number(value.toFixed(2)), currency, num_items: numItems, content_ids: contentIds, content_type: "product" };
-  track("AddToCart", data);
-  track("InitiateCheckout", data);
+  track("AddToCart", {
+    value: Number(value.toFixed(2)),
+    currency,
+    num_items: numItems,
+    content_ids: contentIds.map(legacyId),
+    content_type: "product",
+  });
 }
