@@ -26,7 +26,7 @@ import { type LpCartLine, useLpCheckout } from "~/components/lp/useLpCheckout";
 import { AnalyticsEvent, getAnalytics } from "~/lib/analytics";
 import { bundlePricesForPage } from "~/lib/bundle-prices.server";
 import { storefrontClientContext } from "~/lib/context";
-import { trackCheckoutStart } from "~/lib/meta-pixel";
+import { trackAddToCart } from "~/lib/meta-pixel";
 import { REVIEWS_ES } from "~/lib/reviews-es";
 import { REVIEWS_PL } from "~/lib/reviews-pl";
 import { type ReviewNode, parseReviews } from "~/lib/shopify-data";
@@ -443,7 +443,7 @@ export default function LandingPage({ loaderData }: Route.ComponentProps) {
       return;
     }
     clearError();
-    trackCheckoutStart({
+    trackAddToCart({
       value: selected.total,
       currency: selected.currencyCode,
       numItems: selected.quantity,

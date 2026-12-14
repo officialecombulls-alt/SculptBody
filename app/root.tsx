@@ -22,7 +22,7 @@ import {
 
 import { AnalyticsEvent, getAnalytics } from "~/lib/analytics";
 import { envContext, storefrontClientContext } from "~/lib/context";
-import { startMetaPixel } from "~/lib/meta-pixel";
+import { META_PIXEL_ID, startMetaPixel } from "~/lib/meta-pixel";
 import { i18n } from "~/lib/i18n";
 import { BRAND } from "~/lib/lp-config";
 import { routeTemplates } from "~/lib/route-templates";
@@ -99,7 +99,7 @@ export async function loader({ context }: Route.LoaderArgs) {
   const shop: ShopifyScriptsShop | null = shopId
     ? { shopId, storefrontId: env.PUBLIC_STOREFRONT_ID || "0", myshopifyDomain: env.PUBLIC_STORE_DOMAIN }
     : null;
-  return { shop, metaPixelId: env.PUBLIC_META_PIXEL_ID || null };
+  return { shop, metaPixelId: env.PUBLIC_META_PIXEL_ID || META_PIXEL_ID };
 }
 
 /** Page views on every navigation, and the Meta Pixel once the analytics bus exists. */
